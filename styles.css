@@ -2041,7 +2041,7 @@ figcaption { margin-top: 13px; color: var(--muted); font-size: 0.86rem; }
   bottom: -40px;
   width: 110px;
   height: 150px;
-  border: 1px solid rgba(150,118,36,0.16);
+  border: 1px solid rgba(229,203,131,0.12);
   transform: skewX(-28deg);
   z-index: -1;
   pointer-events: none;
@@ -2058,15 +2058,15 @@ figcaption { margin-top: 13px; color: var(--muted); font-size: 0.86rem; }
 }
 
 .profile-milestone-math .profile-milestone-score {
-  color: #8a6d24;
+  color: #ead28b;
 }
 
 .profile-milestone-math .profile-milestone-score span {
-  color: #647268;
+  color: #e0e1eb;
 }
 
 .profile-milestone-math .profile-milestone-context {
-  color: #58665b;
+  color: #e0e1eb;
 }
 
 .profile-milestone-catia,
@@ -2575,7 +2575,7 @@ figcaption { margin-top: 13px; color: var(--muted); font-size: 0.86rem; }
 }
 
 /* Scope emphasis; gold decoration is reserved for first-place achievements. */
-.profile-milestone-math .profile-milestone-context strong { color: #7d611d; font-weight: 750; }
+.profile-milestone-math .profile-milestone-context strong { color: #ead28b; font-weight: 750; }
 .profile-milestone-catia .profile-milestone-context strong { color: #5c5340; font-weight: 700; }
 .profile-milestone-lvp .profile-milestone-context strong { color: #244b69; font-weight: 700; }
 /* Chronological highlights wrap two per row; smaller records keep their roadmap. */
@@ -2585,8 +2585,8 @@ figcaption { margin-top: 13px; color: var(--muted); font-size: 0.86rem; }
 }
 .profile-records > .profile-milestone:nth-child(even) { padding-left: 44px; }
 .profile-milestone-math {
-  border-color: #c6a95f;
-  box-shadow: 0 0 0 2px rgba(189,155,73,0.65), 0 8px 22px rgba(112,88,35,0.07), inset 0 1px 0 rgba(255,255,255,0.9);
+  border-color: #e5c873;
+  box-shadow: 0 0 0 2px #d9b95f, 0 10px 26px rgba(25,28,62,0.12), inset 0 1px 0 rgba(255,245,205,0.24);
 }
 .profile-roadmap { grid-column: 1 / -1; min-width: 0; }
 .profile-roadmap-list {
@@ -2944,35 +2944,25 @@ figcaption { margin-top: 13px; color: var(--muted); font-size: 0.86rem; }
 .profile-card-kind { display: none; }
 .profile-milestone-course {
   background:
-    linear-gradient(135deg, rgba(255,255,255,0.94), transparent 65%),
-    linear-gradient(115deg, #f5f7f4, #e8eee8);
-  color: #2c3b31;
+    linear-gradient(140deg, rgba(255,255,255,0.045), transparent 48%),
+    linear-gradient(125deg, var(--navy-deep), #35395f);
+  color: var(--white);
 }
 .profile-milestone-course:not(.profile-milestone-math) {
-  border-color: #91b69c;
-  box-shadow: 0 0 0 1px rgba(112,181,141,0.25), 0 8px 22px rgba(35,58,42,0.06), inset 0 1px 0 #fff;
+  border-color: #d7d7d7;
+  background: #fff;
+  box-shadow: none;
+  color: #333;
 }
-.profile-milestone-course:not(.profile-milestone-math)::before {
-  content: "";
-  position: absolute;
-  right: 52px;
-  bottom: -40px;
-  width: 110px;
-  height: 150px;
-  border: 1px solid rgba(85,124,96,0.12);
-  transform: skewX(-28deg);
-  z-index: -1;
-  pointer-events: none;
-}
-.profile-milestone-course .profile-milestone-context { color: #58665b; }
+.profile-milestone-course .profile-milestone-context { color: #e0e1eb; }
 .profile-milestone-course:not(.profile-milestone-math) .profile-milestone-context,
-.profile-milestone-course:not(.profile-milestone-math) .profile-milestone-context strong { color: #58665b; font-weight: 400; }
-.profile-milestone-course:not(.profile-milestone-math) .profile-milestone-score span { color: #647268; }
-.profile-records > .profile-milestone-course:not(.profile-milestone-math) .profile-course-meta { color: #68766c; }
+.profile-milestone-course:not(.profile-milestone-math) .profile-milestone-context strong { color: #666; font-weight: 400; }
+.profile-milestone-course:not(.profile-milestone-math) .profile-milestone-score span { color: #6f6f6f; }
+.profile-records > .profile-milestone-course:not(.profile-milestone-math) .profile-course-meta { color: #737373; }
 .profile-course-projects { display: grid; gap: 7px; }
 .profile-course-project { margin: 0; font-size: 0.875rem; line-height: 1.35; }
 .profile-course-project-result,
-.profile-course-project-scope { display: block; color: #58665b; font-weight: 400; }
+.profile-course-project-scope { display: block; color: #666; font-weight: 400; }
 .profile-records > .profile-course-card .profile-course-meta {
   display: flex;
   align-items: baseline;
@@ -2980,7 +2970,7 @@ figcaption { margin-top: 13px; color: var(--muted); font-size: 0.86rem; }
   gap: 0;
   margin: auto 0 0;
   padding-top: 12px;
-  color: #68766c;
+  color: #c8ccdc;
   font-size: 0.875rem;
   font-weight: 400;
   line-height: 1.4;
