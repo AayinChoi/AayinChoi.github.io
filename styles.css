@@ -3033,27 +3033,26 @@ figcaption { margin-top: 13px; color: var(--muted); font-size: 0.86rem; }
 .academic-heading-links a:hover { text-decoration-color: var(--navy-deep); }
 .academic-heading-links a:focus-visible { outline: 3px solid var(--navy-soft); outline-offset: 3px; }
 
-/* Recognition seals follow the existing chronology; color identifies the type. */
-.profile-roadmap { background: linear-gradient(125deg, #fffefa, #f3f3ee); border-color: #d3d4cd; }
-.profile-roadmap::before { background: linear-gradient(90deg, #346c54, #9daf9a 52%, #b69b56); }
-.roadmap-kicker { color: #717466; font-weight: 500; }
+/* Neutral record surfaces; seals and framing distinguish recognition types. */
+.profile-roadmap { background: linear-gradient(125deg, #fffefa, #f4f3ef); border-color: #d3d1c9; }
+.profile-roadmap::before { background: linear-gradient(90deg, #53576d, #b5b3a8 65%, #dedbd0); }
+.roadmap-kicker { color: #74736d; font-weight: 500; }
 .profile-roadmap .roadmap-records { margin-top: 50px; }
 .profile-roadmap .profile-roadmap-list { gap: 24px; }
 .profile-roadmap .profile-record {
-  --record-accent: #286348;
-  --record-line: #b4cbbd;
-  --record-tint: #e6f0e8;
+  --record-accent: #4e5263;
+  --record-line: #cdcbc2;
   min-height: 216px;
   margin: 0;
   padding: 45px 18px 17px;
   gap: 8px;
   border: 1px solid var(--record-line);
   border-radius: 12px;
-  background: linear-gradient(145deg, #ffffff 18%, var(--record-tint));
-  box-shadow: 0 5px 12px rgba(34,57,45,0.035);
+  background: linear-gradient(145deg, #ffffff 18%, #f7f6f2);
+  box-shadow: none;
 }
 .profile-roadmap .profile-record::before { display: none; }
-.profile-roadmap .profile-record::after { display: block; top: -1px; left: 48px; right: auto; bottom: auto; width: calc(100% + 24px); height: 1px; background: linear-gradient(90deg, var(--record-line), #c9cabe); }
+.profile-roadmap .profile-record::after { display: block; top: -1px; left: 48px; right: auto; bottom: auto; width: calc(100% + 24px); height: 1px; background: #cbc9c0; }
 .profile-roadmap .profile-record:last-child::after { display: none; }
 .profile-record-emblem {
   position: absolute;
@@ -3066,24 +3065,28 @@ figcaption { margin-top: 13px; color: var(--muted); font-size: 0.86rem; }
   height: 58px;
   border: 1px solid var(--record-line);
   border-radius: 50%;
-  background: linear-gradient(135deg, #fff 8%, var(--record-tint));
+  background: linear-gradient(135deg, #fff 8%, #f6f5f0);
   color: var(--record-accent);
-  box-shadow: 0 0 0 5px #f7f8f2, inset 0 0 0 4px rgba(255,255,255,0.8), inset 0 0 0 5px var(--record-line), 0 4px 9px rgba(34,57,45,0.06);
+  box-shadow: 0 0 0 5px #f8f7f2;
 }
 .profile-record-emblem svg { display: block; width: 43px; height: 43px; }
 .profile-roadmap .profile-record .profile-record-kind { color: var(--record-accent); font-size: 0.875rem; font-weight: 600; letter-spacing: 0.025em; }
-.profile-roadmap .profile-record h3 { color: #244b38; font-size: 1.1875rem; line-height: 1.3; }
-.profile-roadmap .profile-record > p:not(.profile-record-date) { color: #626b63; }
+.profile-roadmap .profile-record h3 { color: var(--navy-deep); font-size: 1.1875rem; line-height: 1.3; }
+.profile-roadmap .profile-record > p:not(.profile-record-date) { color: #6d6d72; }
 .profile-roadmap .profile-record .profile-record-date { align-self: stretch; margin-top: auto; padding: 12px 0 0; border: 0; border-top: 1px solid var(--record-line); border-radius: 0; background: transparent; color: var(--record-accent); font-weight: 600; }
-.profile-roadmap .profile-record-membership { --record-accent: #666d80; --record-line: #d2d5de; --record-tint: #f3f3f7; box-shadow: none; }
-.profile-record-membership .profile-record-emblem { box-shadow: 0 0 0 5px #f7f8f2; background: #fcfcfd; }
-.profile-roadmap .profile-record-membership h3 { color: #41475e; font-size: 1.125rem; font-weight: 650; }
-.profile-roadmap .profile-record-membership > p:not(.profile-record-date) { color: #747782; }
+/* Academic honors use a double certificate frame and a full laurel seal. */
+.profile-roadmap .profile-record-honor { border: 3px double #bcbab0; padding: 43px 16px 15px; box-shadow: 0 4px 12px rgba(25,28,62,0.035); }
+.profile-record-honor .profile-record-emblem { top: -31px; left: 16px; box-shadow: 0 0 0 5px #f8f7f2, inset 0 0 0 4px #fbfaf7, inset 0 0 0 5px #d1cfc4; }
+.profile-record-honor .profile-record-emblem svg { color: #4c6353; }
+.profile-roadmap .profile-record-honor .profile-record-date { border-top-style: double; border-top-width: 3px; padding-top: 10px; }
+/* Membership keeps a single outline and quieter type. */
+.profile-roadmap .profile-record-membership h3 { font-size: 1.125rem; font-weight: 650; }
+.profile-record-membership .profile-record-emblem { background: #fdfcf9; }
 .profile-roadmap .profile-record-membership .profile-record-date { font-weight: 400; }
-.profile-roadmap .profile-record-scholarship { --record-accent: #846820; --record-line: #d7c99e; --record-tint: #f6efd9; }
-.profile-record-scholarship .profile-record-emblem { border-radius: 15px; }
-.profile-roadmap .profile-record-scholarship h3 { color: #6e592b; }
-.profile-roadmap .profile-record-scholarship > p:not(.profile-record-date) { color: #776d59; }
+/* Scholarship takes the form of a ruled document with a square book seal. */
+.profile-roadmap .profile-record-scholarship { border-radius: 4px; }
+.profile-roadmap .profile-record-scholarship::before { display: block; top: 7px; left: 9px; right: 9px; bottom: auto; width: auto; height: 1px; border: 0; border-radius: 0; background: #d1cfc4; box-shadow: 0 3px 0 #dedcd3; z-index: 1; }
+.profile-record-scholarship .profile-record-emblem { border-radius: 5px; }
 @media (max-width: 900px) and (min-width: 621px) {
   .profile-roadmap .profile-roadmap-list { row-gap: 56px; }
   .profile-roadmap .profile-record:nth-child(2n)::after { display: none; }
@@ -3105,9 +3108,11 @@ figcaption { margin-top: 13px; color: var(--muted); font-size: 0.86rem; }
   .profile-roadmap .profile-record { min-height: 0; padding: 18px 16px 18px 38px; gap: 8px; }
   .profile-record-emblem { top: 16px; left: -26px; width: 50px; height: 50px; }
   .profile-record-emblem svg { width: 37px; height: 37px; }
+  .profile-roadmap .profile-record-honor { padding: 16px 14px 16px 36px; }
+  .profile-record-honor .profile-record-emblem { top: 14px; left: -28px; }
   .profile-roadmap .profile-record::after,
   .profile-roadmap .profile-record:nth-child(2n)::after,
-  .profile-roadmap .profile-record:nth-child(4n)::after { display: block; top: 42px; left: -1px; right: auto; bottom: auto; width: 1px; height: calc(100% + 18px); background: #c2c9bc; }
+  .profile-roadmap .profile-record:nth-child(4n)::after { display: block; top: 42px; left: -1px; right: auto; bottom: auto; width: 1px; height: calc(100% + 18px); background: #cbc9c0; }
   .profile-roadmap .profile-record:last-child::after { display: none; }
   .profile-roadmap .profile-record .profile-record-date { margin-top: 6px; padding-top: 10px; }
 }
