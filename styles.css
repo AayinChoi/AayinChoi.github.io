@@ -2913,34 +2913,19 @@ figcaption { margin-top: 13px; color: var(--muted); font-size: 0.86rem; }
   .profile-milestone:nth-child(even) :is(.profile-milestone-link, .profile-milestone-content) { padding: 16px 24px; }
 }
 
-/* Course results and projects stay paired by subject. */
-.profile-records { grid-template-rows: repeat(3, minmax(0, 1fr)) auto; }
+/* Highlights follow the order in which the records were earned. */
+.profile-records { grid-template-rows: none; }
+.profile-records > .profile-milestone,
+.profile-records > .profile-milestone:nth-child(even) { grid-column: span 6; padding: 0; }
 .profile-records > .profile-milestone :is(.profile-milestone-link, .profile-milestone-content) {
   display: flex;
   flex-direction: column;
   min-height: 204px;
-  padding-block: 14px;
+  padding: 14px 20px 14px clamp(32px, 4.5vw, 54px);
 }
-.profile-records > .profile-project-card .profile-milestone-title { margin-top: 0; }
+.profile-records > .profile-milestone:nth-child(even) :is(.profile-milestone-link, .profile-milestone-content) { padding-left: 44px; }
 .profile-records > .profile-milestone .profile-milestone-main { margin-bottom: 8px; }
 .profile-records > .profile-milestone .profile-project-output { margin-top: auto; }
-.profile-record-columns {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px;
-  margin-bottom: 12px;
-  color: var(--muted);
-  font-size: 0.875rem;
-  font-weight: 650;
-}
-.profile-record-columns > span:first-child { padding-left: clamp(32px, 4.5vw, 54px); }
-.profile-record-columns > span:last-child { padding-left: 44px; }
-.profile-records > .profile-course-card { grid-column: 1 / 7; }
-.profile-records > .profile-project-card { grid-column: 7 / -1; }
-.profile-records > .profile-milestone.profile-course-card,
-.profile-records > .profile-milestone.profile-project-card { padding: 0; }
-.profile-records > .profile-course-card :is(.profile-milestone-link, .profile-milestone-content) { padding-left: clamp(32px, 4.5vw, 54px); }
-.profile-records > .profile-project-card :is(.profile-milestone-link, .profile-milestone-content) { padding-left: 44px; }
 .profile-card-kind { display: none; }
 .profile-milestone-course {
   background:
@@ -2963,7 +2948,7 @@ figcaption { margin-top: 13px; color: var(--muted); font-size: 0.86rem; }
 .profile-course-project { margin: 0; font-size: 0.875rem; line-height: 1.35; }
 .profile-course-project-result,
 .profile-course-project-scope { display: block; color: #666; font-weight: 400; }
-.profile-records > .profile-course-card .profile-course-meta {
+.profile-records > .profile-milestone .profile-course-meta {
   display: flex;
   align-items: baseline;
   flex-wrap: wrap;
@@ -3005,12 +2990,11 @@ figcaption { margin-top: 13px; color: var(--muted); font-size: 0.86rem; }
 .course-detail .eyebrow { margin: 0 0 14px; }
 .course-detail h1 { margin: 0; color: var(--navy-deep); font-size: clamp(2.5rem, 6vw, 4rem); line-height: 1.1; letter-spacing: -0.05em; }
 @media (max-width: 620px) {
-  .profile-records { grid-template-rows: repeat(5, minmax(0, 1fr)) auto; }
-  .profile-record-columns { display: none; }
-  .profile-records > .profile-course-card,
-  .profile-records > .profile-project-card { grid-column: auto; }
-  .profile-records > .profile-course-card :is(.profile-milestone-link, .profile-milestone-content),
-  .profile-records > .profile-project-card :is(.profile-milestone-link, .profile-milestone-content) { padding: 14px 24px; }
+  .profile-records { grid-template-rows: none; }
+  .profile-records > .profile-milestone,
+  .profile-records > .profile-milestone:nth-child(even) { grid-column: auto; }
+  .profile-records > .profile-milestone :is(.profile-milestone-link, .profile-milestone-content),
+  .profile-records > .profile-milestone:nth-child(even) :is(.profile-milestone-link, .profile-milestone-content) { padding: 14px 24px; }
   .profile-card-kind { display: block; margin: 0 0 8px; color: inherit; font-size: 0.875rem; font-weight: 500; line-height: 1.4; opacity: 0.8; }
   .course-detail { padding-block: 36px; }
 }
@@ -3019,6 +3003,43 @@ figcaption { margin-top: 13px; color: var(--muted); font-size: 0.86rem; }
 .course-overview { margin-top: 36px; padding-top: 24px; border-top: 1px solid var(--line); }
 .course-overview h2 { margin: 0 0 14px; color: var(--navy-deep); font-size: 1.25rem; line-height: 1.4; }
 .course-overview-description { max-width: 70ch; margin: 0; color: #4d515d; font-size: 1rem; line-height: 1.8; }
+
+/* Compact identity and visibly different record categories. */
+.academic-heading-compact { margin: 0 0 22px; padding: 0 0 14px; border-bottom: 1px solid var(--line); }
+.academic-heading-compact .profile-heading-kicker { margin: 0 0 6px; color: #8a6d24; font-size: 0.875rem; font-weight: 650; line-height: 1.4; letter-spacing: 0.035em; text-transform: uppercase; }
+.academic-heading-compact h1 { margin: 0; color: var(--navy-deep); font-size: clamp(2rem, 3.6vw, 2.75rem); font-weight: 800; line-height: 1.1; letter-spacing: -0.055em; }
+.academic-heading-compact h1 > span { color: var(--navy-soft); }
+.profile-roadmap .roadmap-records { margin-top: 38px; }
+.profile-roadmap .profile-record { --record-accent: #4b527b; min-height: 174px; margin: 0; padding: 18px 16px 14px; gap: 8px; border: 1px solid #cbd0df; border-radius: 10px; background: #f0f2f8; }
+.profile-roadmap .profile-record::before { top: -17px; left: 14px; width: 10px; height: 10px; border-color: #fafaf8; background: var(--record-accent); box-shadow: 0 0 0 1px var(--record-accent); }
+.profile-roadmap .profile-record::after { display: block; top: -12px; left: 19px; right: auto; bottom: auto; width: calc(100% + 24px); height: 1px; background: #cbd0d8; }
+.profile-roadmap .profile-record:last-child::after { display: none; }
+.profile-roadmap .profile-record .profile-record-kind { color: var(--record-accent); font-size: 0.875rem; font-weight: 650; letter-spacing: 0.02em; }
+.profile-roadmap .profile-record h3 { font-size: 1.125rem; }
+.profile-roadmap .profile-record .profile-record-date { margin-top: auto; border-color: #d8dbe0; background: rgba(255,255,255,0.8); color: var(--record-accent); font-weight: 600; }
+.profile-roadmap .profile-record-honor::before { transform: rotate(45deg); border-radius: 1px; }
+.profile-roadmap .profile-record-membership { --record-accent: #747b84; border-color: #dedfe2; background: #fcfcfc; }
+.profile-roadmap .profile-record-membership::before { border: 2px solid #8b929a; border-radius: 50%; background: #fff; box-shadow: none; }
+.profile-roadmap .profile-record-membership h3 { font-size: 1.0625rem; font-weight: 650; }
+.profile-roadmap .profile-record-membership .profile-record-date { padding-inline: 0; border-color: transparent; background: transparent; font-weight: 400; }
+.profile-roadmap .profile-record-scholarship { --record-accent: #466b5a; border-color: #b7cbbb; background: #edf4ef; }
+.profile-roadmap .profile-record-scholarship::before { border-radius: 3px; }
+.profile-roadmap .profile-record-scholarship h3 { color: #2d4c3d; }
+@media (max-width: 900px) and (min-width: 621px) {
+  .profile-roadmap .profile-record:nth-child(2n)::after { display: none; }
+}
+@media (max-width: 620px) {
+  .academic-heading-compact { margin-bottom: 20px; }
+  .profile-roadmap .roadmap-records { margin-top: 24px; }
+  .profile-roadmap .profile-roadmap-list { margin-left: 16px; }
+  .profile-roadmap .profile-record { min-height: 0; padding: 14px 16px; }
+  .profile-roadmap .profile-record::before { top: 18px; left: -23px; }
+  .profile-roadmap .profile-record::after,
+  .profile-roadmap .profile-record:nth-child(2n)::after,
+  .profile-roadmap .profile-record:nth-child(4n)::after { display: block; top: 23px; left: -18px; right: auto; bottom: auto; width: 1px; height: calc(100% + 20px); }
+  .profile-roadmap .profile-record:last-child::after { display: none; }
+  .profile-roadmap .profile-record .profile-record-date { margin-top: 4px; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
