@@ -2034,15 +2034,6 @@ figcaption { margin-top: 13px; color: var(--muted); font-size: 0.86rem; }
   line-height: 1.45;
 }
 
-.profile-milestone-math {
-  border-color: #b49242;
-  background:
-    linear-gradient(140deg, rgba(255,255,255,0.045), transparent 48%),
-    linear-gradient(125deg, var(--navy-deep), #35395f);
-  box-shadow: 0 10px 26px rgba(25,28,62,0.12), inset 0 0 0 1px rgba(234,210,139,0.12), inset 0 1px 0 rgba(255,255,255,0.12);
-  color: var(--white);
-}
-
 .profile-milestone-math::before {
   content: "";
   position: absolute;
@@ -2050,7 +2041,7 @@ figcaption { margin-top: 13px; color: var(--muted); font-size: 0.86rem; }
   bottom: -40px;
   width: 110px;
   height: 150px;
-  border: 1px solid rgba(229,203,131,0.12);
+  border: 1px solid rgba(150,118,36,0.16);
   transform: skewX(-28deg);
   z-index: -1;
   pointer-events: none;
@@ -2067,15 +2058,15 @@ figcaption { margin-top: 13px; color: var(--muted); font-size: 0.86rem; }
 }
 
 .profile-milestone-math .profile-milestone-score {
-  color: #ead28b;
+  color: #8a6d24;
 }
 
 .profile-milestone-math .profile-milestone-score span {
-  color: #e0e1eb;
+  color: #647268;
 }
 
 .profile-milestone-math .profile-milestone-context {
-  color: #e0e1eb;
+  color: #58665b;
 }
 
 .profile-milestone-catia,
@@ -2584,7 +2575,7 @@ figcaption { margin-top: 13px; color: var(--muted); font-size: 0.86rem; }
 }
 
 /* Scope emphasis; gold decoration is reserved for first-place achievements. */
-.profile-milestone-math .profile-milestone-context strong { color: #ead28b; font-weight: 750; }
+.profile-milestone-math .profile-milestone-context strong { color: #7d611d; font-weight: 750; }
 .profile-milestone-catia .profile-milestone-context strong { color: #5c5340; font-weight: 700; }
 .profile-milestone-lvp .profile-milestone-context strong { color: #244b69; font-weight: 700; }
 /* Chronological highlights wrap two per row; smaller records keep their roadmap. */
@@ -2594,8 +2585,8 @@ figcaption { margin-top: 13px; color: var(--muted); font-size: 0.86rem; }
 }
 .profile-records > .profile-milestone:nth-child(even) { padding-left: 44px; }
 .profile-milestone-math {
-  border-color: #e5c873;
-  box-shadow: 0 0 0 2px #d9b95f, 0 10px 26px rgba(25,28,62,0.12), inset 0 1px 0 rgba(255,245,205,0.24);
+  border-color: #c6a95f;
+  box-shadow: 0 0 0 2px rgba(189,155,73,0.65), 0 8px 22px rgba(112,88,35,0.07), inset 0 1px 0 rgba(255,255,255,0.9);
 }
 .profile-roadmap { grid-column: 1 / -1; min-width: 0; }
 .profile-roadmap-list {
@@ -2898,7 +2889,7 @@ figcaption { margin-top: 13px; color: var(--muted); font-size: 0.86rem; }
 /* Native links make the complete achievement cards clickable. */
 .profile-records > .profile-milestone { padding: 0; }
 .profile-records > .profile-milestone:nth-child(even) { padding-left: 0; }
-.profile-milestone-link {
+:is(.profile-milestone-link, .profile-milestone-content) {
   display: block;
   min-height: 204px;
   height: 100%;
@@ -2907,7 +2898,7 @@ figcaption { margin-top: 13px; color: var(--muted); font-size: 0.86rem; }
   color: inherit;
   text-decoration: none;
 }
-.profile-milestone:nth-child(even) .profile-milestone-link { padding-left: 44px; }
+.profile-milestone:nth-child(even) :is(.profile-milestone-link, .profile-milestone-content) { padding-left: 44px; }
 .profile-milestone-link:hover .profile-milestone-title h3 { text-decoration: underline; text-underline-offset: 4px; }
 .profile-milestone:focus-within { outline: 3px solid var(--navy-soft); outline-offset: 5px; }
 .profile-milestone-link:focus-visible { outline: 2px solid currentColor; outline-offset: -5px; }
@@ -2918,13 +2909,13 @@ figcaption { margin-top: 13px; color: var(--muted); font-size: 0.86rem; }
   .site-page-nav { display: grid; grid-template-columns: minmax(0,0.85fr) minmax(0,1.15fr); width: 100%; gap: 4px; margin-bottom: 12px; }
   .site-page-nav a { min-height: 44px; padding: 9px 10px; font-size: 0.875rem; }
   .academic-page .academic-records { padding-top: 18px; }
-  .profile-milestone-link,
-  .profile-milestone:nth-child(even) .profile-milestone-link { padding: 16px 24px; }
+  :is(.profile-milestone-link, .profile-milestone-content),
+  .profile-milestone:nth-child(even) :is(.profile-milestone-link, .profile-milestone-content) { padding: 16px 24px; }
 }
 
 /* Course results and projects stay paired by subject. */
 .profile-records { grid-template-rows: repeat(3, minmax(0, 1fr)) auto; }
-.profile-records > .profile-milestone .profile-milestone-link {
+.profile-records > .profile-milestone :is(.profile-milestone-link, .profile-milestone-content) {
   display: flex;
   flex-direction: column;
   min-height: 204px;
@@ -2948,18 +2939,18 @@ figcaption { margin-top: 13px; color: var(--muted); font-size: 0.86rem; }
 .profile-records > .profile-project-card { grid-column: 7 / -1; }
 .profile-records > .profile-milestone.profile-course-card,
 .profile-records > .profile-milestone.profile-project-card { padding: 0; }
-.profile-records > .profile-course-card .profile-milestone-link { padding-left: clamp(32px, 4.5vw, 54px); }
-.profile-records > .profile-project-card .profile-milestone-link { padding-left: 44px; }
+.profile-records > .profile-course-card :is(.profile-milestone-link, .profile-milestone-content) { padding-left: clamp(32px, 4.5vw, 54px); }
+.profile-records > .profile-project-card :is(.profile-milestone-link, .profile-milestone-content) { padding-left: 44px; }
 .profile-card-kind { display: none; }
 .profile-milestone-course {
   background:
-    linear-gradient(140deg, rgba(255,255,255,0.045), transparent 48%),
-    linear-gradient(125deg, var(--navy-deep), #35395f);
-  color: var(--white);
+    linear-gradient(135deg, rgba(255,255,255,0.94), transparent 65%),
+    linear-gradient(115deg, #f5f7f4, #e8eee8);
+  color: #2c3b31;
 }
 .profile-milestone-course:not(.profile-milestone-math) {
-  border-color: #99d6af;
-  box-shadow: 0 0 0 1px rgba(112,181,141,0.7), 0 10px 26px rgba(25,28,62,0.12), inset 0 0 0 1px rgba(153,214,175,0.18), inset 0 1px 0 rgba(227,231,243,0.16);
+  border-color: #91b69c;
+  box-shadow: 0 0 0 1px rgba(112,181,141,0.25), 0 8px 22px rgba(35,58,42,0.06), inset 0 1px 0 #fff;
 }
 .profile-milestone-course:not(.profile-milestone-math)::before {
   content: "";
@@ -2968,17 +2959,20 @@ figcaption { margin-top: 13px; color: var(--muted); font-size: 0.86rem; }
   bottom: -40px;
   width: 110px;
   height: 150px;
-  border: 1px solid rgba(220,226,242,0.12);
+  border: 1px solid rgba(85,124,96,0.12);
   transform: skewX(-28deg);
   z-index: -1;
   pointer-events: none;
 }
-.profile-milestone-course .profile-milestone-context { color: #e0e1eb; }
-.profile-milestone-course:not(.profile-milestone-math) .profile-milestone-context strong { color: #d9dce7; font-weight: 400; }
+.profile-milestone-course .profile-milestone-context { color: #58665b; }
+.profile-milestone-course:not(.profile-milestone-math) .profile-milestone-context,
+.profile-milestone-course:not(.profile-milestone-math) .profile-milestone-context strong { color: #58665b; font-weight: 400; }
+.profile-milestone-course:not(.profile-milestone-math) .profile-milestone-score span { color: #647268; }
+.profile-records > .profile-milestone-course:not(.profile-milestone-math) .profile-course-meta { color: #68766c; }
 .profile-course-projects { display: grid; gap: 7px; }
 .profile-course-project { margin: 0; font-size: 0.875rem; line-height: 1.35; }
 .profile-course-project-result,
-.profile-course-project-scope { display: block; color: #d9dce7; font-weight: 400; }
+.profile-course-project-scope { display: block; color: #58665b; font-weight: 400; }
 .profile-records > .profile-course-card .profile-course-meta {
   display: flex;
   align-items: baseline;
@@ -2986,7 +2980,7 @@ figcaption { margin-top: 13px; color: var(--muted); font-size: 0.86rem; }
   gap: 0;
   margin: auto 0 0;
   padding-top: 12px;
-  color: #c8ccdc;
+  color: #68766c;
   font-size: 0.875rem;
   font-weight: 400;
   line-height: 1.4;
@@ -3025,8 +3019,8 @@ figcaption { margin-top: 13px; color: var(--muted); font-size: 0.86rem; }
   .profile-record-columns { display: none; }
   .profile-records > .profile-course-card,
   .profile-records > .profile-project-card { grid-column: auto; }
-  .profile-records > .profile-course-card .profile-milestone-link,
-  .profile-records > .profile-project-card .profile-milestone-link { padding: 14px 24px; }
+  .profile-records > .profile-course-card :is(.profile-milestone-link, .profile-milestone-content),
+  .profile-records > .profile-project-card :is(.profile-milestone-link, .profile-milestone-content) { padding: 14px 24px; }
   .profile-card-kind { display: block; margin: 0 0 8px; color: inherit; font-size: 0.875rem; font-weight: 500; line-height: 1.4; opacity: 0.8; }
   .course-detail { padding-block: 36px; }
 }
