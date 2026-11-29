@@ -3131,7 +3131,7 @@ figcaption { margin-top: 13px; color: var(--muted); font-size: 0.86rem; }
   box-shadow: inset 3px 0 0 var(--navy-soft);
 }
 .portfolio-identity-copy { min-width: 0; }
-.portfolio-identity-name { margin: 0 0 5px; color: var(--navy-deep); font-size: 2rem; font-weight: 750; line-height: 1.1; letter-spacing: -0.045em; }
+.portfolio-identity-name { margin: 0 0 5px; color: var(--navy-deep); font-size: clamp(3.15rem, 5vw, 4.25rem); font-weight: 800; line-height: 1.1; letter-spacing: -0.055em; }
 .portfolio-identity-name span:last-child { color: #8a6d24; }
 .portfolio-identity-role { margin: 0; color: var(--navy-deep); font-size: 1rem; line-height: 1.5; }
 .portfolio-identity-school { margin: 1px 0 0; color: var(--muted); font-size: 0.875rem; line-height: 1.5; }
@@ -3147,7 +3147,7 @@ figcaption { margin-top: 13px; color: var(--muted); font-size: 0.86rem; }
 }
 @media (max-width: 620px) {
   .portfolio-identity { margin-top: 18px; padding: 19px 23px; gap: 12px; }
-  .portfolio-identity-name { font-size: 1.875rem; }
+  .portfolio-identity-name { font-size: clamp(2.65rem, 14vw, 3.5rem); }
   .portfolio-identity .personal-links { gap: 8px 14px; }
   .portfolio-identity .personal-resume { padding-inline: 12px; }
   .portfolio-identity .email-contact { max-width: none; }
