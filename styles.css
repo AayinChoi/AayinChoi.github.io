@@ -3285,7 +3285,7 @@ html[data-theme="dark"] :is(
   .portfolio-intro h1 span:last-child, .personal-affiliation, .personal-degree,
   .personal-facts dd, .personal-capabilities dd, .personal-links a,
   .personal-links .personal-email-toggle, .email-copy-status, .project-directory a,
-  .index-achievements, .index-achievements strong, .case-proof strong,
+  .index-achievements, .index-achievements strong, .case-proof > div:not(.case-proof-primary) strong,
   .case-assembly-copy li, .case-capabilities li, .case-drawing-jump,
   .lvp-hero-context strong, .lvp-story-number, .lvp-story-result,
   .academic-heading-balanced h1, .academic-section-heading h2,
@@ -3365,4 +3365,55 @@ html[data-theme="dark"] .drawing-selector:hover { border-color: #a1a9c1; }
 
 @media (prefers-reduced-motion: reduce) {
   .site-page-nav a { transition: none; }
+}
+
+/* A still metallic highlight, restricted to the existing gold achievements. */
+:root {
+  --score-gold-sheen: linear-gradient(172deg, #806018 0%, #9f792b 30%, #8d691f 44%, #ad8739 49%, #906d24 56%, #775817 80%, #987226 100%);
+  --score-gold-shadow: 0 1px 1px rgba(94,67,17,0.07);
+  --score-gold-light-sheen: linear-gradient(172deg, #c9aa68 0%, #e5cd93 30%, #ddc184 44%, #fff0c5 49%, #e7cf98 55%, #c5a466 80%, #e7d09a 100%);
+}
+.profile-milestone-math .profile-milestone-score,
+.calc-score-value {
+  --score-gold-sheen: var(--score-gold-light-sheen);
+  --score-gold-shadow: 0 1px 2px rgba(0,0,0,0.12), 0 0 10px rgba(225,195,118,0.08);
+}
+html[data-theme="dark"] {
+  --score-gold-sheen: var(--score-gold-light-sheen);
+  --score-gold-shadow: 0 1px 2px rgba(0,0,0,0.12), 0 0 10px rgba(225,195,118,0.08);
+}
+
+@supports ((background-clip: text) or (-webkit-background-clip: text)) {
+  .case-proof-primary strong,
+  .profile-milestone-math .profile-milestone-score,
+  .profile-milestone-catia .profile-milestone-score,
+  .calc-score-value,
+  .calc-exam-final .calc-exam-score strong {
+    background-image: var(--score-gold-sheen);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: var(--score-gold-shadow);
+  }
+
+  /* Denominators keep their existing solid color and their quieter emphasis. */
+  .case-proof-primary strong > span,
+  .profile-milestone-math .profile-milestone-score > span,
+  .profile-milestone-catia .profile-milestone-score > span {
+    -webkit-text-fill-color: currentColor;
+    text-shadow: none;
+  }
+}
+
+/* Text remains readable when background artwork is suppressed. */
+@media (forced-colors: active), print {
+  .case-proof-primary strong,
+  .profile-milestone-math .profile-milestone-score,
+  .profile-milestone-catia .profile-milestone-score,
+  .calc-score-value,
+  .calc-exam-final .calc-exam-score strong {
+    background-image: none;
+    -webkit-text-fill-color: currentColor;
+    text-shadow: none;
+  }
 }
