@@ -6,7 +6,7 @@
   <meta name="description" content="CATIA V5 reverse-engineering case study by Aayin Choi: ten parts, two subassemblies, and 44 technical drawing sheets.">
   <title>CATIA V5 Stapler Project | Aayin Choi</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=e1a136e79c">
+  <link rel="stylesheet" href="styles.css?v=9ece25aa95">
 </head>
 <body id="top" class="project-detail-page">
   <header class="site-header site-header-with-nav">
@@ -94,44 +94,50 @@
           <p class="eyebrow">Selected engineering drawings</p>
           <h2 id="drawing-section-title">Parts, subassemblies, and the complete system.</h2>
         </div>
-        <p>Two component sheets and three assembly sheets show dimensioned geometry, assembly relationships, item balloons, and bills of materials.</p>
+        <p>Dimensioned parts, exploded views, and bills of materials.</p>
       </header>
 
       <div class="drawing-viewer">
-        <a class="drawing-stage" id="drawing-stage" href="catia-drawings/stapler-assembly.png" target="_blank" rel="noopener" aria-label="Enlarge Complete stapler assembly" aria-haspopup="dialog">
-          <img id="drawing-preview-image" src="catia-drawings/stapler-assembly.png" alt="Stapler assembly sheet with exploded and assembled views and a bill of materials identifying Body, Magazine, Cover, and Pivot Pin." width="2386" height="1842" loading="lazy" decoding="async">
+        <a class="drawing-stage" id="drawing-stage" href="catia-drawings/cover.png" target="_blank" rel="noopener" aria-label="Open original Cover drawing">
+          <img id="drawing-preview-image" src="catia-drawings/cover.png" alt="Cover component sheet showing dimensioned orthographic views, the curved profile, internal ribs, and an isometric view." width="2384" height="1844" loading="lazy" decoding="async">
         </a>
         <div class="drawing-detail">
-          <p class="drawing-kind" id="drawing-kind">Final assembly</p>
-          <h3 id="drawing-title">Complete stapler assembly</h3>
-          <p class="drawing-description" id="drawing-description">The Body and Magazine subassemblies join the Cover and Pivot Pin in the final system. Exploded and assembled views show the same components in context.</p>
-          <ul class="drawing-focus" id="drawing-focus"><li>Subassembly hierarchy</li><li>Item balloons and bill of materials</li></ul>
-          <p class="drawing-sheet" id="drawing-sheet">STAPLER · 1 of 1</p>
-          <button class="drawing-enlarge" id="drawing-enlarge" type="button" aria-haspopup="dialog">Enlarge drawing</button>
-          <a class="drawing-original" id="drawing-original" href="catia-drawings/stapler-assembly.png" target="_blank" rel="noopener">Open original image</a>
+          <p class="drawing-kind" id="drawing-kind">Component drawing</p>
+          <h3 id="drawing-title">Cover</h3>
+          <p class="drawing-description" id="drawing-description">Orthographic and isometric views · Dimensions in mm.</p>
+          <dl class="drawing-info">
+            <div><dt>Sheet</dt><dd id="drawing-sheet">1/10</dd></div>
+            <div><dt>Scale</dt><dd id="drawing-scale">2:3</dd></div>
+          </dl>
+          <a class="drawing-original" id="drawing-original" href="catia-drawings/cover.png" target="_blank" rel="noopener">Open original image</a>
         </div>
       </div>
-      <div class="drawing-selection-heading"><p>Select a sheet</p><span>3 assembly sheets · 2 component sheets</span></div>
+      <div class="drawing-selection-heading"><p>Select a sheet</p><span>2 component sheets · 3 assembly sheets</span></div>
       <div class="drawing-selectors" role="group" aria-label="Select an engineering drawing">
-          <button class="drawing-selector" type="button" data-drawing-index="0" aria-pressed="true" aria-label="Show Complete stapler assembly">
-            <span class="drawing-selector-image"><img src="catia-drawings/stapler-assembly.png" alt="" width="2386" height="1842" loading="lazy" decoding="async"></span>
-            <span class="drawing-selector-title">Complete assembly</span>
-          </button>
-          <button class="drawing-selector" type="button" data-drawing-index="1" aria-pressed="false" aria-label="Show Body subassembly">
-            <span class="drawing-selector-image"><img src="catia-drawings/body-assembly.png" alt="" width="2376" height="1842" loading="lazy" decoding="async"></span>
-            <span class="drawing-selector-title">Body assembly</span>
-          </button>
-          <button class="drawing-selector" type="button" data-drawing-index="2" aria-pressed="false" aria-label="Show Magazine subassembly">
-            <span class="drawing-selector-image"><img src="catia-drawings/magazine-assembly.png" alt="" width="2390" height="1846" loading="lazy" decoding="async"></span>
-            <span class="drawing-selector-title">Magazine assembly</span>
-          </button>
-          <button class="drawing-selector" type="button" data-drawing-index="3" aria-pressed="false" aria-label="Show Upper magazine">
-            <span class="drawing-selector-image"><img src="catia-drawings/upper-magazine.png" alt="" width="2390" height="1846" loading="lazy" decoding="async"></span>
-            <span class="drawing-selector-title">Upper magazine</span>
-          </button>
-          <button class="drawing-selector" type="button" data-drawing-index="4" aria-pressed="false" aria-label="Show Cover">
+          <button class="drawing-selector" type="button" data-drawing-index="0" aria-pressed="true" aria-label="Show Cover, sheet 1/10">
             <span class="drawing-selector-image"><img src="catia-drawings/cover.png" alt="" width="2384" height="1844" loading="lazy" decoding="async"></span>
             <span class="drawing-selector-title">Cover</span>
+            <span class="drawing-selector-sheet">Sheet 1/10</span>
+          </button>
+          <button class="drawing-selector" type="button" data-drawing-index="1" aria-pressed="false" aria-label="Show Upper magazine, sheet 1/9">
+            <span class="drawing-selector-image"><img src="catia-drawings/upper-magazine.png" alt="" width="2390" height="1846" loading="lazy" decoding="async"></span>
+            <span class="drawing-selector-title">Upper magazine</span>
+            <span class="drawing-selector-sheet">Sheet 1/9</span>
+          </button>
+          <button class="drawing-selector" type="button" data-drawing-index="2" aria-pressed="false" aria-label="Show Body subassembly, sheet 1/1">
+            <span class="drawing-selector-image"><img src="catia-drawings/body-assembly.png" alt="" width="2376" height="1842" loading="lazy" decoding="async"></span>
+            <span class="drawing-selector-title">Body assembly</span>
+            <span class="drawing-selector-sheet">Sheet 1/1</span>
+          </button>
+          <button class="drawing-selector" type="button" data-drawing-index="3" aria-pressed="false" aria-label="Show Magazine subassembly, sheet 1/1">
+            <span class="drawing-selector-image"><img src="catia-drawings/magazine-assembly.png" alt="" width="2390" height="1846" loading="lazy" decoding="async"></span>
+            <span class="drawing-selector-title">Magazine assembly</span>
+            <span class="drawing-selector-sheet">Sheet 1/1</span>
+          </button>
+          <button class="drawing-selector" type="button" data-drawing-index="4" aria-pressed="false" aria-label="Show Complete stapler assembly, sheet 1/1">
+            <span class="drawing-selector-image"><img src="catia-drawings/stapler-assembly.png" alt="" width="2386" height="1842" loading="lazy" decoding="async"></span>
+            <span class="drawing-selector-title">Complete assembly</span>
+            <span class="drawing-selector-sheet">Sheet 1/1</span>
           </button>
       </div>
       <p class="drawing-selection-status" id="drawing-selection-status" role="status" aria-live="polite"></p>
@@ -180,69 +186,26 @@
       </div>
     </section>
   </main>
-  <dialog class="drawing-lightbox" id="drawing-lightbox" aria-labelledby="drawing-dialog-title">
-    <div class="drawing-lightbox-header">
-      <div><p>Selected engineering drawing</p><h2 id="drawing-dialog-title">Complete stapler assembly</h2></div>
-      <button class="drawing-close" id="drawing-close" type="button" autofocus>Close</button>
-    </div>
-    <div class="drawing-lightbox-viewport" id="drawing-lightbox-viewport" tabindex="0" aria-label="Drawing image; scroll to inspect in full-size view">
-      <img id="drawing-lightbox-image" alt="" draggable="false">
-    </div>
-    <div class="drawing-lightbox-toolbar">
-      <button id="drawing-previous" type="button">Previous</button>
-      <span id="drawing-position" aria-live="polite">1 of 5</span>
-      <button id="drawing-next" type="button">Next</button>
-      <button class="drawing-zoom" id="drawing-zoom" type="button" aria-pressed="false">Full size</button>
-    </div>
-  </dialog>
   <script>
     (() => {
-      const drawings = [{"file":"stapler-assembly.png","title":"Complete stapler assembly","short":"Complete assembly","kind":"Final assembly","sheet":"STAPLER · 1 of 1","description":"The Body and Magazine subassemblies join the Cover and Pivot Pin in the final system. Exploded and assembled views show the same components in context.","focus":["Subassembly hierarchy","Item balloons and bill of materials"],"alt":"Stapler assembly sheet with exploded and assembled views and a bill of materials identifying Body, Magazine, Cover, and Pivot Pin.","src":"catia-drawings/stapler-assembly.png","width":2386,"height":1842},{"file":"body-assembly.png","title":"Body subassembly","short":"Body assembly","kind":"Subassembly","sheet":"BODY · 1 of 1","description":"The Base, Anvil, and Anti-Slip Rubber form the Body subassembly. Item balloons connect the exploded view to the three entries in the bill of materials.","focus":["Three-part subassembly","Exploded and assembled views"],"alt":"Body assembly sheet showing the Base, Anvil, and Anti-Slip Rubber, with item balloons and a three-part bill of materials.","src":"catia-drawings/body-assembly.png","width":2376,"height":1842},{"file":"magazine-assembly.png","title":"Magazine subassembly","short":"Magazine assembly","kind":"Subassembly","sheet":"MAGAZINE · 1 of 1","description":"Five modeled parts form the Magazine: Upper Magazine, Staple Pusher, Holder, Lower Magazine, and Stopper. The sheet pairs their exploded arrangement with the assembled mechanism.","focus":["Five-part subassembly","Item balloons and bill of materials"],"alt":"Magazine assembly sheet with exploded and assembled views and a five-part bill of materials.","src":"catia-drawings/magazine-assembly.png","width":2390,"height":1846},{"file":"upper-magazine.png","title":"Upper magazine","short":"Upper magazine","kind":"Component drawing","sheet":"UPPER MAGAZINE · Sheet 01/09","description":"Orthographic and isometric views locate holes, slots, and the pivot-end geometry. Linear dimensions, diameters, radii, and a general fillet note describe the component.","focus":["Multiple-view dimensioning","Hole and fillet callouts"],"alt":"Upper Magazine component sheet with dimensioned orthographic and isometric views, hole diameters, radii, and a fillet note.","src":"catia-drawings/upper-magazine.png","width":2390,"height":1846},{"file":"cover.png","title":"Cover","short":"Cover","kind":"Component drawing","sheet":"COVER · Sheet 01/10","description":"Orthographic and isometric views describe the curved outer profile and internal rib layout. Linear dimensions and radius callouts capture the overall shape and key features.","focus":["Curved profile and internal ribs","Linear and radius dimensions"],"alt":"Cover component sheet showing dimensioned orthographic views, the curved profile, internal ribs, and an isometric view.","src":"catia-drawings/cover.png","width":2384,"height":1844}];
+      const drawings = [{"file":"cover.png","title":"Cover","short":"Cover","kind":"Component drawing","sheet":"1/10","description":"Orthographic and isometric views · Dimensions in mm.","alt":"Cover component sheet showing dimensioned orthographic views, the curved profile, internal ribs, and an isometric view.","src":"catia-drawings/cover.png","width":2384,"height":1844,"scale":"2:3"},{"file":"upper-magazine.png","title":"Upper magazine","short":"Upper magazine","kind":"Component drawing","sheet":"1/9","description":"Orthographic and isometric views · Dimensions in mm.","alt":"Upper Magazine component sheet with dimensioned orthographic and isometric views, hole diameters, radii, and a fillet note.","src":"catia-drawings/upper-magazine.png","width":2390,"height":1846,"scale":"2:3"},{"file":"body-assembly.png","title":"Body subassembly","short":"Body assembly","kind":"Subassembly","sheet":"1/1","description":"3 parts · Exploded and assembled views · BOM.","alt":"Body assembly sheet showing the Base, Anvil, and Anti-Slip Rubber, with item balloons and a three-part bill of materials.","src":"catia-drawings/body-assembly.png","width":2376,"height":1842,"scale":"2:3"},{"file":"magazine-assembly.png","title":"Magazine subassembly","short":"Magazine assembly","kind":"Subassembly","sheet":"1/1","description":"5 parts · Exploded and assembled views · BOM.","alt":"Magazine assembly sheet with exploded and assembled views and a five-part bill of materials.","src":"catia-drawings/magazine-assembly.png","width":2390,"height":1846,"scale":"2:3"},{"file":"stapler-assembly.png","title":"Complete stapler assembly","short":"Complete assembly","kind":"Final assembly","sheet":"1/1","description":"Final assembly · Exploded and assembled views · BOM.","alt":"Stapler assembly sheet with exploded and assembled views and a bill of materials identifying Body, Magazine, Cover, and Pivot Pin.","src":"catia-drawings/stapler-assembly.png","width":2386,"height":1842,"scale":"2:3"}];
       const selectors = [...document.querySelectorAll('[data-drawing-index]')];
       const stage = document.querySelector('#drawing-stage');
       const preview = document.querySelector('#drawing-preview-image');
       const kind = document.querySelector('#drawing-kind');
       const title = document.querySelector('#drawing-title');
       const description = document.querySelector('#drawing-description');
-      const focus = document.querySelector('#drawing-focus');
       const sheet = document.querySelector('#drawing-sheet');
+      const scale = document.querySelector('#drawing-scale');
       const original = document.querySelector('#drawing-original');
       const status = document.querySelector('#drawing-selection-status');
-      const dialog = document.querySelector('#drawing-lightbox');
-      const dialogTitle = document.querySelector('#drawing-dialog-title');
-      const dialogImage = document.querySelector('#drawing-lightbox-image');
-      const viewport = document.querySelector('#drawing-lightbox-viewport');
-      const position = document.querySelector('#drawing-position');
-      const zoomButton = document.querySelector('#drawing-zoom');
       let selected = 0;
-      let zoomed = false;
 
-      function setZoom(value) {
-        zoomed = value;
-        viewport.classList.toggle('is-zoomed', value);
-        zoomButton.setAttribute('aria-pressed', String(value));
-        zoomButton.textContent = value ? 'Fit view' : 'Full size';
-        viewport.scrollTop = 0;
-        viewport.scrollLeft = 0;
-      }
-
-      function updateDialog() {
-        const drawing = drawings[selected];
-        dialogTitle.textContent = drawing.title;
-        dialogImage.src = drawing.src;
-        dialogImage.alt = drawing.alt;
-        dialogImage.width = drawing.width;
-        dialogImage.height = drawing.height;
-        dialogImage.style.setProperty('--drawing-width', drawing.width + 'px');
-        position.textContent = (selected + 1) + ' of ' + drawings.length;
-        setZoom(false);
-      }
-
-      function selectDrawing(index, announce = true) {
+      function selectDrawing(index) {
         selected = (index + drawings.length) % drawings.length;
         const drawing = drawings[selected];
         stage.href = drawing.src;
-        stage.setAttribute('aria-label', 'Enlarge ' + drawing.title);
+        stage.setAttribute('aria-label', 'Open original ' + drawing.title + ' drawing');
         preview.src = drawing.src;
         preview.alt = drawing.alt;
         preview.width = drawing.width;
@@ -250,24 +213,11 @@
         kind.textContent = drawing.kind;
         title.textContent = drawing.title;
         description.textContent = drawing.description;
-        focus.replaceChildren(...drawing.focus.map(text => {
-          const item = document.createElement('li');
-          item.textContent = text;
-          return item;
-        }));
         sheet.textContent = drawing.sheet;
+        scale.textContent = drawing.scale;
         original.href = drawing.src;
         selectors.forEach((button, i) => button.setAttribute('aria-pressed', String(i === selected)));
-        if (announce) status.textContent = drawing.title + ', sheet ' + (selected + 1) + ' of ' + drawings.length + ' selected.';
-        if (dialog.open) updateDialog();
-      }
-
-      function openDrawing(event) {
-        if (typeof dialog.showModal !== 'function') return;
-        event.preventDefault();
-        updateDialog();
-        dialog.showModal();
-        document.documentElement.classList.add('drawing-view-open');
+        status.textContent = drawing.title + ', sheet ' + drawing.sheet + ' selected.';
       }
 
       selectors.forEach((button, index) => {
@@ -283,26 +233,6 @@
           selectDrawing(next);
           selectors[selected].focus();
         });
-      });
-      stage.addEventListener('click', openDrawing);
-      document.querySelector('#drawing-enlarge').addEventListener('click', openDrawing);
-      document.querySelector('#drawing-close').addEventListener('click', () => dialog.close());
-      document.querySelector('#drawing-previous').addEventListener('click', () => selectDrawing(selected - 1));
-      document.querySelector('#drawing-next').addEventListener('click', () => selectDrawing(selected + 1));
-      zoomButton.addEventListener('click', () => setZoom(!zoomed));
-      dialogImage.addEventListener('click', () => setZoom(!zoomed));
-      dialog.addEventListener('keydown', event => {
-        if (event.key === 'ArrowRight' && !zoomed) { event.preventDefault(); selectDrawing(selected + 1); }
-        if (event.key === 'ArrowLeft' && !zoomed) { event.preventDefault(); selectDrawing(selected - 1); }
-      });
-      dialog.addEventListener('click', event => {
-        if (event.target !== dialog) return;
-        const bounds = dialog.getBoundingClientRect();
-        if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
-      });
-      dialog.addEventListener('close', () => {
-        document.documentElement.classList.remove('drawing-view-open');
-        setZoom(false);
       });
     })();
   </script>
