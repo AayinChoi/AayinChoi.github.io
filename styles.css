@@ -3203,7 +3203,7 @@ figcaption { margin-top: 13px; color: var(--muted); font-size: 0.86rem; }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
 
-/* Optional theme controls. The existing light palette remains the default. */
+/* Theme controls. HTML starts dark; an explicit saved choice can enable light. */
 :root { color-scheme: light; }
 .site-header-controls { display: flex; align-items: center; gap: 12px; min-width: 0; }
 .theme-toggle {

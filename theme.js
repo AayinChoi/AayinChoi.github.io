@@ -1,17 +1,18 @@
-/* Light is the default; only an explicit saved choice enables dark mode. */
+/* Dark is the default; an explicit saved light preference takes priority. */
 (() => {
   'use strict';
   const storageKey = 'aayin-portfolio-theme';
   const root = document.documentElement;
-  let theme = 'light';
+  const resolveTheme = value => value === 'light' ? 'light' : 'dark';
+  let theme = 'dark';
   try {
-    if (localStorage.getItem(storageKey) === 'dark') theme = 'dark';
+    theme = resolveTheme(localStorage.getItem(storageKey));
   } catch {
     // Theme switching still works when browser storage is unavailable.
   }
 
   function applyTheme(value) {
-    theme = value === 'dark' ? 'dark' : 'light';
+    theme = resolveTheme(value);
     root.dataset.theme = theme;
     document.querySelectorAll('.theme-toggle').forEach(button => {
       const label = `Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`;
