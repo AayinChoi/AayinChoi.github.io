@@ -3117,6 +3117,43 @@ figcaption { margin-top: 13px; color: var(--muted); font-size: 0.86rem; }
   .profile-roadmap .profile-record .profile-record-date { margin-top: 6px; padding-top: 10px; }
 }
 
+/* A compact identity and direct contact access before the project portfolio. */
+.portfolio-identity {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 18px 30px;
+  margin-top: 24px;
+  padding: 18px 28px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: linear-gradient(110deg, rgba(255,255,255,0.8), rgba(236,232,222,0.55));
+  box-shadow: inset 3px 0 0 var(--navy-soft);
+}
+.portfolio-identity-copy { min-width: 0; }
+.portfolio-identity-name { margin: 0 0 5px; color: var(--navy-deep); font-size: 2rem; font-weight: 750; line-height: 1.1; letter-spacing: -0.045em; }
+.portfolio-identity-name span:last-child { color: #8a6d24; }
+.portfolio-identity-role { margin: 0; color: var(--navy-deep); font-size: 1rem; line-height: 1.5; }
+.portfolio-identity-school { margin: 1px 0 0; color: var(--muted); font-size: 0.875rem; line-height: 1.5; }
+.portfolio-identity-contact { min-width: 0; }
+.portfolio-identity .personal-links { margin: 0; gap: 8px 20px; }
+.portfolio-identity .personal-links a,
+.portfolio-identity .personal-email-toggle { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+.portfolio-identity .personal-resume { padding: 9px 15px; }
+.portfolio-identity .email-contact { max-width: 320px; }
+.portfolio-identity + .portfolio-intro { margin-top: 20px; }
+@media (max-width: 760px) {
+  .portfolio-identity { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+}
+@media (max-width: 620px) {
+  .portfolio-identity { margin-top: 18px; padding: 19px 23px; gap: 12px; }
+  .portfolio-identity-name { font-size: 1.875rem; }
+  .portfolio-identity .personal-links { gap: 8px 14px; }
+  .portfolio-identity .personal-resume { padding-inline: 12px; }
+  .portfolio-identity .email-contact { max-width: none; }
+  .portfolio-identity + .portfolio-intro { margin-top: 16px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
