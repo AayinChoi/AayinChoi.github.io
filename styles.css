@@ -3417,3 +3417,59 @@ html[data-theme="dark"] {
     text-shadow: none;
   }
 }
+
+/* Neutral academic introductions let the achievement cards hold the accents. */
+html .academic-page .personal-intro,
+html .academic-page .academic-heading-balanced {
+  --quiet-surface: #eeede8;
+  --quiet-heading: #34363b;
+  --quiet-body: #52555c;
+  --quiet-muted: #666a73;
+  --quiet-line: rgba(50,54,63,0.17);
+  --theme-heading: var(--quiet-heading);
+  --theme-secondary: var(--quiet-body);
+  --gold: var(--quiet-muted);
+  background: var(--quiet-surface);
+  border-color: var(--quiet-line);
+  box-shadow: none;
+}
+html[data-theme="dark"] .academic-page :is(.personal-intro, .academic-heading-balanced) {
+  --quiet-surface: #1c1e24;
+  --quiet-heading: #e5e5e3;
+  --quiet-body: #c5c6cb;
+  --quiet-muted: #b0b2ba;
+  --quiet-line: rgba(215,217,226,0.15);
+}
+html .academic-page .personal-intro .portfolio-panel-name,
+html .academic-page .personal-intro .portfolio-panel-name span:last-child,
+html .academic-page .academic-heading-balanced h1,
+html .academic-page .academic-heading-balanced h1 span {
+  color: var(--quiet-heading);
+}
+html .academic-page .personal-intro .eyebrow,
+html .academic-page .personal-intro .personal-summary-label,
+html .academic-page .academic-heading-balanced .profile-heading-kicker {
+  color: var(--quiet-muted);
+}
+html .academic-page .personal-intro .personal-summary-label::before,
+html .academic-page .academic-heading-balanced::before { display: none; }
+html .academic-page .personal-intro :is(.personal-school, .personal-facts > div + div, .personal-summary, .personal-links),
+html .academic-page .academic-heading-summary { border-color: var(--quiet-line); }
+html .academic-page .academic-heading-links a {
+  color: var(--quiet-body);
+  text-decoration-color: var(--quiet-muted);
+}
+html .academic-page .academic-heading-links a:hover { color: var(--quiet-heading); }
+html .academic-page .personal-intro .personal-links .personal-resume,
+html .academic-page .personal-intro .email-copy-row button {
+  background: #42464e;
+  border-color: #42464e;
+  color: #fff;
+  box-shadow: none;
+}
+html .academic-page .personal-intro .personal-links .personal-resume:hover,
+html .academic-page .personal-intro .email-copy-row button:hover { background: #535862; border-color: #535862; }
+html[data-theme="dark"] .academic-page .personal-intro .personal-links .personal-resume,
+html[data-theme="dark"] .academic-page .personal-intro .email-copy-row button { background: #34373f; border-color: #626670; }
+html[data-theme="dark"] .academic-page .personal-intro .personal-links .personal-resume:hover,
+html[data-theme="dark"] .academic-page .personal-intro .email-copy-row button:hover { background: #444850; border-color: #838791; }
