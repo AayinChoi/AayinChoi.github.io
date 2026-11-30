@@ -3576,46 +3576,26 @@ html[data-theme="dark"] .profile-milestone-silver::before {
 html[data-theme="dark"] .profile-milestone-silver .profile-milestone-context strong { color: #cdd5e2; }
 html[data-theme="dark"] .profile-milestone-silver .profile-project-output { border-color: rgba(188,201,219,0.2); }
 
-/* First-place records have a gold laurel crest; section runner-up keeps silver. */
+/* First-place records use a compact gold ribbon with a clear numeral. */
 .profile-milestone .profile-standing-first {
-  position: relative;
   display: grid;
   place-items: center;
-  width: 62px;
-  height: 50px;
+  width: 44px;
+  height: 48px;
   min-width: 0;
   min-height: 0;
-  padding: 0;
-  margin-block: -8px;
+  padding: 0 0 7px;
+  margin-block: -7px;
   border: 0;
-  border-radius: 0;
-  background: none;
-  box-shadow: none;
-  color: #927128;
-}
-.profile-standing-first .standing-laurel {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  filter: drop-shadow(0 1px 0 rgba(255,255,255,0.45));
+  border-radius: 3px 3px 0 0;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 83%, 0 100%);
+  background: linear-gradient(145deg, #f9edcb 0%, #e7cd8e 44%, #d0af63 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.8), inset 0 0 0 1px rgba(137,105,39,0.45);
+  color: #4b3817;
 }
 .profile-standing-first .standing-number {
-  position: relative;
-  z-index: 1;
-  padding-bottom: 3px;
   font-size: 1.55rem;
   font-weight: 800;
   line-height: 1;
-  letter-spacing: -0.055em;
+  letter-spacing: -0.04em;
 }
-.profile-milestone-math .profile-standing-first,
-html[data-theme="dark"] .profile-milestone .profile-standing-first {
-  color: #d2b879;
-}
-.profile-milestone-math .standing-laurel,
-html[data-theme="dark"] .profile-standing-first .standing-laurel {
-  filter: drop-shadow(0 1px 1px rgba(0,0,0,0.2));
-}
-
-.profile-standing-first .standing-laurel-leaves { opacity: 0.94; }
