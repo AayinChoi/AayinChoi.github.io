@@ -3533,3 +3533,45 @@ html .calculus-progress-page :is(.calc-score-value, .calc-exam-final .calc-exam-
 }
 .calculus-progress-page .calc-exam-grid > li { box-shadow: none; }
 html .calculus-progress-page .calc-exam-grid .calc-exam-final { background: transparent; }
+
+/* LVP section standing uses the same award frame in restrained silver. */
+.profile-milestone-silver {
+  border-color: #9ca4af;
+  background:
+    linear-gradient(135deg, rgba(255,255,255,0.94), transparent 65%),
+    linear-gradient(115deg, #fbfcfd, #edf0f3);
+  box-shadow: 0 8px 24px rgba(70,80,96,0.045), inset 0 0 0 1px rgba(139,151,168,0.18), inset 0 1px 0 #fff;
+}
+.profile-milestone-silver::before {
+  height: 2px;
+  background: linear-gradient(90deg, #8c97a5, #e1e6ed 48%, rgba(139,151,168,0.12));
+}
+.profile-milestone-silver::after {
+  background: linear-gradient(140deg, rgba(139,151,168,0.075), rgba(139,151,168,0));
+}
+.profile-milestone-silver .profile-standing {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 34px;
+  padding: 2px 8px;
+  border: 1px solid #8f9aaa;
+  border-radius: 4px;
+  background: linear-gradient(135deg, #f5f7fa, #cbd3dd);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.75);
+  color: #414c5c;
+  font-size: 1.45rem;
+}
+.profile-milestone-silver .profile-milestone-context { color: #606772; }
+.profile-milestone-silver .profile-milestone-context strong { color: #4d596a; font-weight: 700; }
+.profile-milestone-silver .profile-project-output { border-top-color: rgba(139,151,168,0.23); }
+html[data-theme="dark"] .profile-milestone-silver {
+  border-color: #8995a8;
+  background: linear-gradient(130deg, #2b2e35, #252830 75%);
+  box-shadow: inset 0 0 0 1px rgba(188,201,219,0.08);
+}
+html[data-theme="dark"] .profile-milestone-silver::before {
+  background: linear-gradient(90deg, #8795a9, #cbd5e3 48%, rgba(139,151,168,0.12));
+}
+html[data-theme="dark"] .profile-milestone-silver .profile-milestone-context strong { color: #cdd5e2; }
+html[data-theme="dark"] .profile-milestone-silver .profile-project-output { border-color: rgba(188,201,219,0.2); }
