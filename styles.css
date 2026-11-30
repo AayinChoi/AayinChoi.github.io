@@ -2827,7 +2827,15 @@ figcaption { margin-top: 13px; color: var(--muted); font-size: 0.86rem; }
 .academic-directory a { min-height: 36px; padding-block: 5px; border-bottom: 0; font-size: 0.875rem; }
 
 .academic-heading h1 span { margin-left: 0.08em; }
-.calc-score-value { color: #e4cc8b; font-weight: 750; line-height: inherit; letter-spacing: inherit; }
+.calc-score-value {
+  color: #e4cc8b;
+  font-weight: 750;
+  line-height: inherit;
+  letter-spacing: inherit;
+  /* Keep the final glyph inside the gold text's paint area despite tight tracking. */
+  padding-inline-end: 0.1em;
+  margin-inline-end: -0.1em;
+}
 @media (max-width: 900px) {
   .profile-heading.academic-heading { grid-template-columns: minmax(0,1fr); gap: 0; }
   .academic-heading .profile-heading-copy { min-height: 0; }
