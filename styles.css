@@ -3484,3 +3484,52 @@ html[data-theme="dark"] .academic-page .personal-intro .personal-links .personal
 html[data-theme="dark"] .academic-page .personal-intro .email-copy-row button { background: #34373f; border-color: #626670; }
 html[data-theme="dark"] .academic-page .personal-intro .personal-links .personal-resume:hover,
 html[data-theme="dark"] .academic-page .personal-intro .email-copy-row button:hover { background: #444850; border-color: #838791; }
+
+/* Ongoing coursework uses the same Calculus layout without achievement accents. */
+.pending-score-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+html .profile-milestone-math.profile-milestone-progress {
+  border-color: #7b839c;
+  box-shadow: 0 10px 26px rgba(25,28,62,0.08), inset 0 1px 0 rgba(225,231,247,0.12);
+}
+.profile-milestone-progress::before,
+.profile-milestone-progress::after { display: none; }
+.profile-milestone-progress .profile-milestone-score {
+  min-height: 1em;
+  background-image: none;
+  color: #e2e5ef;
+  -webkit-text-fill-color: currentColor;
+  text-shadow: none;
+}
+.profile-milestone-progress .profile-milestone-context { color: #d7dbea; }
+
+.calculus-progress-page { --gold: #626d8a; }
+html[data-theme="dark"] .calculus-progress-page { --gold: #b8c2dd; }
+html .calculus-progress-page .calc-result {
+  border-color: #7e88a2;
+  box-shadow: 0 14px 34px rgba(25,28,62,0.12), inset 0 0 0 1px rgba(220,227,247,0.08);
+}
+.calculus-progress-page .calc-result-curve { stroke: #b8c2dd; }
+.calculus-progress-page .calc-final-score { min-height: 1em; }
+.calculus-progress-page .calc-exam-score strong {
+  display: inline-block;
+  min-width: 3ch;
+  min-height: 1em;
+}
+html .calculus-progress-page :is(.calc-score-value, .calc-exam-final .calc-exam-score strong) {
+  background-image: none;
+  color: #e2e5ef;
+  -webkit-text-fill-color: currentColor;
+  text-shadow: none;
+}
+.calculus-progress-page .calc-exam-grid > li { box-shadow: none; }
+html .calculus-progress-page .calc-exam-grid .calc-exam-final { background: transparent; }
