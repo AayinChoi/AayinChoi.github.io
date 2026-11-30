@@ -2832,7 +2832,10 @@ figcaption { margin-top: 13px; color: var(--muted); font-size: 0.86rem; }
   font-weight: 750;
   line-height: inherit;
   letter-spacing: inherit;
-  /* Keep the final glyph inside the gold text's paint area despite tight tracking. */
+}
+/* Tight gold text needs paint space beyond the last glyph; retain the optical gap. */
+.calc-score-value,
+.calc-exam-final .calc-exam-score strong {
   padding-inline-end: 0.1em;
   margin-inline-end: -0.1em;
 }
