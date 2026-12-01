@@ -4239,18 +4239,18 @@ html[data-theme="light"] .course-grades-page .course-grade-card .course-letter-p
 }
 html[data-theme="light"] .course-grades-page .course-grade-card .course-letter-pending::after { border-color: rgba(255,255,255,0.55); }
 
-/* Confirmed A grades: bright leaf-green accents and readable solid scores. */
+/* Confirmed A grades: light leaf-green tint with restrained accents and darker scores. */
 html[data-theme="light"] .course-grades-page .course-grade-a {
-  border-color: #5ecc44;
-  background: linear-gradient(135deg, #fffefa, #e4f8de);
-  box-shadow: 0 10px 26px rgba(94,204,68,0.09), inset 0 1px 0 rgba(255,255,255,0.7);
+  border-color: #9bd98b;
+  background: linear-gradient(135deg, #fffefa, #eef8e9);
+  box-shadow: 0 10px 26px rgba(94,204,68,0.04), inset 0 1px 0 rgba(255,255,255,0.7);
 }
-html[data-theme="light"] .course-grades-page .course-grade-a::before { border-color: rgba(94,204,68,0.18); }
+html[data-theme="light"] .course-grades-page .course-grade-a::before { border-color: rgba(94,204,68,0.10); }
 html[data-theme="light"] .course-grades-page .course-grade-a .course-letter-a {
-  border-color: #8ad774;
-  background: linear-gradient(135deg, #f1fff0, #c4f1bf);
+  border-color: #addc9e;
+  background: linear-gradient(135deg, #f6fff4, #d9f2d2);
   color: #347421;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.65), 0 2px 7px rgba(94,204,68,0.1);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.65), 0 2px 7px rgba(94,204,68,0.04);
   text-shadow: none;
 }
 html[data-theme="light"] .course-grades-page .course-grade-a .course-letter-a::before { background: none; }
@@ -4259,7 +4259,7 @@ html[data-theme="light"] .course-grades-page .course-grade-a .course-grade-score
   background: none;
   background-clip: border-box;
   -webkit-background-clip: border-box;
-  color: #3d8d23;
+  color: #2f6522;
   -webkit-text-fill-color: currentColor;
   text-shadow: none;
 }
