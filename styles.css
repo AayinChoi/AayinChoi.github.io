@@ -3796,90 +3796,90 @@ html[data-theme="dark"] .calc-result-adaptive .calc-result-confirmed { padding-t
 }
 
 
-/* Academic light palette: porcelain, ink navy, champagne metal, and sage. */
+/* Academic light palette: petrol, mist, champagne, and fixed dark enamel. */
 html[data-theme="light"] :is(.academic-page, .calculus-page) {
-  --paper: #f5f6f8;
-  --paper-strong: #edf0f4;
-  --ink: #263347;
-  --muted: #626e7e;
-  --navy: #2d405b;
-  --navy-deep: #21324b;
-  --navy-soft: #435875;
-  --scope-accent: #65758c;
-  --gold: #876831;
-  --line: #dce1e8;
+  --paper: #edf3f0;
+  --paper-strong: #e0eae5;
+  --ink: #24433f;
+  --muted: #50685f;
+  --navy: #24554e;
+  --navy-deep: #173f3b;
+  --navy-soft: #3b6c63;
+  --scope-accent: #618278;
+  --gold: #805c2b;
+  --line: #ccdcd5;
   --white: #ffffff;
-  --academic-metal: #876831;
-  --academic-metal-line: #c5b38d;
-  --academic-metal-sheen: linear-gradient(172deg, #735527 0%, #95743b 32%, #82622d 44%, #a1844b 50%, #896934 58%, #735527 82%, #927139 100%);
+  --academic-metal: #805c2b;
+  --academic-metal-line: #bca26e;
+  --academic-metal-sheen: linear-gradient(172deg, #79552a 0%, #a1783e 32%, #8a6230 44%, #9b753a 50%, #936e36 58%, #79552a 82%, #a0783e 100%);
   --score-gold-sheen: var(--academic-metal-sheen);
   --score-gold-shadow: 0 1px 1px rgba(84,65,31,0.05);
   background: var(--paper);
   color: var(--ink);
 }
 html[data-theme="light"] :is(.academic-page, .calculus-page) .site-page-nav {
-  background: #ffffff;
-  border-color: #d8dfe8;
+  background: #f6faf7;
+  border-color: #c6d9cf;
 }
-html[data-theme="light"] :is(.academic-page, .calculus-page) .site-page-nav a:hover { background: #edf1f6; }
-html[data-theme="light"] :is(.academic-page, .calculus-page) .site-page-nav a[aria-current] { background: #263a55; color: #ffffff; }
-html[data-theme="light"] :is(.academic-page, .calculus-page) .site-page-nav a[aria-current]:hover { background: #344c6b; }
-html[data-theme="light"] :is(.academic-page, .calculus-page) .theme-toggle { background: #ffffff; border-color: #cbd4e0; color: #43536a; }
-html[data-theme="light"] :is(.academic-page, .calculus-page) .theme-toggle:hover { background: #edf1f6; border-color: #9cacc0; }
-html[data-theme="light"] :is(.academic-page, .calculus-page) :focus-visible { outline-color: #627c9e; }
+html[data-theme="light"] :is(.academic-page, .calculus-page) .site-page-nav a:hover { background: #dcebe3; }
+html[data-theme="light"] :is(.academic-page, .calculus-page) .site-page-nav a[aria-current] { background: #1f4d45; color: #ffffff; }
+html[data-theme="light"] :is(.academic-page, .calculus-page) .site-page-nav a[aria-current]:hover { background: #30675c; }
+html[data-theme="light"] :is(.academic-page, .calculus-page) .theme-toggle { background: #ffffff; border-color: #bbd1c5; color: #40635a; }
+html[data-theme="light"] :is(.academic-page, .calculus-page) .theme-toggle:hover { background: #dcebe3; border-color: #86aa98; }
+html[data-theme="light"] :is(.academic-page, .calculus-page) :focus-visible { outline-color: #548570; }
 
 /* Introductions stay quiet so the records carry the metallic accents. */
 html[data-theme="light"] .academic-page :is(.personal-intro, .academic-heading-balanced) {
-  --quiet-surface: #ffffff;
-  --quiet-heading: #21324b;
-  --quiet-body: #536176;
-  --quiet-muted: #657185;
-  --quiet-line: #dce1e8;
+  --quiet-surface: #e3eee7;
+  --quiet-heading: #173f3b;
+  --quiet-body: #4e6b61;
+  --quiet-muted: #4d6b5e;
+  --quiet-line: #ccdcd5;
 }
 html[data-theme="light"] .academic-page .personal-intro .personal-links .personal-resume,
-html[data-theme="light"] .academic-page .personal-intro .email-copy-row button { background: #2d405b; border-color: #2d405b; color: #ffffff; }
+html[data-theme="light"] .academic-page .personal-intro .email-copy-row button { background: #24554e; border-color: #24554e; color: #ffffff; }
 html[data-theme="light"] .academic-page .personal-intro .personal-links .personal-resume:hover,
-html[data-theme="light"] .academic-page .personal-intro .email-copy-row button:hover { background: #405774; border-color: #405774; }
-html[data-theme="light"] .academic-page .academic-heading-summary > p { color: #536176; }
-html[data-theme="light"] .academic-page .academic-section-heading::after { background: linear-gradient(90deg, #b9c4d2, #e1e6ed); }
+html[data-theme="light"] .academic-page .personal-intro .email-copy-row button:hover { background: #367365; border-color: #367365; }
+html[data-theme="light"] .academic-page .academic-heading-summary > p { color: #4e6b61; }
+html[data-theme="light"] .academic-page .academic-section-heading::after { background: linear-gradient(90deg, #86aa98, #d8e6de); }
 
 /* Silver and gold cards share white surfaces with a restrained metal tint. */
 html[data-theme="light"] .academic-page .profile-milestone {
-  background: linear-gradient(135deg, #ffffff, #f5f7fa);
-  border-color: #bdc8d6;
-  color: #263347;
+  background: linear-gradient(135deg, #ffffff, #e7f1ec);
+  border-color: #9fbeaf;
+  color: #24433f;
   box-shadow: 0 8px 24px rgba(36,51,73,0.035), inset 0 0 0 1px rgba(137,153,174,0.1), inset 0 1px 0 #ffffff;
 }
-html[data-theme="light"] .academic-page .profile-milestone-silver::before { background: linear-gradient(90deg, #879ab1, #d3dce7 48%, rgba(137,153,174,0.12)); }
+html[data-theme="light"] .academic-page .profile-milestone-silver::before { background: linear-gradient(90deg, #7ba692, #c5ded0 48%, rgba(137,153,174,0.12)); }
 html[data-theme="light"] .academic-page .profile-milestone-silver::after { background: linear-gradient(140deg, rgba(137,153,174,0.055), rgba(137,153,174,0)); }
 html[data-theme="light"] .academic-page .profile-milestone .profile-milestone-context,
-html[data-theme="light"] .academic-page .profile-milestone .profile-milestone-score > span { color: #58667a; }
-html[data-theme="light"] .academic-page .profile-milestone .profile-milestone-context strong { color: #364b65; }
-html[data-theme="light"] .academic-page .profile-milestone .profile-project-output { color: #536176; border-color: #dde3eb; }
-html[data-theme="light"] .academic-page .profile-milestone .profile-course-meta { color: #657185; }
+html[data-theme="light"] .academic-page .profile-milestone .profile-milestone-score > span { color: #536f65; }
+html[data-theme="light"] .academic-page .profile-milestone .profile-milestone-context strong { color: #28564a; }
+html[data-theme="light"] .academic-page .profile-milestone .profile-project-output { color: #4e6b61; border-color: #c8dbd0; }
+html[data-theme="light"] .academic-page .profile-milestone .profile-course-meta { color: #4d6b5e; }
 html[data-theme="light"] .academic-page :is(.profile-milestone-math, .profile-milestone-catia):not(.profile-milestone-progress) {
-  background: linear-gradient(135deg, #ffffff, #f8f6f0);
-  border-color: #c5b38d;
-  color: #263347;
+  background: linear-gradient(135deg, #ffffff, #f3e9d6);
+  border-color: #bca26e;
+  color: #24433f;
 }
 html[data-theme="light"] .academic-page .profile-milestone-math:not(.profile-milestone-progress) { box-shadow: 0 0 0 2px rgba(177,148,91,0.22), 0 10px 26px rgba(36,51,73,0.055), inset 0 1px 0 #ffffff; }
 html[data-theme="light"] .academic-page .profile-milestone-catia { box-shadow: 0 8px 24px rgba(84,65,31,0.035), inset 0 0 0 1px rgba(177,148,91,0.12), inset 0 1px 0 #ffffff; }
-html[data-theme="light"] .academic-page .profile-milestone-catia::before { background: linear-gradient(90deg, #ab905c, #dacbaa 48%, rgba(177,148,91,0.12)); }
+html[data-theme="light"] .academic-page .profile-milestone-catia::before { background: linear-gradient(90deg, #ac8a4a, #e4d2aa 48%, rgba(177,148,91,0.12)); }
 html[data-theme="light"] .academic-page .profile-milestone-catia::after { background: linear-gradient(140deg, rgba(177,148,91,0.045), rgba(177,148,91,0)); }
 html[data-theme="light"] .academic-page .profile-milestone-math::before { border-color: rgba(177,148,91,0.1); }
-html[data-theme="light"] .academic-page .profile-milestone-math::after { background: linear-gradient(#cdbb94, #ad915b); }
+html[data-theme="light"] .academic-page .profile-milestone-math::after { background: linear-gradient(#d7be87, #ad8d4e); }
 html[data-theme="light"] .academic-page :is(.profile-milestone-math, .profile-milestone-catia) .profile-milestone-score {
   --score-gold-sheen: var(--academic-metal-sheen);
   --score-gold-shadow: 0 1px 1px rgba(84,65,31,0.05);
-  color: #876831;
+  color: #805c2b;
 }
-html[data-theme="light"] .academic-page :is(.profile-milestone-math, .profile-milestone-catia) .profile-milestone-context strong { color: #796035; }
+html[data-theme="light"] .academic-page :is(.profile-milestone-math, .profile-milestone-catia) .profile-milestone-context strong { color: #806032; }
 html[data-theme="light"] .academic-page .profile-milestone-progress {
-  background: linear-gradient(135deg, #ffffff, #f2f5f9);
-  border-color: #c5cfdd;
+  background: linear-gradient(135deg, #ffffff, #e1ece6);
+  border-color: #b1c8bc;
   box-shadow: 0 10px 26px rgba(36,51,73,0.035), inset 0 1px 0 #ffffff;
 }
-html[data-theme="light"] .academic-page .profile-milestone-progress .profile-milestone-score { color: #65758c; background-image: none; -webkit-text-fill-color: currentColor; text-shadow: none; }
+html[data-theme="light"] .academic-page .profile-milestone-progress .profile-milestone-score { color: #618278; background-image: none; -webkit-text-fill-color: currentColor; text-shadow: none; }
 
 /* Shield shapes and the fixed navy course medal retain their existing geometry. */
 html[data-theme="light"] .academic-page .profile-standing-shield {
@@ -3890,7 +3890,7 @@ html[data-theme="light"] .academic-page .profile-standing-shield {
 html[data-theme="light"] .academic-page .profile-standing-shield::before { background: radial-gradient(ellipse at 28% 5%, rgba(255,255,255,0.8), transparent 55%), linear-gradient(145deg, #fffdf6, #e9dfc8); }
 html[data-theme="light"] .academic-page .profile-standing-shield::after { border-color: rgba(135,104,49,0.24); background: linear-gradient(135deg, rgba(255,255,255,0.42), transparent 45%); }
 html[data-theme="light"] .academic-page .profile-milestone-silver .profile-standing-shield {
-  background: linear-gradient(135deg, #7c8da4 0%, #edf2f9 18%, #a0afc3 42%, #d9e2ef 66%, #8699b2 100%);
+  background: linear-gradient(135deg, #618e7b 0%, #edf2f9 18%, #a0afc3 42%, #d9e2ef 66%, #8699b2 100%);
   color: #3f526d;
   filter: drop-shadow(0 2px 2px rgba(46,66,94,0.1));
 }
@@ -3898,54 +3898,54 @@ html[data-theme="light"] .academic-page .profile-milestone-silver .profile-stand
 html[data-theme="light"] .academic-page .profile-milestone-silver .profile-standing-shield::after { border-color: rgba(82,103,134,0.22); }
 
 /* Recognition keeps its certificate, membership, and scholarship treatments. */
-html[data-theme="light"] .academic-page .profile-roadmap { background: linear-gradient(125deg, #ffffff, #f6f8fb); border-color: #d8dfe8; box-shadow: 0 16px 40px rgba(36,51,73,0.035); }
-html[data-theme="light"] .academic-page .profile-roadmap::before { background: linear-gradient(90deg, #7c8da4, #bcc7d5 65%, #e3e8ef); }
-html[data-theme="light"] .academic-page .roadmap-kicker { color: #657185; }
+html[data-theme="light"] .academic-page .profile-roadmap { background: linear-gradient(125deg, #ffffff, #e6f0e9); border-color: #c6d9cf; box-shadow: 0 16px 40px rgba(36,51,73,0.035); }
+html[data-theme="light"] .academic-page .profile-roadmap::before { background: linear-gradient(90deg, #618e7b, #b4cfbf 65%, #d8e6de); }
+html[data-theme="light"] .academic-page .roadmap-kicker { color: #4d6b5e; }
 html[data-theme="light"] .academic-page .profile-roadmap .profile-record {
-  --record-accent: #5b6c82;
-  --record-line: #cfd7e2;
-  background: linear-gradient(145deg, #ffffff 18%, #f7f9fc);
+  --record-accent: #587669;
+  --record-line: #bfd5c8;
+  background: linear-gradient(145deg, #ffffff 18%, #edf5ef);
 }
-html[data-theme="light"] .academic-page .profile-roadmap .profile-record::after { background: #d5dde7; }
-html[data-theme="light"] .academic-page .profile-record-emblem { background: #ffffff; box-shadow: 0 0 0 5px #fafbfd; }
-html[data-theme="light"] .academic-page .profile-roadmap .profile-record > p:not(.profile-record-date) { color: #626e7e; }
-html[data-theme="light"] .academic-page .profile-roadmap .profile-record-honor { --record-accent: #496954; --record-line: #bccdc2; border-color: #b2c4b9; box-shadow: 0 4px 12px rgba(49,80,61,0.035); }
-html[data-theme="light"] .academic-page .profile-record-honor .profile-record-emblem { box-shadow: 0 0 0 5px #fafbfd, inset 0 0 0 4px #ffffff, inset 0 0 0 5px #d1ddd5; }
-html[data-theme="light"] .academic-page .profile-record-honor .profile-record-emblem svg { color: #456b55; }
-html[data-theme="light"] .academic-page .profile-roadmap .profile-record-scholarship::before { background: #c5cfdd; box-shadow: 0 3px 0 #e0e6ee; }
+html[data-theme="light"] .academic-page .profile-roadmap .profile-record::after { background: #c7dcd0; }
+html[data-theme="light"] .academic-page .profile-record-emblem { background: #ffffff; box-shadow: 0 0 0 5px #f1f7f2; }
+html[data-theme="light"] .academic-page .profile-roadmap .profile-record > p:not(.profile-record-date) { color: #50685f; }
+html[data-theme="light"] .academic-page .profile-roadmap .profile-record-honor { --record-accent: #32674a; --record-line: #9fbea9; border-color: #8bad98; box-shadow: 0 4px 12px rgba(49,80,61,0.035); }
+html[data-theme="light"] .academic-page .profile-record-honor .profile-record-emblem { box-shadow: 0 0 0 5px #f1f7f2, inset 0 0 0 4px #ffffff, inset 0 0 0 5px #bcd5c3; }
+html[data-theme="light"] .academic-page .profile-record-honor .profile-record-emblem svg { color: #2e6a48; }
+html[data-theme="light"] .academic-page .profile-roadmap .profile-record-scholarship::before { background: #b1c8bc; box-shadow: 0 3px 0 #d0e2d6; }
 
 /* Calculus records use the same white, navy, and restrained metal palette. */
-html[data-theme="light"] .calculus-feature-page { --feature-ink: #21324b; --feature-muted: #58667a; --feature-gold: #876831; --feature-rule: #b49a68; }
+html[data-theme="light"] .calculus-feature-page { --feature-ink: #173f3b; --feature-muted: #536f65; --feature-gold: #805c2b; --feature-rule: #b79a62; }
 html[data-theme="light"] .calculus-page .calc-introduction,
-html[data-theme="light"] .calculus-page .course-overview-description { color: #536176; }
+html[data-theme="light"] .calculus-page .course-overview-description { color: #4e6b61; }
 html[data-theme="light"] .calculus-page .calc-result-adaptive {
-  --panel-surface: radial-gradient(ellipse at 100% 0, rgba(177,148,91,0.045), transparent 60%), linear-gradient(145deg, #ffffff, #f6f4ee);
-  --panel-ink: #21324b;
-  --panel-muted: #626e7e;
-  --panel-border: #c5b38d;
+  --panel-surface: radial-gradient(ellipse at 100% 0, rgba(177,148,91,0.045), transparent 60%), linear-gradient(145deg, #ffffff, #e8eee5);
+  --panel-ink: #173f3b;
+  --panel-muted: #50685f;
+  --panel-border: #bca26e;
   --panel-line: rgba(177,148,91,0.22);
-  --panel-graph: #758399;
-  --panel-curve: #ac925f;
-  --panel-score: #876831;
+  --panel-graph: #779b8a;
+  --panel-curve: #b3955b;
+  --panel-score: #805c2b;
   --panel-sheen: var(--academic-metal-sheen);
   --panel-score-shadow: 0 1px 1px rgba(84,65,31,0.05);
   box-shadow: 0 16px 36px rgba(36,51,73,0.065), inset 0 0 0 1px var(--panel-line);
 }
-html[data-theme="light"] .calculus-progress-page { --gold: #637994; }
+html[data-theme="light"] .calculus-progress-page { --gold: #567d6b; }
 html[data-theme="light"] .calculus-progress-page .calc-result-adaptive {
-  --panel-surface: radial-gradient(ellipse at 100% 0, rgba(113,139,174,0.04), transparent 60%), linear-gradient(145deg, #ffffff, #f0f4f9);
-  --panel-ink: #263a55;
-  --panel-muted: #626e7e;
-  --panel-border: #bdc9d9;
+  --panel-surface: radial-gradient(ellipse at 100% 0, rgba(113,139,174,0.04), transparent 60%), linear-gradient(145deg, #ffffff, #dcebe2);
+  --panel-ink: #1f4d45;
+  --panel-muted: #50685f;
+  --panel-border: #a7c4b3;
   --panel-line: rgba(113,139,174,0.2);
-  --panel-graph: #8296b0;
-  --panel-curve: #8b9fba;
-  --panel-score: #637994;
+  --panel-graph: #6e9581;
+  --panel-curve: #83a794;
+  --panel-score: #567d6b;
 }
-html[data-theme="light"] .calculus-page .calc-exam-grid { background: #ffffff; border-color: #d5dde7; }
-html[data-theme="light"] .calculus-page .calc-exam-grid > li { border-color: #dce3ec; }
-html[data-theme="light"] .calculus-page .calc-exam-grid .calc-exam-final { background: #f8f6f0; box-shadow: inset 0 3px 0 #b59a65; }
-html[data-theme="light"] .calculus-page .calc-exam-distinction { color: #876831; }
+html[data-theme="light"] .calculus-page .calc-exam-grid { background: #ffffff; border-color: #c7dcd0; }
+html[data-theme="light"] .calculus-page .calc-exam-grid > li { border-color: #cbded1; }
+html[data-theme="light"] .calculus-page .calc-exam-grid .calc-exam-final { background: #f3e9d6; box-shadow: inset 0 3px 0 #b99a5d; }
+html[data-theme="light"] .calculus-page .calc-exam-distinction { color: #805c2b; }
 html[data-theme="light"] .calculus-page .calc-exam-grid > li:nth-child(2),
 html[data-theme="light"] .calculus-page .calc-exam-grid > li:nth-child(3) { box-shadow: inset 0 3px 0 rgba(177,148,91,0.65); }
 html[data-theme="light"] .calculus-progress-page .calc-exam-grid > li:is(:nth-child(2), :nth-child(3), .calc-exam-final) { box-shadow: none; }
@@ -3954,4 +3954,70 @@ html[data-theme="light"] .calculus-progress-page .calc-exam-grid .calc-exam-fina
   html[data-theme="light"] .calculus-page .calc-exam-grid > li:nth-child(2),
   html[data-theme="light"] .calculus-page .calc-exam-grid > li:nth-child(3) { box-shadow: inset 3px 0 0 rgba(177,148,91,0.65); }
   html[data-theme="light"] .calculus-progress-page .calc-exam-grid > li:is(:nth-child(2), :nth-child(3), .calc-exam-final) { box-shadow: none; }
+}
+
+/* Course cards remain dark in light mode; pending work has no gold decoration. */
+html[data-theme="light"] .academic-page .profile-milestone.profile-milestone-course {
+  background: linear-gradient(140deg, rgba(255,255,255,0.045), transparent 48%), linear-gradient(125deg, #173b40, #285257);
+  color: #edf5f2;
+}
+html[data-theme="light"] .academic-page .profile-milestone-course .profile-milestone-context,
+html[data-theme="light"] .academic-page .profile-milestone-course .profile-milestone-score > span { color: #d2e1df; }
+html[data-theme="light"] .academic-page .profile-milestone-course .profile-milestone-context strong { color: #ead3a1; }
+html[data-theme="light"] .academic-page .profile-milestone-course .profile-course-meta { color: #b9cfca; }
+html[data-theme="light"] .academic-page .profile-milestone-course .profile-milestone-score {
+  --score-gold-sheen: var(--score-gold-light-sheen);
+  --score-gold-shadow: 0 1px 2px rgba(0,0,0,0.12), 0 0 10px rgba(225,195,118,0.08);
+  color: #ead3a1;
+}
+html[data-theme="light"] .academic-page .profile-milestone-course.profile-milestone-progress {
+  background: linear-gradient(140deg, rgba(255,255,255,0.035), transparent 48%), linear-gradient(125deg, #203d42, #304c53);
+  border-color: #6b8e8e;
+  box-shadow: 0 10px 26px rgba(25,56,51,0.08), inset 0 1px 0 rgba(225,241,232,0.12);
+}
+html[data-theme="light"] .academic-page .profile-milestone-progress .profile-milestone-score { color: #d2e1df; }
+
+/* Both project shields retain the original navy enamel and their own metal. */
+html[data-theme="light"] .academic-page .profile-standing-shield {
+  background: linear-gradient(135deg, #8a6a2d 0%, #fae8b4 18%, #bd934c 42%, #f0d79c 66%, #9a7534 100%);
+  color: #ecd59a;
+  filter: drop-shadow(0 3px 3px rgba(0,0,0,0.2));
+}
+html[data-theme="light"] .academic-page .profile-standing-shield::before,
+html[data-theme="light"] .academic-page .profile-milestone-silver .profile-standing-shield::before { background: radial-gradient(ellipse at 28% 5%, rgba(255,255,255,0.12), transparent 55%), linear-gradient(145deg, #343e55, #192131); }
+html[data-theme="light"] .academic-page .profile-standing-shield::after {
+  border-top-color: rgba(250,228,174,0.48);
+  border-left-color: rgba(250,228,174,0.18);
+  border-right-color: rgba(250,228,174,0.18);
+  border-bottom-color: currentColor;
+  background: linear-gradient(135deg, rgba(255,255,255,0.08), transparent 45%);
+}
+html[data-theme="light"] .academic-page .profile-standing-shield .standing-number { text-shadow: 0 1px 1px rgba(0,0,0,0.4); }
+html[data-theme="light"] .academic-page .profile-milestone-silver .profile-standing-shield {
+  background: linear-gradient(135deg, #7b8799 0%, #f5f8fc 18%, #aab6c8 42%, #dfe7f1 66%, #8795aa 100%);
+  color: #e4ebf5;
+  filter: drop-shadow(0 3px 3px rgba(0,0,0,0.2));
+}
+html[data-theme="light"] .academic-page .profile-milestone-silver .profile-standing-shield::after { border-color: rgba(224,236,253,0.3); }
+
+/* Detail score panels share the dark petrol treatment at their existing sizes. */
+html[data-theme="light"] .calculus-page .calc-result-adaptive {
+  --panel-surface: radial-gradient(ellipse at 100% 0, rgba(223,190,117,0.1), transparent 60%), linear-gradient(145deg, #173b40, #285257);
+  --panel-ink: #edf5f2;
+  --panel-muted: #cfdfd9;
+  --panel-border: #baa16b;
+  --panel-line: rgba(225,205,160,0.23);
+  --panel-graph: #bfd9d0;
+  --panel-curve: #d1b980;
+  --panel-score: #e4cc8b;
+  --panel-sheen: var(--score-gold-light-sheen);
+  --panel-score-shadow: 0 1px 2px rgba(0,0,0,0.16), 0 0 14px rgba(225,195,118,0.08);
+  box-shadow: 0 16px 36px rgba(25,56,51,0.13), inset 0 0 0 1px var(--panel-line);
+}
+html[data-theme="light"] .calculus-progress-page .calc-result-adaptive {
+  --panel-surface: radial-gradient(ellipse at 100% 0, rgba(184,219,205,0.08), transparent 60%), linear-gradient(145deg, #203d42, #304c53);
+  --panel-border: #6b8e8e;
+  --panel-line: rgba(184,219,205,0.22);
+  --panel-curve: #93b7ae;
+  --panel-score: #d2e1df;
 }
