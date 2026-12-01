@@ -4026,47 +4026,16 @@ html[data-theme] .academic-page .profile-course-rank-square::after { border-colo
 @media (forced-colors: active), print {
   .course-grades-page .course-grade-a .course-grade-score-value { background-image: none; -webkit-text-fill-color: currentColor; text-shadow: none; }
 }
-/* Project ranks share the course badge's quiet square geometry. */
-.academic-page .profile-project-rank-square {
+/* Project ranks restore the original glossy metal plates, distinct from the course square. */
+.academic-page .profile-project-rank-gloss {
   width: 44px;
-  height: 44px;
+  height: 34px;
   min-width: 44px;
-  min-height: 44px;
-  padding: 0;
-  border-radius: 4px;
-  font-size: 1.7rem;
+  min-height: 34px;
+  padding: 2px 8px;
+  font-size: 1.45rem;
   line-height: 1;
 }
-html[data-theme="dark"] .academic-page .profile-project-rank-square {
-  border-color: #b99b60;
-  background: linear-gradient(135deg, #42392a, #302a20 60%, #4b3e29);
-  color: #f1dcad;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.14), inset 0 1px 0 rgba(248,228,184,0.14);
-  text-shadow: 0 1px 1px rgba(0,0,0,0.2);
-}
-html[data-theme="dark"] .academic-page .profile-project-rank-square::after { border-color: rgba(225,199,145,0.25); }
-html[data-theme="dark"] .academic-page .profile-milestone-silver .profile-project-rank-square {
-  border-color: #929bab;
-  background: linear-gradient(135deg, #3a3e48, #282d37 60%, #414754);
-  color: #e0e5ef;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.14), inset 0 1px 0 rgba(225,232,244,0.14);
-}
-html[data-theme="dark"] .academic-page .profile-milestone-silver .profile-project-rank-square::after { border-color: rgba(195,207,226,0.25); }
-html[data-theme="light"] .academic-page .profile-project-rank-square {
-  border-color: #b49a64;
-  background: linear-gradient(135deg, #fff8e7, #ecdbb7 60%, #faf0d8);
-  color: #725421;
-  box-shadow: 0 2px 8px rgba(94,72,31,0.08), inset 0 1px 0 rgba(255,255,255,0.9);
-  text-shadow: 0 1px 0 rgba(255,255,255,0.75);
-}
-html[data-theme="light"] .academic-page .profile-project-rank-square::after { border-color: rgba(161,126,55,0.25); }
-html[data-theme="light"] .academic-page .profile-milestone-silver .profile-project-rank-square {
-  border-color: #a6b3c8;
-  background: linear-gradient(135deg, #f8fbff, #dce5f2 60%, #f0f5fc);
-  color: #3c506c;
-  box-shadow: 0 2px 8px rgba(49,69,101,0.08), inset 0 1px 0 rgba(255,255,255,0.9);
-}
-html[data-theme="light"] .academic-page .profile-milestone-silver .profile-project-rank-square::after { border-color: rgba(94,116,147,0.25); }
 
 /* Light mode restores the former navy course surfaces, retaining the square 1. */
 html[data-theme="light"] .academic-page .profile-course-rank-square {
