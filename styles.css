@@ -3658,3 +3658,20 @@ html[data-theme="dark"] .profile-milestone-silver .profile-project-output { bord
 }
 .profile-standing-course .standing-number { font-size: 1.8125rem; }
 
+/* The completed result reads as a compact score panel after removing its rank. */
+.calc-result-balanced {
+  justify-content: flex-start;
+  gap: 18px;
+  min-height: 0;
+  padding: 28px 32px 24px;
+}
+.calc-result-balanced .calc-result-main {
+  margin: 0;
+  padding-block: 8px 6px;
+}
+.calc-result-balanced .calc-result-confirmed { padding-top: 15px; }
+@media (max-width: 620px) {
+  .calc-result-balanced { gap: 16px; padding: 24px 24px 22px; }
+  .calc-result-balanced .calc-result-main { padding-block: 6px 4px; }
+}
+
