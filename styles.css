@@ -4216,53 +4216,11 @@ html[data-theme="light"] .academic-page .profile-project-palette {
 html[data-theme="light"] .academic-page .profile-project-palette .profile-project-rank-square {
   box-shadow: inset 0 1px 0 rgba(255,255,255,0.5), 0 2px 7px rgba(0,0,0,0.1);
 }
+/* Light Course Grades retains the dark design with a slightly brighter navy face. */
 html[data-theme="light"] .course-grades-page .course-grade-card {
-  --course-light-face: #fffefa;
-  --course-light-end: #f4f0e8;
-  --course-light-ink: #2d3546;
-  --course-light-muted: #5e6573;
-  --course-light-line: #bfc2ca;
-  border-color: var(--course-light-line);
-  background: linear-gradient(140deg, rgba(255,255,255,0.045), transparent 48%), linear-gradient(125deg, var(--course-light-face), var(--course-light-end));
-  box-shadow: 0 10px 26px rgba(25,28,62,0.045), inset 0 1px 0 rgba(255,255,255,0.6);
-  color: var(--course-light-ink);
+  background: linear-gradient(140deg, rgba(255,255,255,0.045), transparent 48%), linear-gradient(125deg, #272b4b, #41466a);
 }
-html[data-theme="light"] .course-grades-page .course-grade-card::before { border-color: rgba(84,99,124,0.11); }
-html[data-theme="light"] .course-grades-page .course-grade-card .profile-milestone-context,
-html[data-theme="light"] .course-grades-page .course-grade-card .profile-milestone-score > span,
-html[data-theme="light"] .course-grades-page .profile-records > .course-grade-card .profile-course-meta { color: var(--course-light-muted); }
-html[data-theme="light"] .course-grades-page .course-grade-card .course-letter-pending {
-  border-color: var(--course-light-line);
-  background: rgba(255,255,255,0.18);
-  color: var(--course-light-muted);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.45);
-}
-html[data-theme="light"] .course-grades-page .course-grade-card .course-letter-pending::after { border-color: rgba(255,255,255,0.55); }
 
-/* Confirmed A grades: restrained green cards, crystal square badges, and navy scores. */
-html[data-theme="light"] .course-grades-page .course-grade-a {
-  border-color: #9bd98b;
-  background: linear-gradient(135deg, #fffefa, #eef8e9);
-  box-shadow: 0 10px 26px rgba(94,204,68,0.04), inset 0 1px 0 rgba(255,255,255,0.7);
-}
-html[data-theme="light"] .course-grades-page .course-grade-a::before { border-color: rgba(94,204,68,0.10); }
-html[data-theme="light"] .course-grades-page .course-grade-a .course-letter-a {
-  border-color: #addc9e;
-  background: linear-gradient(132deg, transparent 0 49%, rgba(255,255,255,0.34) 49% 73%, transparent 73.2%), linear-gradient(138deg, #f6fff4, #d9f2d2 58%, #ecfae7);
-  color: #347421;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.95), 0 2px 7px rgba(94,204,68,0.05);
-  text-shadow: none;
-}
-html[data-theme="light"] .course-grades-page .course-grade-a .course-letter-a::before { background: linear-gradient(50deg, transparent 0 63%, rgba(255,255,255,0.16) 63% 80%, transparent 80.3%); }
-html[data-theme="light"] .course-grades-page .course-grade-a .course-letter-a::after { border-color: rgba(255,255,255,0.75); }
-html[data-theme="light"] .course-grades-page .course-grade-a .course-grade-score-value {
-  background: none;
-  background-clip: border-box;
-  -webkit-background-clip: border-box;
-  color: #252856;
-  -webkit-text-fill-color: currentColor;
-  text-shadow: none;
-}
 
 @media (forced-colors: active) {
   html[data-theme="light"] .academic-page .profile-project-palette,
