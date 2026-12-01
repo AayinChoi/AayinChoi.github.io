@@ -3863,3 +3863,44 @@ html[data-theme="light"] .calculus-progress-page .calc-result-adaptive {
   --panel-curve: #b8c2dd;
   --panel-score: #d4dbea;
 }
+
+/* Course Grades uses the existing course-card structure and square grade badge. */
+.course-grades { padding-block: 46px 72px; }
+.course-grades-heading { margin-bottom: 24px; }
+.course-grades-heading h1 { margin: 0; color: var(--navy-deep); font-size: clamp(1.85rem,3vw,2.35rem); font-weight: 800; line-height: 1.15; letter-spacing: -0.045em; }
+html[data-theme="dark"] .course-grades-heading h1 { color: var(--theme-heading); }
+.course-grades-page .course-grade-card {
+  border-color: #7b839c;
+  background: linear-gradient(140deg, rgba(255,255,255,0.045), transparent 48%), linear-gradient(125deg, #191c3e, #35395f);
+  box-shadow: 0 10px 26px rgba(25,28,62,0.08), inset 0 1px 0 rgba(225,231,247,0.12);
+  color: #f2f3f8;
+}
+.course-grades-page .course-grade-card .profile-milestone-title h2 { margin: 0; color: inherit; font-size: 1rem; font-weight: 750; line-height: 1.3; letter-spacing: -0.015em; }
+.course-grades-page .course-grade-card .profile-milestone-link:hover h2 { text-decoration: underline; text-underline-offset: 4px; }
+.course-grades-page .course-grade-card .profile-milestone-context { color: #d7dbea; font-weight: 400; }
+.course-grades-page .course-grade-card .profile-milestone-score > span { color: #d7dbea; }
+.course-grades-page .profile-records > .course-grade-card .profile-course-meta { color: #c8ccdc; }
+.course-grades-page .course-grade-score-value { padding-inline-end: 0.1em; margin-inline-end: -0.1em; color: #c5e3ce; font-size: inherit; font-weight: inherit; line-height: inherit; letter-spacing: inherit; }
+.course-grades-page .course-grade-a .course-grade-score-value { --grade-score-sheen: linear-gradient(172deg, #b2d4bd 0%, #cce5d4 32%, #c0ddca 44%, #e5f3e9 50%, #cbe4d3 58%, #afcfba 82%, #cde7d6 100%); }
+.course-grades-page .course-grade-b .course-grade-score-value { --grade-score-sheen: linear-gradient(172deg, #dfc678 0%, #f0dfa3 48%, #d7ba68 82%, #ecdaa0 100%); color: #ead698; }
+.course-grades-page .course-grade-c .course-grade-score-value { --grade-score-sheen: linear-gradient(172deg, #d9a0a7 0%, #edc3c8 48%, #ce949c 82%, #e6b9bf 100%); color: #e4b7be; }
+.course-grades-page .course-letter-b { border-color: #ceb768; background: linear-gradient(135deg, #fff9e6, #e6d28b 58%, #f5e8bb); color: #70561a; }
+.course-grades-page .course-letter-c { border-color: #d59da5; background: linear-gradient(135deg, #fff1f2, #e6b5bd 58%, #f4d6db); color: #823d49; }
+.course-grades-page .course-letter-pending { border-color: #8a93ad; background: rgba(205,215,241,0.045); color: #d7dbea; box-shadow: inset 0 1px 0 rgba(225,231,247,0.12); }
+.course-grades-page .course-letter-pending::after { border-color: rgba(205,215,241,0.18); }
+.course-grades-page .course-score-pending { min-height: 1em; }
+@supports ((background-clip: text) or (-webkit-background-clip: text)) {
+  .course-grades-page .course-grade-score-value { background-image: var(--grade-score-sheen); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-shadow: 0 1px 2px rgba(0,0,0,0.12), 0 0 10px rgba(172,217,185,0.06); }
+}
+@media (forced-colors: active), print {
+  .course-grades-page .course-grade-score-value { background-image: none; -webkit-text-fill-color: currentColor; text-shadow: none; }
+}
+@media (max-width: 840px) and (min-width: 621px) {
+  .site-page-nav-with-grades a { padding-inline: 8px; }
+}
+@media (max-width: 620px) {
+  .site-page-nav.site-page-nav-with-grades { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .site-page-nav-with-grades a { min-height: 44px; padding: 6px; line-height: 1.1; }
+  .course-grades { padding-block: 30px 48px; }
+  .course-grades-heading { margin-bottom: 20px; }
+}
