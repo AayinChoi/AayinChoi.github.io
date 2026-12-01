@@ -3576,26 +3576,85 @@ html[data-theme="dark"] .profile-milestone-silver::before {
 html[data-theme="dark"] .profile-milestone-silver .profile-milestone-context strong { color: #cdd5e2; }
 html[data-theme="dark"] .profile-milestone-silver .profile-project-output { border-color: rgba(188,201,219,0.2); }
 
-/* First-place records use a compact gold ribbon with a clear numeral. */
-.profile-milestone .profile-standing-first {
+/* Project standings share an enamel shield; course standings use a round medal. */
+.profile-milestone .profile-standing-enamel {
+  position: relative;
+  isolation: isolate;
   display: grid;
   place-items: center;
-  width: 44px;
-  height: 48px;
+  width: 3.25rem;
+  height: 3.6875rem;
   min-width: 0;
   min-height: 0;
   padding: 0 0 7px;
-  margin-block: -7px;
+  margin-block: -7.5px;
   border: 0;
-  border-radius: 3px 3px 0 0;
-  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 83%, 0 100%);
-  background: linear-gradient(145deg, #f9edcb 0%, #e7cd8e 44%, #d0af63 100%);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.8), inset 0 0 0 1px rgba(137,105,39,0.45);
-  color: #4b3817;
+  border-radius: 0;
+  clip-path: polygon(8% 0,92% 0,100% 9%,100% 62%,85% 81%,50% 100%,15% 81%,0 62%,0 9%);
+  background: linear-gradient(135deg, #8a6a2d 0%, #fae8b4 18%, #bd934c 42%, #f0d79c 66%, #9a7534 100%);
+  box-shadow: none;
+  color: #ecd59a;
+  filter: drop-shadow(0 3px 3px rgba(0,0,0,0.2));
 }
-.profile-standing-first .standing-number {
-  font-size: 1.55rem;
+.profile-standing-enamel::before {
+  content: "";
+  position: absolute;
+  inset: 3px 3px 4px;
+  clip-path: inherit;
+  background: radial-gradient(ellipse at 28% 5%, rgba(255,255,255,0.12), transparent 55%), linear-gradient(145deg, #343e55, #192131);
+  pointer-events: none;
+}
+.profile-standing-enamel::after {
+  content: "";
+  position: absolute;
+  inset: 7px 6px 10px;
+  clip-path: inherit;
+  border-top: 1px solid rgba(250,228,174,0.48);
+  border-left: 1px solid rgba(250,228,174,0.18);
+  border-right: 1px solid rgba(250,228,174,0.18);
+  background: linear-gradient(135deg, rgba(255,255,255,0.08), transparent 45%);
+  pointer-events: none;
+}
+.profile-standing-enamel .standing-number {
+  position: relative;
+  z-index: 2;
+  font-size: 1.6875rem;
   font-weight: 800;
   line-height: 1;
   letter-spacing: -0.04em;
+  text-shadow: 0 1px 1px rgba(0,0,0,0.4);
 }
+.profile-milestone-silver .profile-standing-shield {
+  background: linear-gradient(135deg, #7b8799 0%, #f5f8fc 18%, #aab6c8 42%, #dfe7f1 66%, #8795aa 100%);
+  color: #e4ebf5;
+}
+.profile-milestone-silver .profile-standing-shield::after { border-color: rgba(224,236,253,0.3); }
+.profile-milestone .profile-standing-course {
+  width: 3.5rem;
+  height: 3.5rem;
+  padding: 0;
+  margin-block: -6px;
+  border: 1px solid #ad8945;
+  border-radius: 50%;
+  clip-path: none;
+  background: conic-gradient(from 20deg, #ad8240, #f9e9ba 18%, #be9751 36%, #f0d79b 62%, #9a7335 82%, #ad8240);
+  color: #efdaa2;
+  box-shadow: 0 3px 5px rgba(0,0,0,0.2), inset 0 1px 1px rgba(255,255,255,0.5);
+  filter: none;
+}
+.profile-standing-course::before {
+  inset: 3.5px;
+  border-radius: inherit;
+  clip-path: none;
+  background: radial-gradient(ellipse at 30% 8%, #3b485f, #1d283b 75%);
+  box-shadow: inset 0 0 0 1px #896a36;
+}
+.profile-standing-course::after {
+  inset: 6.5px;
+  border: 1px solid rgba(241,215,157,0.27);
+  border-radius: inherit;
+  clip-path: none;
+  background: none;
+}
+.profile-standing-course .standing-number { font-size: 1.8125rem; }
+
