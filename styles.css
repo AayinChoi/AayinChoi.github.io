@@ -4239,7 +4239,7 @@ html[data-theme="light"] .course-grades-page .course-grade-card .course-letter-p
 }
 html[data-theme="light"] .course-grades-page .course-grade-card .course-letter-pending::after { border-color: rgba(255,255,255,0.55); }
 
-/* Confirmed A grades: light leaf-green tint with restrained accents and darker scores. */
+/* Confirmed A grades: restrained green cards, crystal square badges, and navy scores. */
 html[data-theme="light"] .course-grades-page .course-grade-a {
   border-color: #9bd98b;
   background: linear-gradient(135deg, #fffefa, #eef8e9);
@@ -4248,18 +4248,18 @@ html[data-theme="light"] .course-grades-page .course-grade-a {
 html[data-theme="light"] .course-grades-page .course-grade-a::before { border-color: rgba(94,204,68,0.10); }
 html[data-theme="light"] .course-grades-page .course-grade-a .course-letter-a {
   border-color: #addc9e;
-  background: linear-gradient(135deg, #f6fff4, #d9f2d2);
+  background: linear-gradient(132deg, transparent 0 49%, rgba(255,255,255,0.34) 49% 73%, transparent 73.2%), linear-gradient(138deg, #f6fff4, #d9f2d2 58%, #ecfae7);
   color: #347421;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.65), 0 2px 7px rgba(94,204,68,0.04);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.95), 0 2px 7px rgba(94,204,68,0.05);
   text-shadow: none;
 }
-html[data-theme="light"] .course-grades-page .course-grade-a .course-letter-a::before { background: none; }
-html[data-theme="light"] .course-grades-page .course-grade-a .course-letter-a::after { border-color: rgba(255,255,255,0.55); }
+html[data-theme="light"] .course-grades-page .course-grade-a .course-letter-a::before { background: linear-gradient(50deg, transparent 0 63%, rgba(255,255,255,0.16) 63% 80%, transparent 80.3%); }
+html[data-theme="light"] .course-grades-page .course-grade-a .course-letter-a::after { border-color: rgba(255,255,255,0.75); }
 html[data-theme="light"] .course-grades-page .course-grade-a .course-grade-score-value {
   background: none;
   background-clip: border-box;
   -webkit-background-clip: border-box;
-  color: #2f6522;
+  color: #252856;
   -webkit-text-fill-color: currentColor;
   text-shadow: none;
 }
