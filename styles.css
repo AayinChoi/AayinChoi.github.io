@@ -4125,19 +4125,6 @@ html[data-theme] .academic-page .profile-project-palette {
   box-shadow: 0 8px 24px rgba(0,0,0,0.11), inset 0 1px 0 rgba(255,255,255,0.04);
   color: var(--project-palette-ink);
 }
-html[data-theme="light"] .academic-page .profile-project-palette {
-  --project-palette-face: #eeeae2;
-  --project-palette-end: #ddd9d0;
-  --project-palette-ink: #2d3034;
-  --project-palette-muted: #626467;
-  --project-palette-line: #bab6ac;
-  --project-palette-gold: #a78648;
-  --project-palette-score: #7b581b;
-  --project-palette-badge: #fff6df;
-  --project-palette-badge-end: #deca9d;
-  --project-palette-badge-ink: #634915;
-  --project-palette-sheen: linear-gradient(172deg, #765314, #88631d 35%, #977437 50%, #78561b 82%, #8a6626);
-}
 html[data-theme] .academic-page .profile-project-palette .profile-milestone-score {
   color: var(--project-palette-ink);
   text-shadow: none;
