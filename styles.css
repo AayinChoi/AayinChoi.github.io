@@ -3905,7 +3905,7 @@ html[data-theme="dark"] .course-grades-heading h1 { color: var(--theme-heading);
   .course-grades-heading { margin-bottom: 20px; }
 }
 
-/* Course Grades: approved ice-blue crystal palette in either page theme. */
+/* Course Grades: approved light ice-blue crystal palette; dark colors follow below. */
 .course-grades-page .course-grade-card {
   --course-crystal-rgb: 77,142,190;
   --course-crystal-face: linear-gradient(135deg, #f3faff, #d8eaf9);
@@ -3975,31 +3975,85 @@ html[data-theme="dark"] .course-grades-heading h1 { color: var(--theme-heading);
 .course-grades-page :is(.course-grade-b, .course-grade-c) :is(.profile-milestone-context, .profile-milestone-score > span),
 .course-grades-page .profile-records > :is(.course-grade-b, .course-grade-c) .profile-course-meta { color: inherit; }
 
-/* Academic highlights: champagne course surfaces only in light mode. */
-html[data-theme="light"] .academic-page .profile-milestone-course.profile-milestone-math {
+/* Academic project cards: champagne in light mode, with the original shield shapes. */
+html[data-theme="light"] .academic-page .profile-milestone:is(.profile-milestone-project, .profile-milestone-catia) {
   background: radial-gradient(ellipse at 95% 0, rgba(150,116,54,0.07), transparent 62%), linear-gradient(135deg, #fffaf0, #f1e3c8);
   border-color: #b6975c;
   color: #45371f;
-  box-shadow: 0 0 0 1px #b6975c, 0 10px 26px rgba(95,73,35,0.09), inset 0 1px 0 rgba(255,255,255,0.7);
+  box-shadow: 0 8px 24px rgba(95,73,35,0.07), inset 0 0 0 1px rgba(150,116,54,0.13), inset 0 1px 0 rgba(255,255,255,0.8);
 }
-html[data-theme="light"] .academic-page .profile-milestone-math::before { border-color: rgba(150,116,54,0.16); }
-html[data-theme="light"] .academic-page .profile-milestone-math::after { background: linear-gradient(#ddc58d, #b6975c); }
-html[data-theme="light"] .academic-page .profile-milestone-math .profile-milestone-score {
-  --score-gold-sheen: linear-gradient(115deg, #795a25 14%, #ad8944 43%, #795a25 70%);
-  --score-gold-shadow: 0 1px 1px rgba(95,73,35,0.05);
-  color: #795a25;
+html[data-theme="light"] .academic-page :is(.profile-milestone-silver, .profile-milestone-catia)::before { background: linear-gradient(90deg, #b6975c, #ead7ae 48%, rgba(150,116,54,0.12)); }
+html[data-theme="light"] .academic-page :is(.profile-milestone-silver, .profile-milestone-catia)::after { background: linear-gradient(140deg, rgba(150,116,54,0.055), rgba(150,116,54,0)); }
+html[data-theme="light"] .academic-page .profile-milestone:where(:not(.profile-milestone-course)) .profile-milestone-context,
+html[data-theme="light"] .academic-page .profile-milestone:where(:not(.profile-milestone-course)) .profile-milestone-score > span { color: #6f5f43; }
+html[data-theme="light"] .academic-page .profile-milestone:where(:not(.profile-milestone-course)) .profile-milestone-context strong { color: #735b2d; }
+html[data-theme="light"] .academic-page .profile-milestone:where(:not(.profile-milestone-course)) .profile-project-output { color: #6f5f43; border-color: rgba(150,116,54,0.22); }
+html[data-theme="light"] .academic-page .profile-milestone:where(:not(.profile-milestone-course)) .profile-course-meta { color: #6f5f43; }
+html[data-theme="light"] .academic-page .profile-milestone-silver .profile-milestone-score { color: #695630; }
+html[data-theme="light"] .academic-page .profile-milestone-catia .profile-milestone-score {
+  --score-gold-sheen: linear-gradient(172deg, #795713 0%, #987429 32%, #85601b 44%, #a17c32 50%, #8b6720 58%, #755418 82%, #957129 100%);
+  --score-gold-shadow: 0 1px 1px rgba(93,65,12,0.05);
+  color: #896512;
 }
-html[data-theme="light"] .academic-page .profile-milestone-math .profile-milestone-context,
-html[data-theme="light"] .academic-page .profile-milestone-math .profile-milestone-score > span,
-html[data-theme="light"] .academic-page .profile-records > .profile-milestone-math .profile-course-meta { color: #6f5f43; }
-html[data-theme="light"] .academic-page .profile-milestone-math .profile-milestone-context strong { color: #73551f; }
-html[data-theme="light"] .academic-page .profile-milestone-math.profile-milestone-progress {
-  background: linear-gradient(135deg, #fffaf2, #f4ebdb);
-  box-shadow: 0 10px 26px rgba(95,73,35,0.07), inset 0 1px 0 rgba(255,255,255,0.7);
+/* Gold and warm silver remain distinct; only the metal and enamel colors change. */
+html[data-theme="light"] .academic-page .profile-standing-shield {
+  background: linear-gradient(135deg, #a18142 0%, #fff1c9 18%, #c3a05a 42%, #ecd7a6 66%, #a98749 100%);
+  color: #725421;
+  filter: drop-shadow(0 2px 2px rgba(107,80,16,0.14));
 }
+html[data-theme="light"] .academic-page .profile-standing-shield::before { background: radial-gradient(ellipse at 28% 5%, rgba(255,255,255,0.9), transparent 55%), linear-gradient(145deg, #fffaf0, #ecdbb7); }
+html[data-theme="light"] .academic-page .profile-standing-shield::after { border-color: rgba(150,116,54,0.28); background: linear-gradient(135deg, rgba(255,255,255,0.42), transparent 45%); }
+html[data-theme="light"] .academic-page .profile-milestone-silver .profile-standing-shield {
+  background: linear-gradient(135deg, #928e83 0%, #fffdf7 18%, #bbb7aa 42%, #ece8dd 66%, #9d998d 100%);
+  color: #5e584b;
+  filter: drop-shadow(0 2px 2px rgba(75,65,44,0.12));
+}
+html[data-theme="light"] .academic-page .profile-milestone-silver .profile-standing-shield::before { background: radial-gradient(ellipse at 28% 5%, rgba(255,255,255,0.9), transparent 55%), linear-gradient(145deg, #fffdf7, #e7e3d8); }
+html[data-theme="light"] .academic-page .profile-milestone-silver .profile-standing-shield::after { border-color: rgba(115,108,91,0.25); }
+
+/* Course Grades dark mode: smoked ice-blue crystal, with no bright card faces. */
+html[data-theme="dark"] .course-grades-page .course-grade-card {
+  --course-crystal-rgb: 136,185,214;
+  --course-crystal-face: linear-gradient(135deg, #182d3b, #243f50);
+  --course-crystal-rim: linear-gradient(135deg, #466c85 0%, #8eb6cf 16%, #537e99 34%, #3c617b 54%, #759db7 74%, #466e89 100%);
+  color: #e7f2fa;
+  box-shadow: 0 12px 30px rgba(7,19,30,0.22), inset 0 1px 0 rgba(185,219,242,0.06);
+}
+html[data-theme="dark"] .course-grades-page .course-grade-card::before { border-color: rgba(var(--course-crystal-rgb),0.14); }
+html[data-theme="dark"] .course-grades-page .course-grade-card::after {
+  background: linear-gradient(128deg, transparent 0 61%, rgba(var(--course-crystal-rgb),0.11) 61.1%, transparent 61.4%), linear-gradient(128deg, transparent 0 61%, rgba(var(--course-crystal-rgb),0.035) 61% 80%, transparent 80%), linear-gradient(48deg, transparent 0 77%, rgba(var(--course-crystal-rgb),0.055) 77% 90%, transparent 90%);
+}
+html[data-theme="dark"] .course-grades-page .course-grade-card .profile-milestone-context { color: #c3d6e4; }
+html[data-theme="dark"] .course-grades-page .course-grade-card .profile-milestone-score > span { color: #b8cddd; }
+html[data-theme="dark"] .course-grades-page .profile-records > .course-grade-card .profile-course-meta { color: #adc6d8; }
+html[data-theme="dark"] .course-grades-page .course-grade-a .course-grade-score-value {
+  --grade-score-sheen: linear-gradient(115deg, #b8d8ee 14%, #e0f1ff 43%, #b8d8ee 70%);
+  color: #c5e1f4;
+  text-shadow: 0 1px 2px rgba(5,21,32,0.14);
+}
+html[data-theme="dark"] .course-grades-page .course-grade-a .course-letter-a {
+  border-color: #7ca9c9;
+  background: linear-gradient(135deg, #214357, #365f7a 60%, #274c64);
+  color: #dceffb;
+  box-shadow: inset 0 1px 0 rgba(210,234,250,0.16), 0 2px 8px rgba(7,19,30,0.14);
+  text-shadow: 0 1px 1px rgba(5,21,32,0.22);
+}
+html[data-theme="dark"] .course-grades-page .course-grade-a .course-letter-a::after { border-color: rgba(170,209,235,0.22); }
+html[data-theme="dark"] .course-grades-page .course-grade-pending {
+  --course-crystal-face: linear-gradient(135deg, #1c303d, #294350);
+  --course-crystal-rim: linear-gradient(135deg, #466b81 0%, #83a9bf 16%, #527b91 34%, #3c6175 54%, #7095ab 74%, #486f84 100%);
+}
+html[data-theme="dark"] .course-grades-page .course-grade-card .course-letter-pending {
+  border-color: #6d95ae;
+  background: rgba(180,215,238,0.025);
+  color: #c3d6e4;
+  box-shadow: inset 0 1px 0 rgba(180,215,238,0.08);
+}
+html[data-theme="dark"] .course-grades-page .course-grade-pending .course-letter-pending::after { border-color: rgba(170,209,235,0.14); }
+html[data-theme="dark"] .course-grades-page .course-grade-card:has(.profile-milestone-link:hover) { box-shadow: 0 12px 30px rgba(7,19,30,0.24), inset 0 0 0 1px rgba(var(--course-crystal-rgb),0.18); }
 @media (forced-colors: active) {
-  .course-grades-page .course-grade-card,
-  html[data-theme="light"] .academic-page .profile-milestone-course.profile-milestone-math { border-color: CanvasText; background: Canvas; color: CanvasText; box-shadow: none; }
+  html[data-theme] .course-grades-page .course-grade-card,
+  html[data-theme="light"] .academic-page .profile-milestone:is(.profile-milestone-project, .profile-milestone-catia) { border-color: CanvasText; background: Canvas; color: CanvasText; box-shadow: none; }
   .course-grades-page .course-grade-card::before,
   .course-grades-page .course-grade-card::after { display: none; }
 }
