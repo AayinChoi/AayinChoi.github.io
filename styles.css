@@ -3675,3 +3675,101 @@ html[data-theme="dark"] .profile-milestone-silver .profile-project-output { bord
   .calc-result-balanced .calc-result-main { padding-block: 6px 4px; }
 }
 
+/* Enamel faces brighten with the page while retaining gold and silver metals. */
+html[data-theme="light"] .profile-milestone .profile-standing-enamel {
+  background: linear-gradient(135deg, #957137 0%, #f0dcaa 18%, #aa813d 42%, #e5c987 66%, #a27a36 100%);
+  color: #75521b;
+  filter: drop-shadow(0 2px 2px rgba(94,72,31,0.12));
+}
+html[data-theme="light"] .profile-standing-enamel::before {
+  background: radial-gradient(ellipse at 28% 5%, rgba(255,255,255,0.8), transparent 55%), linear-gradient(145deg, #fff9e9, #e9d9b5);
+}
+html[data-theme="light"] .profile-standing-enamel::after {
+  border-color: rgba(139,103,39,0.28);
+  background: linear-gradient(135deg, rgba(255,255,255,0.42), transparent 45%);
+}
+html[data-theme="light"] .profile-standing-enamel .standing-number { text-shadow: 0 1px 0 rgba(255,255,255,0.8); }
+html[data-theme="light"] .profile-milestone-silver .profile-standing-shield {
+  background: linear-gradient(135deg, #7b8799 0%, #edf2f9 18%, #97a4b7 42%, #d5dfeb 66%, #8190a7 100%);
+  color: #3c4f69;
+}
+html[data-theme="light"] .profile-milestone-silver .profile-standing-shield::before {
+  background: radial-gradient(ellipse at 28% 5%, rgba(255,255,255,0.85), transparent 55%), linear-gradient(145deg, #f9fbfe, #dce4ef);
+}
+html[data-theme="light"] .profile-milestone-silver .profile-standing-shield::after { border-color: rgba(82,103,134,0.25); }
+html[data-theme="light"] .profile-milestone .profile-standing-course {
+  background: conic-gradient(from 20deg, #a37b35, #f2dfae 18%, #b18a43 36%, #e6ca89 62%, #8f692d 82%, #a37b35);
+  box-shadow: 0 2px 4px rgba(94,72,31,0.13), inset 0 1px 1px rgba(255,255,255,0.65);
+  filter: none;
+}
+html[data-theme="light"] .profile-standing-course::before {
+  background: radial-gradient(ellipse at 30% 8%, #fffdf5, #eee0be 75%);
+  box-shadow: inset 0 0 0 1px rgba(142,108,45,0.45);
+}
+html[data-theme="light"] .profile-standing-course::after { border-color: rgba(139,103,39,0.25); background: none; }
+
+/* Calculus I pairs its verified section-wide result with a metallic score plate. */
+.calculus-feature-page {
+  --feature-ink: #222c47;
+  --feature-muted: #5e6370;
+  --feature-gold: #8a6629;
+  --feature-rule: #b79650;
+  --result-plate: radial-gradient(ellipse at 100% 0, rgba(179,137,52,0.1), transparent 60%), linear-gradient(145deg, #fffdf8, #f4ead5);
+  --result-border: #b89a55;
+  --result-line: rgba(139,103,39,0.22);
+  --result-graph: #7b8190;
+  --result-sheen: linear-gradient(172deg, #795417 0%, #a27c2e 32%, #8d651e 44%, #b18a3c 50%, #916a25 58%, #755118 82%, #a27a2b 100%);
+  --result-score-shadow: 0 1px 1px rgba(94,67,17,0.08);
+}
+html[data-theme="dark"] .calculus-feature-page {
+  --feature-ink: #f0eee5;
+  --feature-muted: #c7cbd8;
+  --feature-gold: #e4cd91;
+  --feature-rule: #bca066;
+  --result-plate: radial-gradient(ellipse at 100% 0, rgba(223,190,117,0.12), transparent 60%), linear-gradient(145deg, #242a47, #303655);
+  --result-border: #bfa15c;
+  --result-line: rgba(225,205,160,0.22);
+  --result-graph: #d1d7e8;
+  --result-sheen: var(--score-gold-light-sheen);
+  --result-score-shadow: 0 1px 2px rgba(0,0,0,0.16), 0 0 14px rgba(225,195,118,0.08);
+}
+.calculus-feature-page .calc-achievement {
+  margin-top: 24px;
+  padding: 4px 0 4px 18px;
+  border-left: 2px solid var(--feature-rule);
+}
+.calculus-feature-page .calc-achievement-title {
+  margin: 0;
+  color: var(--feature-ink);
+  font-size: clamp(1.125rem,2vw,1.375rem);
+  font-weight: 750;
+  line-height: 1.35;
+  letter-spacing: -0.025em;
+}
+.calculus-feature-page .calc-achievement-scope { margin: 7px 0 0; color: var(--feature-muted); font-size: 1rem; line-height: 1.6; }
+.calculus-feature-page .calc-achievement-scope strong { color: var(--feature-gold); font-weight: 650; }
+.calculus-feature-page .calc-result-balanced {
+  gap: 20px;
+  padding: 30px 32px 26px;
+  border-color: var(--result-border);
+  background: var(--result-plate);
+  color: var(--feature-ink);
+  box-shadow: 0 16px 36px rgba(25,28,62,0.1), inset 0 0 0 1px var(--result-line);
+}
+.calculus-feature-page .calc-result-balanced::after { content: ""; position: absolute; inset: 4px; border: 1px solid var(--result-line); border-radius: 15px; pointer-events: none; }
+.calculus-feature-page .calc-result-top > span:first-child { color: var(--feature-muted); font-size: 0.875rem; font-weight: 500; letter-spacing: 0.045em; text-transform: uppercase; }
+.calculus-feature-page .calc-result-main { padding-block: 10px 6px; }
+.calculus-feature-page .calc-final-score { font-size: clamp(3rem,8vw,5.25rem); }
+.calculus-feature-page .calc-score-value { --score-gold-sheen: var(--result-sheen); --score-gold-shadow: var(--result-score-shadow); color: var(--feature-gold); }
+.calculus-feature-page .calc-final-score > span { color: var(--feature-muted); }
+.calculus-feature-page .calc-result-confirmed { border-color: var(--result-line); color: var(--feature-muted); }
+.calculus-feature-page .calc-result-drawing { stroke: var(--result-graph); }
+.calculus-feature-page .calc-result-curve { stroke: var(--feature-rule); }
+@media (max-width: 620px) {
+  .calculus-feature-page .calc-achievement { margin-top: 21px; padding-left: 14px; }
+  .calculus-feature-page .calc-result-balanced { gap: 17px; padding: 24px 24px 22px; }
+  .calculus-feature-page .calc-result-balanced::after { border-radius: 11px; }
+  .calculus-feature-page .calc-result-main { padding-block: 8px 5px; }
+  .calculus-feature-page .calc-final-score { font-size: clamp(3rem,14vw,4.25rem); }
+}
+
