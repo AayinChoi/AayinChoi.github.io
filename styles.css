@@ -4106,3 +4106,145 @@ html[data-theme="light"] .academic-page .profile-course-rank-square::after { bor
   html[data-theme] .academic-page .profile-milestone-math::before,
   html[data-theme] .academic-page .profile-milestone-math::after { display: none; }
 }
+
+/* Approved editorial bronze project highlights; existing course typography. */
+html[data-theme] .academic-page .profile-project-editorial {
+  --project-editorial-face: #302c29;
+  --project-editorial-end: #242120;
+  --project-editorial-ink: #f1eae0;
+  --project-editorial-muted: #c9c1b5;
+  --project-editorial-line: #665b4d;
+  --project-editorial-gold: #d0b47c;
+  --project-editorial-score: #efd5a0;
+  --project-editorial-badge: #54452c;
+  --project-editorial-badge-end: #30271b;
+  --project-editorial-badge-ink: #f1dfb4;
+  --project-editorial-sheen: linear-gradient(172deg, #cdb178, #efd5a0 35%, #f7e4bc 50%, #d0b47c 82%, #ead09d);
+  border-color: var(--project-editorial-line);
+  background: linear-gradient(132deg, var(--project-editorial-face), var(--project-editorial-end));
+  box-shadow: 0 8px 24px rgba(0,0,0,0.11), inset 0 1px 0 rgba(255,255,255,0.04);
+  color: var(--project-editorial-ink);
+}
+html[data-theme="light"] .academic-page .profile-project-editorial {
+  --project-editorial-face: #eee8dc;
+  --project-editorial-end: #e2d8c8;
+  --project-editorial-ink: #302c28;
+  --project-editorial-muted: #62594d;
+  --project-editorial-line: #b8a991;
+  --project-editorial-gold: #a78648;
+  --project-editorial-score: #7b581b;
+  --project-editorial-badge: #fff6df;
+  --project-editorial-badge-end: #deca9d;
+  --project-editorial-badge-ink: #634915;
+  --project-editorial-sheen: linear-gradient(172deg, #765314, #88631d 35%, #977437 50%, #78561b 82%, #8a6626);
+}
+html[data-theme] .academic-page .profile-project-editorial::before {
+  content: "";
+  display: block;
+  position: absolute;
+  inset: 0 23px auto;
+  width: auto;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--project-editorial-line), transparent);
+  pointer-events: none;
+}
+html[data-theme] .academic-page .profile-project-editorial::after { display: none; }
+html[data-theme] .academic-page .profile-project-editorial.profile-milestone-catia { border-color: var(--project-editorial-gold); }
+html[data-theme] .academic-page .profile-project-editorial.profile-milestone-catia::before {
+  background: linear-gradient(90deg, transparent, var(--project-editorial-gold), transparent);
+}
+.academic-page .profile-records > .profile-project-editorial > .profile-milestone-link {
+  min-height: 17.25rem;
+  padding: 17px 23px;
+}
+.academic-page .profile-project-editorial .profile-milestone-title { min-height: 44px; }
+.academic-page .profile-records > .profile-project-editorial .profile-milestone-main {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0,1fr);
+  align-items: center;
+  gap: 20px;
+  flex: 1;
+  margin: 0;
+  padding: 15px 0 17px;
+}
+html[data-theme] .academic-page .profile-project-editorial .profile-milestone-score {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 7px;
+  min-width: 0;
+  padding: 2px 0.1em 3px 0;
+  background: none;
+  color: var(--project-editorial-ink);
+  -webkit-text-fill-color: currentColor;
+  text-shadow: none;
+  font-family: inherit;
+  font-size: 2.6rem;
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.06em;
+}
+html[data-theme] .academic-page .profile-project-editorial .profile-milestone-score > span {
+  padding-left: 2px;
+  color: var(--project-editorial-muted);
+  -webkit-text-fill-color: currentColor;
+  text-shadow: none;
+  font-family: inherit;
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: 0.04em;
+}
+html[data-theme] .academic-page .profile-project-editorial .profile-milestone-context {
+  max-width: none;
+  min-width: 0;
+  margin: 0;
+  padding-left: 20px;
+  border-left: 1px solid color-mix(in srgb, var(--project-editorial-line) 70%, transparent);
+  color: var(--project-editorial-muted);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+html[data-theme] .academic-page .profile-project-editorial .profile-milestone-context strong {
+  color: var(--project-editorial-ink);
+  font-weight: 550;
+}
+html[data-theme] .academic-page .profile-project-editorial .profile-project-output {
+  display: grid;
+  gap: 0;
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid color-mix(in srgb, var(--project-editorial-line) 55%, transparent);
+  color: var(--project-editorial-muted);
+  font-size: 0.75rem;
+  line-height: 1.45;
+}
+html[data-theme] .academic-page .profile-project-editorial.profile-milestone-catia .profile-milestone-score,
+html[data-theme] .academic-page .profile-project-editorial.profile-milestone-catia .profile-milestone-context strong { color: var(--project-editorial-score); }
+html[data-theme] .academic-page .profile-project-editorial .profile-project-rank-square {
+  border-color: var(--project-editorial-gold);
+  background: linear-gradient(145deg, var(--project-editorial-badge), var(--project-editorial-badge-end) 68%, var(--project-editorial-badge));
+  color: var(--project-editorial-badge-ink);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.15), 0 2px 7px rgba(0,0,0,0.1);
+}
+html[data-theme] .academic-page .profile-project-editorial .profile-project-rank-square::after { border-color: rgba(255,255,255,0.26); }
+@supports ((background-clip: text) or (-webkit-background-clip: text)) {
+  html[data-theme] .academic-page .profile-project-editorial.profile-milestone-catia .profile-milestone-score {
+    background-image: var(--project-editorial-sheen);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+}
+@media (max-width: 800px) {
+  .academic-page .profile-records > .profile-project-editorial .profile-milestone-main { grid-template-columns: 6.25rem minmax(0,1fr); gap: 12px; }
+  html[data-theme] .academic-page .profile-project-editorial .profile-milestone-context { padding-left: 12px; }
+}
+@media (max-width: 620px) {
+  .academic-page .profile-records > .profile-project-editorial > .profile-milestone-link { padding: 17px 20px; }
+  .academic-page .profile-records > .profile-project-editorial .profile-milestone-main { grid-template-columns: 5.875rem minmax(0,1fr); }
+  html[data-theme] .academic-page .profile-project-editorial .profile-milestone-context { font-size: 0.8125rem; }
+}
+@media (forced-colors: active), print {
+  html[data-theme] .academic-page .profile-project-editorial.profile-milestone-catia .profile-milestone-score { background-image: none; -webkit-text-fill-color: currentColor; }
+}
