@@ -3889,8 +3889,8 @@ html[data-theme="dark"] .course-grades-heading h1 { color: var(--theme-heading);
   pointer-events: none;
 }
 .course-grades-page .course-grade-card::after { display: none; }
-.course-grades-page .course-grade-card .profile-milestone-title h2 { margin: 0; color: inherit; font-size: 1rem; font-weight: 750; line-height: 1.3; letter-spacing: -0.015em; }
-.course-grades-page .course-grade-card .profile-milestone-link:hover h2 { text-decoration: underline; text-underline-offset: 4px; }
+.course-grades-page .course-grade-card .profile-milestone-title :is(h2, h3) { margin: 0; color: inherit; font-size: 1rem; font-weight: 750; line-height: 1.3; letter-spacing: -0.015em; }
+.course-grades-page .course-grade-card .profile-milestone-link:hover :is(h2, h3) { text-decoration: underline; text-underline-offset: 4px; }
 .course-grades-page .course-grade-card .profile-milestone-context { color: #d7dbea; font-weight: 400; }
 .course-grades-page .course-grade-card .profile-milestone-score > span { color: #d7dbea; }
 .course-grades-page .profile-records > .course-grade-card .profile-course-meta { color: #c8ccdc; }
@@ -4160,3 +4160,40 @@ html[data-theme] .academic-page .profile-project-palette .profile-project-rank-s
   text-shadow: none;
 }
 html[data-theme] .academic-page .profile-project-palette .profile-project-rank-square::after { border-color: rgba(255,255,255,0.26); }
+
+/* Group selected course grades by their course-code families. */
+.course-grades-page .course-grade-group + .course-grade-group { margin-top: 36px; }
+.course-grades-page .course-grade-group-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+.course-grades-page .course-grade-group-heading h2 {
+  margin: 0;
+  color: var(--navy-deep);
+  font-size: 1.125rem;
+  font-weight: 750;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+}
+.course-grades-page .course-grade-group-heading p { margin: 0; color: var(--muted); font-size: 0.875rem; }
+html[data-theme="dark"] .course-grades-page .course-grade-group-heading h2 { color: var(--theme-heading); }
+
+/* Pending academic Calculus III retains the course design without gold. */
+html[data-theme="dark"] .academic-page .profile-milestone-math.profile-milestone-progress {
+  --academic-crystal-rgb: 172,179,196;
+  --academic-crystal-rim: linear-gradient(135deg, #626978, #aeb5c5 16%, #747c8e 34%, #606878 54%, #8c95a9 74%, #697283);
+}
+html[data-theme] .academic-page .profile-milestone-math.profile-milestone-progress .profile-milestone-score {
+  background-image: none;
+  color: #d7dbea;
+  -webkit-text-fill-color: currentColor;
+  text-shadow: none;
+}
+html[data-theme="dark"] .academic-page .profile-milestone-math.profile-milestone-progress .profile-milestone-context,
+html[data-theme="dark"] .academic-page .profile-records > .profile-milestone-math.profile-milestone-progress .profile-course-meta { color: #c5cbd9; }
