@@ -3978,3 +3978,68 @@ html[data-theme="dark"] .course-grades-heading h1 { color: var(--theme-heading);
 .course-grades-page .course-grade-a:has(.profile-milestone-link:hover) { box-shadow: 0 12px 30px rgba(13,28,20,0.14), inset 0 0 0 1px rgba(var(--course-crystal-rgb),0.18); }
 .course-grades-page .course-grade-card:not(.course-grade-a) .profile-grade { box-shadow: inset 0 1px 0 rgba(255,255,255,0.75), 0 2px 8px rgba(0,0,0,0.12); }
 .course-grades-page .course-grade-card .course-letter-pending { box-shadow: inset 0 1px 0 rgba(235,237,243,0.1); }
+
+/* Course Grades: crimson crystal with ivory type; no green or gray card palette. */
+.course-grades-page .course-grade-card {
+  --course-crystal-rgb: 220,164,158;
+  --course-crystal-face: linear-gradient(135deg, #4c1c2b, #743343);
+  --course-crystal-rim: linear-gradient(135deg, #9f5d63, #ecc6af 16%, #bd8680 34%, #8e4c5c 54%, #d6a18d 74%, #a36571);
+  box-shadow: 0 12px 30px rgba(49,18,31,0.13), inset 0 1px 0 rgba(255,229,215,0.05);
+  color: #fff0e8;
+}
+.course-grades-page .course-grade-a {
+  --course-crystal-rgb: 220,164,158;
+  --course-crystal-face: linear-gradient(135deg, #4c1c2b, #743343);
+  --course-crystal-rim: linear-gradient(135deg, #9f5d63, #ecc6af 16%, #bd8680 34%, #8e4c5c 54%, #d6a18d 74%, #a36571);
+  box-shadow: 0 12px 30px rgba(49,18,31,0.13), inset 0 1px 0 rgba(255,229,215,0.05);
+  color: #fff0e8;
+}
+.course-grades-page .course-grade-card .profile-milestone-context,
+.course-grades-page .course-grade-a .profile-milestone-context { color: #f0d8d2; }
+.course-grades-page .course-grade-card .profile-milestone-score > span,
+.course-grades-page .course-grade-a .profile-milestone-score > span { color: #edcfc6; }
+.course-grades-page .profile-records > .course-grade-card .profile-course-meta,
+.course-grades-page .profile-records > .course-grade-a .profile-course-meta { color: #e0bdb8; }
+.course-grades-page .course-grade-a .course-grade-score-value {
+  --grade-score-sheen: linear-gradient(172deg, #e0baa6 0%, #f4dbc5 32%, #e8c8b2 44%, #fff1db 50%, #f2d7bf 58%, #ddb49f 82%, #f4dcc6 100%);
+  color: #f4dbc5;
+  text-shadow: 0 1px 2px rgba(44,14,27,0.14), 0 0 10px rgba(246,210,177,0.05);
+}
+.course-grades-page .course-grade-a .course-letter-a {
+  border-color: #d4af96;
+  background: linear-gradient(135deg, #fff8e9, #e8cdb5 58%, #f7e5cf);
+  color: #722d42;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.9), 0 2px 8px rgba(49,18,31,0.12);
+  text-shadow: 0 1px 0 rgba(255,255,255,0.7);
+}
+.course-grades-page .course-grade-pending {
+  --course-crystal-rgb: 194,143,168;
+  --course-crystal-face: linear-gradient(135deg, #321b2a, #4a2939);
+  --course-crystal-rim: linear-gradient(135deg, #815367, #caa0b2 18%, #93677d 44%, #b68a9c 72%, #865a70);
+  color: #f6e5e9;
+}
+.course-grades-page .course-grade-pending .profile-milestone-context { color: #e8cfd8; }
+.course-grades-page .profile-records > .course-grade-pending .profile-course-meta { color: #d8b6c5; }
+.course-grades-page .course-grade-card .course-letter-pending {
+  border-color: #b3869b;
+  background: rgba(239,209,225,0.035);
+  color: #e8cfd8;
+  box-shadow: inset 0 1px 0 rgba(248,220,234,0.1);
+}
+.course-grades-page .course-grade-pending .course-letter-pending::after { border-color: rgba(239,209,225,0.18); }
+.course-grades-page .course-grade-card:has(.profile-milestone-link:hover),
+.course-grades-page .course-grade-a:has(.profile-milestone-link:hover) { box-shadow: 0 12px 30px rgba(49,18,31,0.15), inset 0 0 0 1px rgba(var(--course-crystal-rgb),0.18); }
+/* Future B and C entries retain their own amber and red treatment. */
+.course-grades-page .course-grade-b {
+  --course-crystal-rgb: 230,203,128;
+  --course-crystal-face: linear-gradient(135deg, #3a2e1b, #514125);
+  --course-crystal-rim: linear-gradient(135deg, #967644, #ebd5a1 16%, #b89558 34%, #866336 54%, #d2b77d 74%, #9f7d49);
+}
+.course-grades-page .course-grade-c {
+  --course-crystal-rgb: 235,147,153;
+  --course-crystal-face: linear-gradient(135deg, #4a2028, #642e39);
+  --course-crystal-rim: linear-gradient(135deg, #a35d68, #edb4bb 16%, #c37f8a 34%, #914955 54%, #d797a2 74%, #ab6470);
+}
+@media (forced-colors: active) {
+  .course-grades-page .course-grade-card { border-color: CanvasText; background: Canvas; color: CanvasText; }
+}
