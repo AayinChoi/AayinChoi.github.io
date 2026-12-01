@@ -4026,16 +4026,60 @@ html[data-theme] .academic-page .profile-course-rank-square::after { border-colo
 @media (forced-colors: active), print {
   .course-grades-page .course-grade-a .course-grade-score-value { background-image: none; -webkit-text-fill-color: currentColor; text-shadow: none; }
 }
-/* Project ranks restore the original glossy metal plates, distinct from the course square. */
-.academic-page .profile-project-rank-gloss {
+/* Restore the earlier square project badge for confirmed first-place records. */
+.academic-page .profile-project-rank-square {
   width: 44px;
-  height: 34px;
+  height: 44px;
   min-width: 44px;
-  min-height: 34px;
-  padding: 2px 8px;
-  font-size: 1.45rem;
+  min-height: 44px;
+  padding: 0;
+  border-radius: 4px;
+  font-size: 1.7rem;
   line-height: 1;
 }
+html[data-theme="dark"] .academic-page .profile-project-rank-square {
+  border-color: #b99b60;
+  background: linear-gradient(135deg, #42392a, #302a20 60%, #4b3e29);
+  color: #f1dcad;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.14), inset 0 1px 0 rgba(248,228,184,0.14);
+  text-shadow: 0 1px 1px rgba(0,0,0,0.2);
+}
+html[data-theme="dark"] .academic-page .profile-project-rank-square::after { border-color: rgba(225,199,145,0.25); }
+html[data-theme="light"] .academic-page .profile-project-rank-square {
+  border-color: #b49a64;
+  background: linear-gradient(135deg, #fff8e7, #ecdbb7 60%, #faf0d8);
+  color: #725421;
+  box-shadow: 0 2px 8px rgba(94,72,31,0.08), inset 0 1px 0 rgba(255,255,255,0.9);
+  text-shadow: 0 1px 0 rgba(255,255,255,0.75);
+}
+html[data-theme="light"] .academic-page .profile-project-rank-square::after { border-color: rgba(161,126,55,0.25); }
+
+/* LVP has no ranking badge, metallic trim, sheen, or award decoration. */
+html[data-theme] .academic-page .profile-milestone-unranked::before,
+html[data-theme] .academic-page .profile-milestone-unranked::after { display: none; }
+html[data-theme="light"] .academic-page .profile-milestone-unranked {
+  border-color: #d4d2cc;
+  background: #fffefb;
+  box-shadow: 0 8px 24px rgba(25,28,62,0.035);
+  color: #1c2b57;
+}
+html[data-theme="dark"] .academic-page .profile-milestone-unranked {
+  border-color: var(--line);
+  background: var(--theme-surface);
+  box-shadow: none;
+  color: var(--theme-heading);
+}
+html[data-theme] .academic-page .profile-milestone-unranked .profile-milestone-score { color: inherit; text-shadow: none; }
+html[data-theme="light"] .academic-page .profile-milestone-unranked .profile-milestone-context,
+html[data-theme="light"] .academic-page .profile-milestone-unranked .profile-milestone-score > span,
+html[data-theme="light"] .academic-page .profile-milestone-unranked .profile-project-output { color: #636975; }
+html[data-theme="light"] .academic-page .profile-milestone-unranked .profile-milestone-context strong { color: #414a5b; }
+html[data-theme="light"] .academic-page .profile-milestone-unranked .profile-project-output { border-color: #d9d8d2; }
+html[data-theme="dark"] .academic-page .profile-milestone-unranked .profile-milestone-context,
+html[data-theme="dark"] .academic-page .profile-milestone-unranked .profile-milestone-score > span,
+html[data-theme="dark"] .academic-page .profile-milestone-unranked .profile-project-output { color: var(--muted); }
+html[data-theme="dark"] .academic-page .profile-milestone-unranked .profile-milestone-context strong { color: #d2d6df; }
+html[data-theme="dark"] .academic-page .profile-milestone-unranked .profile-project-output { border-color: var(--line); }
 
 /* Light mode restores the former navy course surfaces, retaining the square 1. */
 html[data-theme="light"] .academic-page .profile-course-rank-square {
