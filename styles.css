@@ -4250,3 +4250,59 @@ html[data-theme="light"] .course-grades-page .course-grade-card {
   font-weight: 650;
   line-height: 1.4;
 }
+
+/* Separate the ERAU project and course highlights beneath one institution label. */
+.academic-page .academic-highlights { scroll-margin-top: 28px; }
+.academic-page .academic-institution-banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  margin: 0 0 30px;
+  padding: 16px 0;
+}
+.academic-page .academic-institution-banner::before,
+.academic-page .academic-institution-banner::after {
+  content: "";
+  flex: 1;
+  min-width: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--line));
+}
+.academic-page .academic-institution-banner::after { background: linear-gradient(90deg, var(--line), transparent); }
+.academic-page .academic-institution-title { flex: 0 1 auto; min-width: 0; margin: 0; text-align: center; }
+.academic-page .academic-institution-name {
+  display: block;
+  color: var(--navy-deep);
+  font-size: 1.125rem;
+  font-weight: 750;
+  line-height: 1.35;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.academic-page .academic-institution-type {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+html[data-theme="dark"] .academic-page .academic-institution-name { color: var(--theme-heading); }
+.academic-page .academic-highlight-group + .academic-highlight-group { margin-top: 28px; }
+.academic-page .academic-highlight-group-heading { margin-bottom: 16px; }
+.academic-page .academic-highlight-group-heading h2 { font-weight: 650; }
+.academic-page .academic-highlight-group-heading::after { background: var(--line); }
+.academic-page .academic-recognition-records { margin-top: 28px; }
+/* Keep the existing card insets after moving the records into their own groups. */
+.academic-page .academic-highlight-group #catia-record > .profile-milestone-link { padding-left: clamp(32px, 4.5vw, 54px); }
+.academic-page .academic-highlight-group #calculus-record > .profile-milestone-link { padding-left: 44px; }
+@media (max-width: 620px) {
+  .academic-page .academic-institution-banner { gap: 12px; margin-bottom: 24px; padding-block: 12px; }
+  .academic-page .academic-institution-name { font-size: 1rem; letter-spacing: 0.04em; }
+  .academic-page .academic-institution-type { font-size: 0.75rem; letter-spacing: 0.08em; }
+  .academic-page .academic-highlight-group #catia-record > .profile-milestone-link,
+  .academic-page .academic-highlight-group #calculus-record > .profile-milestone-link { padding-left: 24px; }
+}

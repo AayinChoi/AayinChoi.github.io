@@ -7,7 +7,7 @@
   <title>Academic Profile | Aayin Choi</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <script src="theme.js?v=1780da1e7f"></script>
-  <link rel="stylesheet" href="styles.css?v=132130f68b">
+  <link rel="stylesheet" href="styles.css?v=ca352ff78d">
 </head>
 <body id="top" class="academic-page">
   <header class="site-header site-header-with-nav">
@@ -76,7 +76,6 @@
     <section class="academic-records shell" id="academic-profile" aria-labelledby="academic-profile-title">
       <header class="academic-heading-balanced">
         <div class="academic-heading-identity">
-          <p class="profile-heading-kicker">Embry-Riddle Aeronautical University</p>
           <h1 id="academic-profile-title">Academic <span>Profile</span></h1>
         </div>
         <div class="academic-heading-summary">
@@ -88,10 +87,13 @@
         </div>
       </header>
 
-      <div class="academic-section-heading" id="course-achievements">
-        <h2>Course &amp; project highlights</h2>
-      </div>
-      <ol class="profile-records" aria-label="Academic achievements, honors and membership">
+      <section class="academic-highlights" id="course-achievements" aria-labelledby="academic-institution-title">
+        <header class="academic-institution-banner">
+          <p class="academic-institution-title" id="academic-institution-title"><span class="academic-institution-name">Embry-Riddle</span> <span class="academic-institution-type">Aeronautical University</span></p>
+        </header>
+        <section class="academic-highlight-group" aria-labelledby="project-highlights-title">
+          <header class="academic-section-heading academic-highlight-group-heading"><h2 id="project-highlights-title">Project Highlights</h2></header>
+          <ol class="profile-records" aria-label="Embry-Riddle project highlights">
         <li class="profile-milestone profile-milestone-project profile-milestone-unranked profile-project-palette" id="egr101-record">
           <a class="profile-milestone-link" href="launch-vehicle.html" aria-label="View LVP · EGR 101 project">
             <p class="profile-card-kind">Project</p>
@@ -106,20 +108,6 @@
               <span>Four-person team</span>
               <span>Propulsion · Structural sizing · Configuration</span>
             </p>
-          </a>
-        </li>
-        <li class="profile-milestone profile-milestone-course profile-milestone-math" id="calculus-record">
-          <a class="profile-milestone-link" href="calculus-i.html" aria-label="View Calculus I record">
-            <p class="profile-card-kind">Course Grade</p>
-            <div class="profile-milestone-title">
-              <h3>Calculus and Analytical Geometry I</h3>
-              <span class="profile-grade profile-course-rank-square" aria-label="Rank number one across all sections taught by the instructor"><span class="standing-number" aria-hidden="true">1</span></span>
-            </div>
-            <div class="profile-milestone-main">
-              <p class="profile-milestone-score">108.19 <span>/ 100</span></p>
-              <p class="profile-milestone-context">Highest overall course grade across <strong>all MA 241 sections taught by the instructor.</strong></p>
-            </div>
-            <p class="profile-course-meta"><span>MA 241</span><span>4 credits</span></p>
           </a>
         </li>
         <li class="profile-milestone profile-milestone-catia profile-project-palette" id="catia-record">
@@ -139,6 +127,25 @@
             </p>
           </a>
         </li>
+          </ol>
+        </section>
+        <section class="academic-highlight-group" aria-labelledby="course-highlights-title">
+          <header class="academic-section-heading academic-highlight-group-heading"><h2 id="course-highlights-title">Course Highlights</h2></header>
+          <ol class="profile-records" aria-label="Embry-Riddle course highlights">
+        <li class="profile-milestone profile-milestone-course profile-milestone-math" id="calculus-record">
+          <a class="profile-milestone-link" href="calculus-i.html" aria-label="View Calculus I record">
+            <p class="profile-card-kind">Course Grade</p>
+            <div class="profile-milestone-title">
+              <h3>Calculus and Analytical Geometry I</h3>
+              <span class="profile-grade profile-course-rank-square" aria-label="Rank number one across all sections taught by the instructor"><span class="standing-number" aria-hidden="true">1</span></span>
+            </div>
+            <div class="profile-milestone-main">
+              <p class="profile-milestone-score">108.19 <span>/ 100</span></p>
+              <p class="profile-milestone-context">Highest overall course grade across <strong>all MA 241 sections taught by the instructor.</strong></p>
+            </div>
+            <p class="profile-course-meta"><span>MA 241</span><span>4 credits</span></p>
+          </a>
+        </li>
         <li class="profile-milestone profile-milestone-course profile-milestone-math profile-milestone-progress" id="calculus-iii-record">
           <a class="profile-milestone-link" href="calculus-iii.html" aria-label="View Calculus III course in progress">
             <p class="profile-card-kind">Course Grade</p>
@@ -152,6 +159,10 @@
             <p class="profile-course-meta"><span>MATH 243</span><span>4 credits</span></p>
           </a>
         </li>
+          </ol>
+        </section>
+      </section>
+      <ol class="profile-records academic-recognition-records" aria-label="Academic honors and membership">
         <li class="profile-roadmap" id="academic-honors">
           <header class="roadmap-heading">
             <div>
