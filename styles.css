@@ -4338,32 +4338,18 @@ html[data-theme="dark"] .academic-page .academic-institution-type { color: #cbd0
   line-height: 1.5;
 }
 
-/* DSC Clear Sky keeps the established course-card geometry in both themes. */
+/* DSC uses a muted blue face with the same visual weight and A accents as its peers. */
 html[data-theme] .course-grades-page .course-grade-card.course-grade-dsc {
-  border-color: #427d68;
-  background: linear-gradient(140deg, rgba(255,255,255,0.045), transparent 48%), linear-gradient(125deg, #64beeb, #a4dff7);
-  color: #102f49;
-  box-shadow: 0 10px 26px rgba(0,79,135,0.08), inset 0 0 0 1px rgba(52,112,81,0.12), inset 0 1px 0 rgba(255,255,255,0.3);
+  border-color: #80b591;
+  background: linear-gradient(140deg, rgba(255,255,255,0.035), transparent 48%), linear-gradient(125deg, #263f53, #35556c);
+  color: #f1f4f8;
+  box-shadow: 0 10px 26px rgba(25,28,62,0.08), inset 0 0 0 1px rgba(132,199,153,0.12), inset 0 1px 0 rgba(205,239,215,0.12);
 }
-html[data-theme] .course-grades-page .course-grade-dsc::before { border-color: rgba(0,79,135,0.13); }
+html[data-theme] .course-grades-page .course-grade-dsc::before { border-color: rgba(161,195,217,0.12); }
 html[data-theme] .course-grades-page .course-grade-dsc .profile-milestone-context,
 html[data-theme] .course-grades-page .course-grade-dsc .profile-milestone-score > span,
-html[data-theme] .course-grades-page .profile-records > .course-grade-dsc .profile-course-meta,
-html[data-theme] .course-grades-page .course-grade-dsc .course-grade-institution { color: #21455f; }
-html[data-theme] .course-grades-page .course-grade-dsc .course-grade-score-value {
-  color: #234c3b;
-  background-image: none;
-  -webkit-text-fill-color: currentColor;
-  text-shadow: 0 1px 0 rgba(255,255,255,0.18);
-}
-@supports ((background-clip: text) or (-webkit-background-clip: text)) {
-  html[data-theme] .course-grades-page .course-grade-dsc .course-grade-score-value {
-    background-image: linear-gradient(172deg, #234c3b, #315e48 49%, #234c3b);
-    background-clip: text;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-  }
-}
+html[data-theme] .course-grades-page .profile-records > .course-grade-dsc .profile-course-meta { color: #d5e0e8; }
+html[data-theme] .course-grades-page .course-grade-dsc .course-grade-institution { color: #c8d9e4; }
 @media print {
   html[data-theme] .course-grades-page .course-grade-dsc .course-grade-score-value { background-image: none; -webkit-text-fill-color: currentColor; text-shadow: none; }
 }
