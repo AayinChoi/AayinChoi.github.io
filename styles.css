@@ -4324,3 +4324,6 @@ html[data-theme="dark"] .academic-page .academic-institution-type { color: #cbd0
   .academic-page .academic-highlight-group #catia-record > .profile-milestone-link,
   .academic-page .academic-highlight-group #calculus-record > .profile-milestone-link { padding-left: 24px; }
 }
+
+/* The institution wordmark now introduces the Academic Profile page. */
+.academic-page .academic-institution-banner-top { margin-bottom: 24px; padding-block: 8px 18px; }
