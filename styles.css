@@ -4236,3 +4236,17 @@ html[data-theme="light"] .course-grades-page .course-grade-card {
 @media (forced-colors: active), print {
   html[data-theme="light"] .course-grades-page .course-grade-a .course-grade-score-value { background-image: none; -webkit-text-fill-color: currentColor; text-shadow: none; }
 }
+
+/* Course Grades is supporting material beneath the academic highlights and honors. */
+.academic-page .academic-more-records { margin-top: 28px; }
+.academic-page .academic-course-grades-link {
+  display: flex;
+  width: 100%;
+  min-height: 64px;
+  padding: 16px 24px;
+  border-radius: 12px;
+  color: var(--navy-deep);
+  font-size: 1rem;
+  font-weight: 650;
+  line-height: 1.4;
+}
