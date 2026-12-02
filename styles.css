@@ -4238,18 +4238,34 @@ html[data-theme="light"] .course-grades-page .course-grade-card {
 }
 
 /* Course Grades is supporting material beneath the academic highlights and honors. */
-.academic-page .academic-more-records { margin-top: 28px; }
+.academic-page .academic-more-records { margin-top: 48px; }
 .academic-page .academic-course-grades-link {
   display: flex;
   width: 100%;
   min-height: 64px;
   padding: 16px 24px;
   border-radius: 12px;
+  border-color: #adb6c8;
+  background: linear-gradient(120deg, #f7f8fc, #ebeff7);
   color: var(--navy-deep);
-  font-size: 1rem;
-  font-weight: 650;
+  box-shadow: 0 4px 12px rgba(25,28,62,0.045), inset 0 1px 0 rgba(255,255,255,0.75);
+  font-size: 1.0625rem;
+  font-weight: 700;
   line-height: 1.4;
 }
+.academic-page .academic-course-grades-link:hover {
+  border-color: #8b98b2;
+  background: #e8edf7;
+  box-shadow: 0 6px 16px rgba(25,28,62,0.07);
+}
+html[data-theme="dark"] .academic-page .academic-course-grades-link {
+  border-color: #707e9a;
+  background: linear-gradient(120deg, #2c3347, #343e56);
+  color: #f1f3f7;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.06), 0 5px 15px rgba(0,0,0,0.12);
+}
+html[data-theme="dark"] .academic-page .academic-course-grades-link:hover { border-color: #8d9bb8; background: #3a4660; }
+
 
 /* Separate the ERAU project and course highlights beneath one institution label. */
 .academic-page .academic-highlights { scroll-margin-top: 28px; }
