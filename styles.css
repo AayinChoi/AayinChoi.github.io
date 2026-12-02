@@ -4259,7 +4259,7 @@ html[data-theme="light"] .course-grades-page .course-grade-card {
   justify-content: center;
   gap: 22px;
   margin: 0 0 30px;
-  padding: 16px 0;
+  padding: 22px 0;
 }
 .academic-page .academic-institution-banner::before,
 .academic-page .academic-institution-banner::after {
@@ -4274,23 +4274,25 @@ html[data-theme="light"] .course-grades-page .course-grade-card {
 .academic-page .academic-institution-name {
   display: block;
   color: var(--navy-deep);
-  font-size: 1.125rem;
-  font-weight: 750;
-  line-height: 1.35;
-  letter-spacing: 0.06em;
+  font-size: clamp(1.75rem, 4.6vw, 3.25rem);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.045em;
   text-transform: uppercase;
+  white-space: nowrap;
 }
 .academic-page .academic-institution-type {
   display: block;
-  margin-top: 4px;
-  color: var(--muted);
-  font-size: 0.8125rem;
-  font-weight: 500;
+  margin-top: 8px;
+  color: var(--navy-deep);
+  font-size: clamp(0.75rem, 1.25vw, 1rem);
+  font-weight: 650;
   line-height: 1.5;
-  letter-spacing: 0.11em;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
 }
 html[data-theme="dark"] .academic-page .academic-institution-name { color: var(--theme-heading); }
+html[data-theme="dark"] .academic-page .academic-institution-type { color: #cbd0dc; }
 .academic-page .academic-highlight-group + .academic-highlight-group { margin-top: 28px; }
 .academic-page .academic-highlight-group-heading { margin-bottom: 16px; }
 .academic-page .academic-highlight-group-heading h2 { font-weight: 650; }
@@ -4300,9 +4302,9 @@ html[data-theme="dark"] .academic-page .academic-institution-name { color: var(-
 .academic-page .academic-highlight-group #catia-record > .profile-milestone-link { padding-left: clamp(32px, 4.5vw, 54px); }
 .academic-page .academic-highlight-group #calculus-record > .profile-milestone-link { padding-left: 44px; }
 @media (max-width: 620px) {
-  .academic-page .academic-institution-banner { gap: 12px; margin-bottom: 24px; padding-block: 12px; }
-  .academic-page .academic-institution-name { font-size: 1rem; letter-spacing: 0.04em; }
-  .academic-page .academic-institution-type { font-size: 0.75rem; letter-spacing: 0.08em; }
+  .academic-page .academic-institution-banner { gap: 10px; margin-bottom: 24px; padding-block: 16px; }
+  .academic-page .academic-institution-name { font-size: clamp(1.75rem, 7.5vw, 2.25rem); letter-spacing: -0.045em; }
+  .academic-page .academic-institution-type { font-size: 0.75rem; letter-spacing: 0.12em; }
   .academic-page .academic-highlight-group #catia-record > .profile-milestone-link,
   .academic-page .academic-highlight-group #calculus-record > .profile-milestone-link { padding-left: 24px; }
 }
