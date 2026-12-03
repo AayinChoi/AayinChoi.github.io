@@ -4446,3 +4446,82 @@ html[data-theme] .academic-page .profile-milestone-unranked.profile-project-pale
   html[data-theme="light"] .academic-page .profile-project-palette .profile-project-rank-square { border-color: CanvasText; background: Canvas; color: CanvasText; box-shadow: none; text-shadow: none; }
   html[data-theme] .academic-page .profile-milestone-unranked.profile-project-palette::after { display: none; }
 }
+
+
+/* One smoked-glass construction for all four academic achievement cards. */
+.academic-page .academic-highlights {
+  --smoke-detail-rgb: 199,207,221;
+  --smoke-detail: 0.1;
+  --smoke-rim: #666c70;
+  --smoke-surface: linear-gradient(132deg, #2e3135, #22272e);
+  --smoke-shadow-rgb: 0,0,0;
+}
+html[data-theme="light"] .academic-page .academic-highlights {
+  --smoke-detail-rgb: 77,87,105;
+  --smoke-rim: #c9c3b6;
+  --smoke-surface: linear-gradient(132deg, #fffdf8, #eee8dc);
+  --smoke-shadow-rgb: 30,34,45;
+}
+.academic-page .academic-confirmed-records { --smoke-rim: #c5aa70; }
+html[data-theme="light"] .academic-page .academic-confirmed-records { --smoke-rim: #a38747; }
+.academic-page .academic-highlights .profile-smoke-card.profile-milestone-course {
+  --smoke-detail-rgb: 172,179,196;
+  --smoke-surface: linear-gradient(135deg, #171722, #262432);
+}
+html[data-theme="light"] .academic-page .academic-highlights .profile-smoke-card.profile-milestone-course {
+  --smoke-surface: linear-gradient(140deg, rgba(255,255,255,0.045), transparent 48%), linear-gradient(125deg, #191c3e, #35395f);
+}
+html[data-theme] .academic-page .academic-highlights .profile-records > .profile-milestone.profile-smoke-card {
+  border-color: var(--smoke-rim);
+  background: var(--smoke-surface);
+  box-shadow: 0 8px 24px rgba(var(--smoke-shadow-rgb),0.11), inset 0 1px 0 rgba(var(--smoke-detail-rgb),calc(var(--smoke-detail) * 2.8));
+}
+html[data-theme] .academic-page .academic-highlights .profile-records > .profile-milestone.profile-smoke-card::before {
+  content: "";
+  display: block;
+  position: absolute;
+  inset: 5px;
+  width: auto;
+  height: auto;
+  z-index: 1;
+  border: 1px solid rgba(var(--smoke-detail-rgb),calc(var(--smoke-detail) * 2));
+  border-radius: 9px;
+  background: none;
+  transform: none;
+  clip-path: none;
+  pointer-events: none;
+}
+html[data-theme] .academic-page .academic-highlights .profile-records > .profile-milestone.profile-smoke-card::after {
+  content: "";
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: auto;
+  height: auto;
+  z-index: 0;
+  border: 0;
+  border-radius: 0;
+  background: linear-gradient(128deg, transparent 0 61%, rgba(var(--smoke-detail-rgb),var(--smoke-detail)) 61% 80%, transparent 80%), linear-gradient(48deg, transparent 0 77%, rgba(var(--smoke-detail-rgb),calc(var(--smoke-detail) * 0.75)) 77% 90%, transparent 90%);
+  transform: none;
+  clip-path: polygon(49% 0,100% 0,100% 100%,38% 100%,67% 42%);
+  pointer-events: none;
+}
+html[data-theme] .academic-page .academic-highlights .profile-records > .profile-milestone.profile-smoke-card > .profile-smoke-motif {
+  display: block;
+  position: absolute;
+  right: -28px;
+  top: 54px;
+  width: 160px;
+  height: 190px;
+  z-index: 0;
+  background: linear-gradient(140deg, rgba(var(--smoke-detail-rgb),calc(var(--smoke-detail) * 2.2)), rgba(var(--smoke-detail-rgb),0.015));
+  clip-path: polygon(68% 0,100% 0,32% 100%,0 100%);
+  pointer-events: none;
+}
+html[data-theme] .academic-page .academic-highlights .profile-smoke-card > :is(.profile-milestone-link, .profile-milestone-content) { position: relative; z-index: 2; }
+@media (forced-colors: active) {
+  html[data-theme] .academic-page .academic-highlights .profile-records > .profile-milestone.profile-smoke-card { border-color: CanvasText; background: Canvas; box-shadow: none; }
+  html[data-theme] .academic-page .academic-highlights .profile-records > .profile-milestone.profile-smoke-card::before,
+  html[data-theme] .academic-page .academic-highlights .profile-records > .profile-milestone.profile-smoke-card::after,
+  html[data-theme] .academic-page .academic-highlights .profile-records > .profile-milestone.profile-smoke-card > .profile-smoke-motif { display: none; }
+}
