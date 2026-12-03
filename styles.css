@@ -4412,15 +4412,15 @@ html[data-theme="light"] .academic-page .profile-course-placeholder::after { dis
 }
 
 
-/* Course first place uses rich metallic gold; projects retain antique gold. */
+/* Course first place uses bright champagne; projects retain antique gold. */
 html[data-theme] .academic-page .profile-course-rank-square {
-  border-color: #a98434;
-  background: linear-gradient(135deg, #b58c30, #c8a046 28%, #d3b15b 47%, #bc9236 53%, #a97e28 78%, #bf9740);
-  color: #30240f;
-  box-shadow: 0 3px 9px rgba(0,0,0,0.15), inset 0 1px 0 rgba(247,218,150,0.28);
-  text-shadow: 0 1px 0 rgba(225,186,90,0.25);
+  border-color: #d9bf81;
+  background: linear-gradient(135deg, #fff2c9, #d9bb73 58%, #f8e6b7);
+  color: #453619;
+  box-shadow: 0 3px 9px rgba(0,0,0,0.15), inset 0 1px 0 rgba(255,255,255,0.7);
+  text-shadow: 0 1px 0 rgba(255,255,255,0.3);
 }
-html[data-theme] .academic-page .profile-course-rank-square::after { border-color: rgba(232,194,98,0.35); }
+html[data-theme] .academic-page .profile-course-rank-square::after { border-color: rgba(255,255,255,0.55); }
 html[data-theme="light"] .academic-page .profile-project-palette .profile-project-rank-square {
   border-color: #b69a63;
   background: linear-gradient(145deg, #d6bd8c, #ad8d57 68%, #d7c49f);
