@@ -4577,25 +4577,26 @@ html[data-theme="dark"] .egr120-course-page {
   --graphics-gold-wash: rgba(201,172,110,0.045);
 }
 .egr120-course-page .graphics-record { padding-block: 32px 50px; color: var(--graphics-ink); }
-.egr120-course-page .graphics-intro { display: grid; grid-template-columns: minmax(0,1fr) minmax(260px,0.44fr); gap: 26px 38px; align-items: center; padding-bottom: 26px; border-bottom: 1px solid var(--graphics-line); }
-.egr120-course-page .graphics-heading { min-width: 0; }
+.egr120-course-page .graphics-intro { display: grid; grid-template-columns: minmax(0,1fr) minmax(300px,0.55fr); gap: 28px 40px; align-items: center; padding-block: 12px 32px; border-bottom: 1px solid var(--graphics-line); }
+.egr120-course-page .graphics-heading { position: relative; min-width: 0; }
+.egr120-course-page .graphics-heading::before { content: ""; position: absolute; left: 0; top: -12px; width: 64px; height: 2px; background: linear-gradient(90deg,var(--graphics-accent),transparent); pointer-events: none; }
 .egr120-course-page .graphics-topline { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 10px 20px; }
 .egr120-course-page .graphics-topline p { margin: 0; color: var(--graphics-accent); font-size: 0.875rem; font-weight: 650; }
 .egr120-course-page .graphics-topline p:last-child { color: var(--graphics-muted); font-weight: 400; }
 .egr120-course-page .graphics-topline span { padding-left: 12px; margin-left: 12px; border-left: 1px solid var(--graphics-line); color: var(--graphics-muted); font-weight: 400; }
-.egr120-course-page .graphics-intro h1 { margin: 14px 0 10px; color: var(--graphics-ink); font-size: clamp(2rem,3.8vw,3.1rem); font-weight: 750; line-height: 1.08; letter-spacing: -0.055em; overflow-wrap: anywhere; }
+.egr120-course-page .graphics-intro h1 { margin: 17px 0 13px; color: var(--graphics-ink); font-size: clamp(2.25rem,4.5vw,3.65rem); font-weight: 750; line-height: 1.08; letter-spacing: -0.055em; overflow-wrap: anywhere; }
+.egr120-course-page .graphics-intro h1 > span { display: block; }
 .egr120-course-page .graphics-introduction { max-width: 58ch; margin: 0; color: var(--graphics-muted); font-size: 1rem; line-height: 1.6; }
 .egr120-course-page .graphics-course-facts { display: flex; flex-wrap: wrap; gap: 12px 30px; margin: 19px 0 0; }
 .egr120-course-page .graphics-course-facts dt { margin: 0 0 2px; color: var(--graphics-muted); font-size: 0.875rem; }
 .egr120-course-page .graphics-course-facts dd { margin: 0; color: var(--graphics-ink); font-size: 0.9375rem; font-weight: 500; line-height: 1.5; }
-.egr120-course-page .graphics-overall { position: relative; isolation: isolate; min-width: 0; overflow: hidden; padding: 26px 25px; border: 1px solid #92809f; border-radius: 13px; background: linear-gradient(135deg,#302a3d,#25212f); color: #f1ecf6; box-shadow: inset 0 0 0 5px rgba(196,175,215,0.045),0 8px 20px rgba(0,0,0,0.08); }
+.egr120-course-page .graphics-overall { position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: center; min-width: 0; min-height: 210px; overflow: hidden; padding: 32px 29px; border: 1px solid #92809f; border-radius: 13px; background: linear-gradient(135deg,#302a3d,#25212f); color: #f1ecf6; box-shadow: inset 0 0 0 5px rgba(196,175,215,0.045),0 8px 20px rgba(0,0,0,0.08); }
 .egr120-course-page .graphics-overall::before { content: ""; position: absolute; inset: 5px; z-index: -1; border: 1px solid rgba(203,183,221,0.15); border-radius: 8px; pointer-events: none; }
-.egr120-course-page .graphics-overall::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(126deg,transparent 58%,rgba(210,188,230,0.065) 58% 77%,transparent 77%); pointer-events: none; }
+.egr120-course-page .graphics-overall::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(140deg,rgba(255,255,255,0.045),transparent 48%),linear-gradient(126deg,transparent 58%,rgba(210,188,230,0.065) 58% 77%,transparent 77%); pointer-events: none; }
 .egr120-course-page .graphics-label { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 8px 14px; margin: 0 0 18px; color: #d0c6dc; font-size: 0.875rem; }
-.egr120-course-page .graphics-label span { color: #e9def2; font-weight: 650; }
 .egr120-course-page .graphics-overall-score { display: flex; align-items: baseline; flex-wrap: wrap; gap: 9px; margin: 0; font-variant-numeric: tabular-nums; }
-.egr120-course-page .graphics-overall-score strong { padding-inline-end: 0.08em; margin-inline-end: -0.08em; color: #f1ecf6; font-size: clamp(2.8rem,4.5vw,3.75rem); line-height: 1.12; letter-spacing: -0.06em; }
-.egr120-course-page .graphics-overall-score > span { color: #c9bfd4; font-size: 1.125rem; }
+.egr120-course-page .graphics-overall-score strong { padding-inline-end: 0.08em; margin-inline-end: -0.08em; color: #f1ecf6; font-size: clamp(3.2rem,5.4vw,4.5rem); line-height: 1.12; letter-spacing: -0.06em; }
+.egr120-course-page .graphics-overall-score > span { color: #c9bfd4; font-size: 1.25rem; }
 .egr120-course-page .graphics-project { display: grid; grid-template-columns: auto minmax(0,1fr) auto; align-items: center; gap: 22px 28px; margin-top: 24px; padding: 22px 26px; border: 1px solid var(--graphics-gold-line); border-radius: 13px; background: linear-gradient(115deg,var(--graphics-gold-wash),transparent 75%),var(--graphics-surface); }
 .egr120-course-page .graphics-project-kicker { margin: 0 0 7px; color: var(--graphics-muted); font-size: 0.875rem; }
 .egr120-course-page .graphics-project-score { display: flex; align-items: baseline; flex-wrap: wrap; gap: 7px; margin: 0; font-variant-numeric: tabular-nums; }
@@ -4623,15 +4624,13 @@ html[data-theme="dark"] .egr120-course-page {
 .egr120-course-page .graphics-component-score strong { font-size: clamp(1.8rem,2.6vw,2.15rem); font-weight: 650; line-height: 1.2; letter-spacing: -0.05em; }
 .egr120-course-page .graphics-component-score > span { color: var(--graphics-muted); font-size: 0.9375rem; }
 .egr120-course-page .graphics-scoreboard > .graphics-score-checkpoint { box-shadow: inset 0 2px 0 var(--graphics-accent); }
-.egr120-course-page .graphics-scoreboard > .graphics-score-final { background: linear-gradient(135deg,var(--graphics-gold-wash),transparent 85%); box-shadow: inset 0 2px 0 var(--graphics-gold-line); }
-.egr120-course-page .graphics-score-final .graphics-component-score strong { color: var(--graphics-gold); }
 .egr120-course-page .graphics-grading-note { margin: 13px 0 0; color: var(--graphics-muted); font-size: 0.875rem; line-height: 1.65; }
 .egr120-course-page .graphics-grading-note strong { color: var(--graphics-ink); font-weight: 500; }
 .egr120-course-page .graphics-overview { display: grid; grid-template-columns: 120px minmax(0,1fr); gap: 15px 28px; margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--graphics-line); }
 .egr120-course-page .graphics-overview h2 { margin: 0; color: var(--graphics-ink); font-size: 1rem; font-weight: 650; }
 .egr120-course-page .graphics-overview p { margin: 0; color: var(--graphics-muted); font-size: 0.9375rem; line-height: 1.75; }
 @media (max-width: 1000px) {
-  .egr120-course-page .graphics-intro { grid-template-columns: minmax(0,1fr) 270px; gap: 26px; }
+  .egr120-course-page .graphics-intro { grid-template-columns: minmax(0,1fr) 300px; gap: 26px; }
   .egr120-course-page .graphics-project { grid-template-columns: auto minmax(0,1fr); gap: 15px 24px; }
   .egr120-course-page .graphics-project-link { grid-column: 2; justify-self: start; padding-block: 0; }
   .egr120-course-page .graphics-project-result { grid-row: span 2; }
@@ -4642,16 +4641,16 @@ html[data-theme="dark"] .egr120-course-page {
 }
 @media (max-width: 700px) {
   .egr120-course-page .graphics-intro { grid-template-columns: minmax(0,1fr); gap: 22px; }
-  .egr120-course-page .graphics-overall { max-width: none; padding: 20px 23px; }
+  .egr120-course-page .graphics-overall { max-width: none; min-height: 0; padding: 26px; }
   .egr120-course-page .graphics-label { margin-bottom: 12px; }
-  .egr120-course-page .graphics-overall-score strong { font-size: 3.25rem; }
+  .egr120-course-page .graphics-overall-score strong { font-size: clamp(3.25rem,12vw,4.25rem); }
   .egr120-course-page .graphics-project { padding: 21px 23px; }
   .egr120-course-page .graphics-overview { grid-template-columns: minmax(0,1fr); gap: 9px; }
 }
 @media (max-width: 520px) {
   .egr120-course-page .graphics-record { padding-block: 25px 40px; }
   .egr120-course-page .graphics-topline span { display: none; }
-  .egr120-course-page .graphics-intro h1 { font-size: clamp(2rem,7.7vw,2.65rem); }
+  .egr120-course-page .graphics-intro h1 { font-size: clamp(2.15rem,8.4vw,2.9rem); }
   .egr120-course-page .graphics-project { grid-template-columns: minmax(0,1fr); gap: 16px; }
   .egr120-course-page .graphics-project-result { grid-row: auto; display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
   .egr120-course-page .graphics-project-kicker { margin: 0; }
@@ -4671,7 +4670,7 @@ html[data-theme="dark"] .egr120-course-page {
   html[data-theme] .academic-page .profile-records > .profile-milestone.profile-course-standard :is(.profile-milestone-score, .profile-milestone-title h3, .profile-milestone-context, .profile-milestone-score > span, .profile-course-meta) { color: CanvasText; }
   html[data-theme] .egr120-course-page { --graphics-ink: CanvasText; --graphics-muted: CanvasText; --graphics-accent: CanvasText; --graphics-surface: Canvas; --graphics-line: CanvasText; --graphics-gold: CanvasText; --graphics-gold-line: CanvasText; --graphics-gold-wash: Canvas; }
   html[data-theme] .egr120-course-page .graphics-overall { color: CanvasText; border-color: CanvasText; background: Canvas; box-shadow: none; }
-  html[data-theme] .egr120-course-page :is(.graphics-overall-score strong,.graphics-overall-score > span,.graphics-label,.graphics-label span) { color: CanvasText; }
+  html[data-theme] .egr120-course-page :is(.graphics-overall-score strong,.graphics-overall-score > span,.graphics-label) { color: CanvasText; }
   html[data-theme] .egr120-course-page .graphics-project-score strong { background-image: none; -webkit-text-fill-color: currentColor; }
   .egr120-course-page .graphics-overall::before,.egr120-course-page .graphics-overall::after,.egr120-course-page .graphics-scoreboard > li::before { display: none; }
 }
