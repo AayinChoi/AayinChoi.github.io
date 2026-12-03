@@ -4484,7 +4484,7 @@ html[data-theme] .academic-page .academic-highlights .profile-records > .profile
   width: auto;
   height: auto;
   z-index: 1;
-  border: 1px solid rgba(var(--smoke-detail-rgb),calc(var(--smoke-detail) * 2));
+  border: 1px solid rgba(var(--smoke-border-rgb,var(--smoke-detail-rgb)),calc(var(--smoke-detail) * 2));
   border-radius: 9px;
   background: none;
   transform: none;
@@ -4524,4 +4524,21 @@ html[data-theme] .academic-page .academic-highlights .profile-smoke-card > :is(.
   html[data-theme] .academic-page .academic-highlights .profile-records > .profile-milestone.profile-smoke-card::before,
   html[data-theme] .academic-page .academic-highlights .profile-records > .profile-milestone.profile-smoke-card::after,
   html[data-theme] .academic-page .academic-highlights .profile-records > .profile-milestone.profile-smoke-card > .profile-smoke-motif { display: none; }
+}
+
+
+/* First-place glass ribbons and etched details retain their warm gold tint. */
+html[data-theme] .academic-page .academic-confirmed-records .profile-records > .profile-milestone.profile-smoke-card {
+  --smoke-detail-rgb: 213,190,140;
+}
+
+
+/* Selected steel-blue rims for ordinary project and course highlights. */
+.academic-page .academic-highlights > .academic-highlight-group:not(.academic-confirmed-records) {
+  --smoke-rim: #738aa6;
+  --smoke-border-rgb: 115,138,166;
+}
+html[data-theme="light"] .academic-page .academic-highlights > .academic-highlight-group:not(.academic-confirmed-records) {
+  --smoke-rim: #8e9fb5;
+  --smoke-border-rgb: 142,159,181;
 }
