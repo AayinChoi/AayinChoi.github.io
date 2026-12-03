@@ -4364,3 +4364,25 @@ html[data-theme] .course-grades-page .course-grade-dsc .course-grade-institution
   html[data-theme] .course-grades-page .course-grade-dsc .course-grade-score-value { color: CanvasText; background-image: none; -webkit-text-fill-color: currentColor; text-shadow: none; }
   .course-grades-page .course-grade-institution { color: CanvasText; }
 }
+
+
+/* Keep documented instructor-confirmed rankings distinct from other projects. */
+.academic-page .academic-confirmed-heading { gap: 6px 24px; }
+.academic-page .academic-confirmed-heading .academic-confirmation-note {
+  display: flex;
+  flex-basis: 100%;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 3px 14px;
+  padding: 11px 14px;
+  border-left: 3px solid #a38747;
+  background: rgba(163,135,71,0.07);
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.55;
+}
+.academic-page .academic-confirmation-note > strong { color: #725421; font-weight: 700; }
+html[data-theme="dark"] .academic-page .academic-confirmed-heading .academic-confirmation-note { border-color: #c6aa70; background: rgba(198,170,112,0.07); color: var(--theme-secondary); }
+html[data-theme="dark"] .academic-page .academic-confirmation-note > strong { color: #e8d4a5; }
+#instructor-confirmed-rankings,
+#project-highlights { scroll-margin-top: 28px; }
