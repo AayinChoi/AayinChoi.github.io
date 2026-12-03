@@ -4410,3 +4410,39 @@ html[data-theme="light"] .academic-page .profile-course-placeholder::after { dis
   html[data-theme] .academic-page .profile-course-placeholder::before,
   html[data-theme] .academic-page .profile-course-placeholder::after { display: none; }
 }
+
+
+/* Course first place uses bright champagne; projects retain antique gold. */
+html[data-theme] .academic-page .profile-course-rank-square {
+  border-color: #d9bf81;
+  background: linear-gradient(135deg, #fff2c9, #d9bb73 58%, #f8e6b7);
+  color: #453619;
+  box-shadow: 0 3px 9px rgba(0,0,0,0.15), inset 0 1px 0 rgba(255,255,255,0.7);
+  text-shadow: 0 1px 0 rgba(255,255,255,0.3);
+}
+html[data-theme] .academic-page .profile-course-rank-square::after { border-color: rgba(255,255,255,0.55); }
+html[data-theme="light"] .academic-page .profile-project-palette .profile-project-rank-square {
+  border-color: #b69a63;
+  background: linear-gradient(145deg, #d6bd8c, #ad8d57 68%, #d7c49f);
+  color: #463218;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.45), 0 2px 7px rgba(0,0,0,0.1);
+  text-shadow: 0 1px 0 rgba(255,255,255,0.25);
+}
+/* Restore the same slanted project motif on LVP, using its neutral palette. */
+html[data-theme] .academic-page .profile-milestone-unranked.profile-project-palette::after {
+  content: "";
+  display: block;
+  position: absolute;
+  right: -28px;
+  top: 54px;
+  width: 160px;
+  height: 190px;
+  background: linear-gradient(140deg, color-mix(in srgb, var(--project-palette-muted) 13%, transparent), transparent);
+  clip-path: polygon(68% 0, 100% 0, 32% 100%, 0 100%);
+  pointer-events: none;
+}
+@media (forced-colors: active) {
+  html[data-theme] .academic-page .profile-course-rank-square,
+  html[data-theme="light"] .academic-page .profile-project-palette .profile-project-rank-square { border-color: CanvasText; background: Canvas; color: CanvasText; box-shadow: none; text-shadow: none; }
+  html[data-theme] .academic-page .profile-milestone-unranked.profile-project-palette::after { display: none; }
+}
