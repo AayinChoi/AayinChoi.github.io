@@ -4386,3 +4386,27 @@ html[data-theme="dark"] .academic-page .academic-confirmed-heading .academic-con
 html[data-theme="dark"] .academic-page .academic-confirmation-note > strong { color: #e8d4a5; }
 #instructor-confirmed-rankings,
 #project-highlights { scroll-margin-top: 28px; }
+
+
+/* Empty course slot: existing Calculus I geometry and surfaces, without gold. */
+html[data-theme] .academic-page .profile-milestone-course.profile-milestone-math.profile-course-placeholder {
+  border-color: #626a80;
+  background: linear-gradient(140deg, rgba(255,255,255,0.045), transparent 48%), linear-gradient(125deg, #191c3e, #35395f);
+  box-shadow: 0 10px 26px rgba(25,28,62,0.08), inset 0 1px 0 rgba(225,231,247,0.12);
+  color: #d7dbea;
+}
+html[data-theme="dark"] .academic-page .profile-milestone-course.profile-milestone-math.profile-course-placeholder {
+  --academic-crystal-rgb: 172,179,196;
+  --academic-crystal-face: linear-gradient(135deg, #171722, #262432);
+  --academic-crystal-rim: linear-gradient(135deg, #50586b, #7b8496 30%, #535b6d 70%, #697286);
+  border-color: transparent;
+  background: radial-gradient(ellipse at 95% 0, rgba(var(--academic-crystal-rgb),0.07), transparent 62%) padding-box, var(--academic-crystal-face) padding-box, var(--academic-crystal-rim) border-box;
+  box-shadow: 0 12px 28px rgba(0,0,0,0.23), inset 0 1px 0 rgba(255,255,255,0.06);
+}
+html[data-theme="light"] .academic-page .profile-course-placeholder::before { border-color: rgba(184,194,221,0.12); }
+html[data-theme="light"] .academic-page .profile-course-placeholder::after { display: none; }
+@media (forced-colors: active) {
+  html[data-theme] .academic-page .profile-milestone-course.profile-milestone-math.profile-course-placeholder { border-color: CanvasText; background: Canvas; color: CanvasText; box-shadow: none; }
+  html[data-theme] .academic-page .profile-course-placeholder::before,
+  html[data-theme] .academic-page .profile-course-placeholder::after { display: none; }
+}
