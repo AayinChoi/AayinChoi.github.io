@@ -4753,3 +4753,21 @@ html[data-theme] .academic-page .academic-highlights > .academic-highlight-group
 /* First-place cards share the overlapping right-leaning ribbons, retaining full gold intensity. */
 html[data-theme] .academic-page .academic-highlights > .academic-confirmed-records .profile-records > .profile-milestone.profile-smoke-card > .profile-smoke-motif { top: 58px; right: -26px; bottom: auto; width: 142px; height: 178px; opacity: 1; clip-path: polygon(70% 0,100% 0,30% 100%,0 100%); }
 html[data-theme] .academic-page .academic-highlights > .academic-confirmed-records .profile-records > .profile-milestone.profile-smoke-card::after { background: linear-gradient(128deg,transparent 0 68%,rgba(var(--smoke-detail-rgb),var(--smoke-detail)) 68% 86%,transparent 86%),linear-gradient(48deg,transparent 0 77%,rgba(var(--smoke-detail-rgb),calc(var(--smoke-detail) * 0.75)) 77% 90%,transparent 90%); clip-path: none; opacity: 1; }
+
+/* Selected full-page palette: Burgundy Smoke projects with Rose Nickel ordinary rims. */
+html[data-theme] .academic-page .academic-highlights .profile-smoke-card.profile-project-palette {
+  --smoke-surface: linear-gradient(132deg,#342b32,#241e27);
+}
+html[data-theme="light"] .academic-page .academic-highlights .profile-smoke-card.profile-project-palette {
+  --smoke-surface: linear-gradient(132deg,#faf6f8,#eee6eb);
+  --project-palette-muted: #58616f;
+  --project-palette-score: #79571b;
+}
+html[data-theme] .academic-page .academic-highlights > .academic-highlight-group:not(.academic-confirmed-records) {
+  --smoke-rim: #a18b98;
+  --smoke-border-rgb: 161,139,152;
+}
+html[data-theme="light"] .academic-page .academic-highlights > .academic-highlight-group:not(.academic-confirmed-records) {
+  --smoke-rim: #b5a1ae;
+  --smoke-border-rgb: 181,161,174;
+}
