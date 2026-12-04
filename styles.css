@@ -4796,7 +4796,7 @@ html[data-theme] .academic-page .academic-highlights .profile-records > .profile
   html[data-theme] .academic-page .academic-highlights .profile-records > .profile-milestone.profile-course-standard .profile-milestone-score { color: CanvasText; -webkit-text-fill-color: currentColor; text-shadow: none; }
 }
 
-/* Selected course/project pairs: EGR 101, MA 241, EGR 120. */
+/* Selected framed course/project pairs: EGR 101, MA 241, EGR 120. */
 .academic-page .academic-supporting-records {
   margin: 0 0 28px;
   padding: 14px 18px;
@@ -4813,6 +4813,7 @@ html[data-theme] .academic-page .academic-highlights .profile-records > .profile
 }
 .academic-page .academic-supporting-records p { margin: 4px 0 0; color: var(--muted); font-size: 0.8125rem; line-height: 1.5; }
 .academic-page .academic-category-headings {
+  margin-inline: 20px;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   border: 1px solid var(--line);
@@ -4820,15 +4821,15 @@ html[data-theme] .academic-page .academic-highlights .profile-records > .profile
 }
 .academic-page .academic-category-title { margin: 0; padding: 15px 18px; color: var(--ink); font-size: 1.25rem; font-weight: 750; line-height: 1.35; text-align: center; }
 .academic-page .academic-category-title + .academic-category-title { border-left: 1px solid var(--line); }
-.academic-page .academic-highlights > .academic-course-pair { margin-top: 36px; scroll-margin-top: 28px; }
+.academic-page .academic-highlights > .academic-course-pair { margin-top: 36px; padding: 20px; border: 1px solid var(--line); border-radius: 16px; scroll-margin-top: 28px; }
 .academic-page .academic-pair-heading { display: flex; align-items: center; gap: 16px; margin: 0 0 18px; color: var(--ink); font-size: 0.9375rem; font-weight: 750; line-height: 1.4; letter-spacing: 0.04em; }
-.academic-page .academic-pair-heading::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.academic-page .academic-pair-heading::after { display: none; }
 .academic-page .academic-pair-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
 .academic-page .academic-pair-cell { min-width: 0; }
 .academic-page .academic-pair-cell > .profile-records { grid-template-columns: minmax(0, 1fr); height: 100%; }
 .academic-page .academic-pair-cell > .profile-records > .profile-milestone { grid-column: 1 / -1; }
 .academic-page .academic-pair-cell > .profile-records > .profile-milestone > :is(.profile-milestone-link, .profile-milestone-content) { height: 100%; }
-.academic-page .academic-pair-empty { display: flex; justify-content: center; align-items: center; color: var(--muted); }
+.academic-page .academic-pair-empty { display: flex; justify-content: center; align-items: center; border-left: 1px dashed var(--line); color: var(--muted); }
 .academic-page .academic-pair-empty > span { font-size: 1.625rem; opacity: 0.5; }
 html[data-theme] .academic-page .academic-highlights .academic-course-pair .profile-records > .profile-milestone.profile-smoke-card.profile-record-distinction {
   --smoke-rim: #c5aa70;
@@ -4839,7 +4840,23 @@ html[data-theme="light"] .academic-page .academic-highlights .academic-course-pa
 html[data-theme] .academic-page .academic-highlights .academic-course-pair .profile-records > .profile-milestone.profile-smoke-card.profile-record-distinction > .profile-smoke-motif { top: 58px; right: -26px; bottom: auto; width: 142px; height: 178px; opacity: 1; clip-path: polygon(70% 0,100% 0,30% 100%,0 100%); }
 html[data-theme] .academic-page .academic-highlights .academic-course-pair .profile-records > .profile-milestone.profile-smoke-card.profile-record-distinction::after { background: linear-gradient(128deg,transparent 0 68%,rgba(var(--smoke-detail-rgb),var(--smoke-detail)) 68% 86%,transparent 86%),linear-gradient(48deg,transparent 0 77%,rgba(var(--smoke-detail-rgb),calc(var(--smoke-detail) * 0.75)) 77% 90%,transparent 90%); clip-path: none; opacity: 1; }
 .academic-page .academic-recognition-records { margin-top: 56px; }
+/* Ordinary cards retain the reference image's full crossed glass ribbons. */
+html[data-theme] .academic-page .academic-highlights .academic-course-pair .profile-records > .profile-milestone.profile-smoke-card:not(.profile-record-distinction)::after {
+  background: linear-gradient(128deg,transparent 0 61%,rgba(var(--smoke-detail-rgb),var(--smoke-detail)) 61% 80%,transparent 80%),linear-gradient(48deg,transparent 0 77%,rgba(var(--smoke-detail-rgb),calc(var(--smoke-detail) * 0.75)) 77% 90%,transparent 90%);
+  clip-path: polygon(49% 0,100% 0,100% 100%,38% 100%,67% 42%);
+  opacity: 1;
+}
+html[data-theme] .academic-page .academic-highlights .academic-course-pair .profile-records > .profile-milestone.profile-smoke-card:not(.profile-record-distinction) > .profile-smoke-motif {
+  top: 54px;
+  right: -28px;
+  bottom: auto;
+  width: 160px;
+  height: 190px;
+  clip-path: polygon(68% 0,100% 0,32% 100%,0 100%);
+  opacity: 1;
+}
 @media (max-width: 700px) {
+  .academic-page .academic-highlights > .academic-course-pair { padding: 14px; }
   .academic-page .academic-category-headings { display: none; }
   .academic-page .academic-pair-grid { grid-template-columns: minmax(0, 1fr); gap: 20px; }
   .academic-page .academic-pair-empty { display: none; }
@@ -4853,5 +4870,6 @@ html[data-theme] .academic-page .academic-highlights .academic-course-pair .prof
   .academic-page .academic-pair-heading { color: CanvasText; }
   .academic-page .academic-category-headings { border-color: CanvasText; background: Canvas; }
   .academic-page .academic-category-title + .academic-category-title { border-color: CanvasText; }
-  .academic-page .academic-pair-heading::after { background: CanvasText; }
+  .academic-page .academic-highlights > .academic-course-pair,
+  .academic-page .academic-pair-empty { border-color: CanvasText; }
 }
