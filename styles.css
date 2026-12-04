@@ -4796,82 +4796,106 @@ html[data-theme] .academic-page .academic-highlights .profile-records > .profile
   html[data-theme] .academic-page .academic-highlights .profile-records > .profile-milestone.profile-course-standard .profile-milestone-score { color: CanvasText; -webkit-text-fill-color: currentColor; text-shadow: none; }
 }
 
-/* Record categories use separate rows and explicit type labels, beyond card colors. */
-html[data-theme] .academic-page :is(#project-highlights, #course-highlights) {
-  --highlight-heading-ink: #eef0f4;
-  --highlight-heading-accent: #99a4b2;
-  --highlight-heading-rule: rgba(153,164,178,0.2);
+/* Balanced project/course columns with boxed category labels and a distinction band. */
+.academic-page .academic-category-headings {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--ink) 4%, var(--paper));
+}
+.academic-page .academic-category-title {
+  display: flex;
   align-items: center;
-  gap: 32px;
-  margin-top: 64px;
-  padding-top: 32px;
-  border-top: 1px solid var(--highlight-heading-rule);
-}
-html[data-theme="light"] .academic-page :is(#project-highlights, #course-highlights) {
-  --highlight-heading-ink: #2f3744;
-  --highlight-heading-accent: #647182;
-  --highlight-heading-rule: rgba(100,113,130,0.18);
-}
-.academic-page :is(#project-highlights, #course-highlights) > .academic-highlight-group-heading {
-  margin: 0;
-}
-.academic-page :is(#project-highlights, #course-highlights) > .academic-highlight-group-heading h2 {
-  padding-left: 16px;
-  border-left: 3px solid var(--highlight-heading-accent);
-  color: var(--highlight-heading-ink);
-  font-size: clamp(1.25rem, 2vw, 1.5rem);
-  font-weight: 800;
-  line-height: 1.35;
-  letter-spacing: -0.025em;
-}
-.academic-page :is(#project-highlights, #course-highlights) > .academic-highlight-group-heading::after {
-  display: none;
-}
-.academic-page :is(#project-highlights, #course-highlights) > .profile-records {
+  justify-content: center;
   min-width: 0;
-  grid-template-columns: minmax(0, 1fr);
+  margin: 0;
+  padding: 16px 18px;
+  color: var(--ink);
+  font-size: 1.25rem;
+  font-weight: 750;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+  text-align: center;
+}
+.academic-page .academic-category-title + .academic-category-title { border-left: 1px solid var(--line); }
+.academic-page .academic-highlights > .academic-confirmed-records { margin-top: 24px; }
+.academic-page .academic-confirmed-records > .academic-confirmed-heading { margin-bottom: 18px; }
+.academic-page .academic-confirmed-heading > h2 {
+  width: 100%;
+  margin: 0;
+  padding: 12px 14px;
+  border-block: 1px solid var(--line);
+  background: color-mix(in srgb, var(--ink) 4%, var(--paper));
+  color: var(--ink);
+  font-size: 1.125rem;
+  font-weight: 750;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+}
+.academic-page .academic-confirmed-heading::after { display: none; }
+.academic-page .academic-confirmed-records > .profile-records {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 24px;
 }
-.academic-page :is(#project-highlights, #course-highlights) > .profile-records > .profile-milestone {
-  grid-column: 1 / -1;
+.academic-page .academic-confirmed-records > .profile-records > .profile-milestone { grid-column: auto; }
+.academic-page .academic-additional-records {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 48px;
+  padding-top: 24px;
+  border-top: 1px dashed var(--line);
 }
-.academic-page .academic-confirmed-records > .profile-records { gap: 32px; }
+.academic-page .academic-additional-records > .academic-highlight-group { min-width: 0; margin: 0; }
+.academic-page .academic-additional-records > .academic-highlight-group > .academic-highlight-group-heading { display: none; }
+.academic-page .academic-additional-records .profile-records { grid-template-columns: minmax(0, 1fr); }
+.academic-page .academic-additional-records .profile-records > .profile-milestone { grid-column: 1 / -1; }
 .academic-page .academic-highlights .profile-records > .profile-milestone .profile-card-kind {
   display: block;
-  margin: 0 0 8px;
+  margin: 0 0 7px;
   color: inherit;
   font-size: 0.75rem;
   font-weight: 700;
   line-height: 1.35;
-  letter-spacing: 0.09em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   opacity: 0.76;
 }
 .academic-page .academic-recognition-records { margin-top: 56px; }
-@media (max-width: 840px) {
-  html[data-theme] .academic-page :is(#project-highlights, #course-highlights) {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 24px;
-    margin-top: 48px;
-    padding-top: 24px;
+@media (max-width: 700px) {
+  .academic-page .academic-category-headings { display: none; }
+  .academic-page .academic-highlights > .academic-confirmed-records { margin-top: 0; }
+  .academic-page .academic-confirmed-records > .profile-records { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .academic-page .academic-confirmed-heading > h2 { font-size: 1.125rem; }
+  .academic-page .academic-additional-records { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+  .academic-page .academic-additional-records > .academic-highlight-group > .academic-highlight-group-heading {
+    display: block;
+    margin: 0 0 18px;
+    border: 1px solid var(--line);
+    background: color-mix(in srgb, var(--ink) 4%, var(--paper));
   }
-  .academic-page :is(#project-highlights, #course-highlights) > .academic-highlight-group-heading h2 {
-    font-size: 1.25rem;
+  .academic-page .academic-additional-records .academic-highlight-group-heading h2 {
+    margin: 0;
+    padding: 14px 16px;
+    color: var(--ink);
+    font-size: 1.125rem;
+    font-weight: 750;
+    line-height: 1.4;
   }
-  .academic-page .academic-confirmed-records > .profile-records {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 24px;
-  }
-  .academic-page .academic-confirmed-records > .profile-records > .profile-milestone { grid-column: 1 / -1; }
+  .academic-page .academic-additional-records .academic-highlight-group-heading::after { display: none; }
   .academic-page .academic-recognition-records { margin-top: 48px; }
 }
 @media (forced-colors: active), print {
-  html[data-theme] .academic-page :is(#project-highlights, #course-highlights) {
-    --highlight-heading-ink: CanvasText;
-    --highlight-heading-accent: CanvasText;
-    --highlight-heading-rule: CanvasText;
-  }
+  .academic-page .academic-category-headings,
+  .academic-page .academic-category-title + .academic-category-title,
+  .academic-page .academic-confirmed-heading > h2,
+  .academic-page .academic-additional-records,
+  .academic-page .academic-additional-records > .academic-highlight-group > .academic-highlight-group-heading { border-color: CanvasText; }
+  .academic-page .academic-category-headings,
+  .academic-page .academic-confirmed-heading > h2,
+  .academic-page .academic-additional-records > .academic-highlight-group > .academic-highlight-group-heading { background: Canvas; }
+  .academic-page .academic-category-title,
+  .academic-page .academic-confirmed-heading > h2,
+  .academic-page .academic-additional-records .academic-highlight-group-heading h2 { color: CanvasText; }
   .academic-page .academic-highlights .profile-records > .profile-milestone .profile-card-kind { opacity: 1; }
 }
