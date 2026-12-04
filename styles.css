@@ -4747,5 +4747,5 @@ html[data-theme] .egr120-course-page .calc-examinations .calc-exam-grid > .egr12
 }
 
 /* Ordinary academic highlights retain quieter ribbons; documented first-place cards stay unchanged. */
-html[data-theme] .academic-page .academic-highlights > .academic-highlight-group:not(.academic-confirmed-records) .profile-smoke-card > .profile-smoke-motif { top: auto; right: -22px; bottom: -24px; width: 116px; height: 154px; opacity: 0.7; clip-path: polygon(74% 0,100% 0,26% 100%,0 100%); }
-html[data-theme] .academic-page .academic-highlights > .academic-highlight-group:not(.academic-confirmed-records) .profile-smoke-card::after { display: none; }
+html[data-theme] .academic-page .academic-highlights > .academic-highlight-group:not(.academic-confirmed-records) .profile-smoke-card > .profile-smoke-motif { top: 58px; right: -26px; bottom: auto; width: 142px; height: 178px; opacity: 0.8; clip-path: polygon(70% 0,100% 0,30% 100%,0 100%); }
+html[data-theme] .academic-page .academic-highlights > .academic-highlight-group:not(.academic-confirmed-records) .profile-smoke-card::after { background: linear-gradient(128deg,transparent 0 68%,rgba(var(--smoke-detail-rgb),calc(var(--smoke-detail) * 0.55)) 68% 86%,transparent 86%); clip-path: none; opacity: 1; }
