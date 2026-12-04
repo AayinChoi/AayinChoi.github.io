@@ -4771,3 +4771,27 @@ html[data-theme="light"] .academic-page .academic-highlights > .academic-highlig
   --smoke-rim: #b5a1ae;
   --smoke-border-rgb: 181,161,174;
 }
+
+/* Ordinary course highlight returns to its original Steel Blue rim. */
+html[data-theme] .academic-page .academic-highlights > .academic-highlight-group:not(.academic-confirmed-records) .profile-smoke-card.profile-course-standard { --smoke-rim: #738aa6; --smoke-border-rgb: 115,138,166; }
+html[data-theme="light"] .academic-page .academic-highlights > .academic-highlight-group:not(.academic-confirmed-records) .profile-smoke-card.profile-course-standard { --smoke-rim: #8e9fb5; --smoke-border-rgb: 142,159,181; }
+
+/* Approved ordinary score colors: Rose Gray project and Steel Blue Gray course. */
+html[data-theme] .academic-page .academic-highlights .profile-milestone-unranked.profile-project-palette .profile-milestone-score {
+  background-image:none;
+  color:#d5c8d0;
+  -webkit-text-fill-color:currentColor;
+  text-shadow:none;
+}
+html[data-theme="light"] .academic-page .academic-highlights .profile-milestone-unranked.profile-project-palette .profile-milestone-score { color:#62505e; }
+html[data-theme] .academic-page .academic-highlights .profile-records > .profile-milestone.profile-course-standard .profile-milestone-score {
+  background-image:none;
+  color:#bec9da;
+  -webkit-text-fill-color:currentColor;
+  text-shadow:none;
+}
+
+@media (forced-colors: active), print {
+  html[data-theme] .academic-page .academic-highlights .profile-milestone-unranked.profile-project-palette .profile-milestone-score,
+  html[data-theme] .academic-page .academic-highlights .profile-records > .profile-milestone.profile-course-standard .profile-milestone-score { color: CanvasText; -webkit-text-fill-color: currentColor; text-shadow: none; }
+}
