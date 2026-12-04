@@ -4754,22 +4754,22 @@ html[data-theme] .academic-page .academic-highlights > .academic-highlight-group
 html[data-theme] .academic-page .academic-highlights > .academic-confirmed-records .profile-records > .profile-milestone.profile-smoke-card > .profile-smoke-motif { top: 58px; right: -26px; bottom: auto; width: 142px; height: 178px; opacity: 1; clip-path: polygon(70% 0,100% 0,30% 100%,0 100%); }
 html[data-theme] .academic-page .academic-highlights > .academic-confirmed-records .profile-records > .profile-milestone.profile-smoke-card::after { background: linear-gradient(128deg,transparent 0 68%,rgba(var(--smoke-detail-rgb),var(--smoke-detail)) 68% 86%,transparent 86%),linear-gradient(48deg,transparent 0 77%,rgba(var(--smoke-detail-rgb),calc(var(--smoke-detail) * 0.75)) 77% 90%,transparent 90%); clip-path: none; opacity: 1; }
 
-/* Selected full-page palette: Blue Black projects with Platinum ordinary project rims. */
+/* Selected full-page palette: Black Stone projects with Champagne Silver ordinary project rims. */
 html[data-theme] .academic-page .academic-highlights .profile-smoke-card.profile-project-palette {
-  --smoke-surface: linear-gradient(132deg,#222b38,#17202c);
+  --smoke-surface: linear-gradient(132deg,#2c2e31,#1b1f25);
 }
 html[data-theme="light"] .academic-page .academic-highlights .profile-smoke-card.profile-project-palette {
-  --smoke-surface: linear-gradient(132deg,#f7f8fa,#e8edf3);
+  --smoke-surface: linear-gradient(132deg,#fffdf8,#eee7dc);
   --project-palette-muted: #58616f;
   --project-palette-score: #79571b;
 }
 html[data-theme] .academic-page .academic-highlights > .academic-highlight-group:not(.academic-confirmed-records) {
-  --smoke-rim: #8793a7;
-  --smoke-border-rgb: 135,147,167;
+  --smoke-rim: #96928a;
+  --smoke-border-rgb: 150,146,138;
 }
 html[data-theme="light"] .academic-page .academic-highlights > .academic-highlight-group:not(.academic-confirmed-records) {
-  --smoke-rim: #a7b1bf;
-  --smoke-border-rgb: 167,177,191;
+  --smoke-rim: #b8ac98;
+  --smoke-border-rgb: 184,172,152;
 }
 
 /* Ordinary course highlight returns to its original Steel Blue rim. */
