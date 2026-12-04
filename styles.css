@@ -4796,106 +4796,62 @@ html[data-theme] .academic-page .academic-highlights .profile-records > .profile
   html[data-theme] .academic-page .academic-highlights .profile-records > .profile-milestone.profile-course-standard .profile-milestone-score { color: CanvasText; -webkit-text-fill-color: currentColor; text-shadow: none; }
 }
 
-/* Balanced project/course columns with boxed category labels and a distinction band. */
+/* Selected course/project pairs: EGR 101, MA 241, EGR 120. */
+.academic-page .academic-supporting-records {
+  margin: 0 0 28px;
+  padding: 14px 18px;
+  border-left: 3px solid var(--gold);
+  background: color-mix(in srgb, var(--gold) 6%, var(--paper));
+  scroll-margin-top: 28px;
+}
+.academic-page .academic-supporting-records > strong {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--gold);
+  font-size: 1rem;
+  font-weight: 750;
+}
+.academic-page .academic-supporting-records p { margin: 4px 0 0; color: var(--muted); font-size: 0.8125rem; line-height: 1.5; }
 .academic-page .academic-category-headings {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   border: 1px solid var(--line);
   background: color-mix(in srgb, var(--ink) 4%, var(--paper));
 }
-.academic-page .academic-category-title {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 0;
-  margin: 0;
-  padding: 16px 18px;
-  color: var(--ink);
-  font-size: 1.25rem;
-  font-weight: 750;
-  line-height: 1.35;
-  letter-spacing: -0.02em;
-  text-align: center;
-}
+.academic-page .academic-category-title { margin: 0; padding: 15px 18px; color: var(--ink); font-size: 1.25rem; font-weight: 750; line-height: 1.35; text-align: center; }
 .academic-page .academic-category-title + .academic-category-title { border-left: 1px solid var(--line); }
-.academic-page .academic-highlights > .academic-confirmed-records { margin-top: 24px; }
-.academic-page .academic-confirmed-records > .academic-confirmed-heading { margin-bottom: 18px; }
-.academic-page .academic-confirmed-heading > h2 {
-  width: 100%;
-  margin: 0;
-  padding: 12px 14px;
-  border-block: 1px solid var(--line);
-  background: color-mix(in srgb, var(--ink) 4%, var(--paper));
-  color: var(--ink);
-  font-size: 1.125rem;
-  font-weight: 750;
-  line-height: 1.4;
-  letter-spacing: -0.02em;
+.academic-page .academic-highlights > .academic-course-pair { margin-top: 36px; scroll-margin-top: 28px; }
+.academic-page .academic-pair-heading { display: flex; align-items: center; gap: 16px; margin: 0 0 18px; color: var(--ink); font-size: 0.9375rem; font-weight: 750; line-height: 1.4; letter-spacing: 0.04em; }
+.academic-page .academic-pair-heading::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.academic-page .academic-pair-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.academic-page .academic-pair-cell { min-width: 0; }
+.academic-page .academic-pair-cell > .profile-records { grid-template-columns: minmax(0, 1fr); height: 100%; }
+.academic-page .academic-pair-cell > .profile-records > .profile-milestone { grid-column: 1 / -1; }
+.academic-page .academic-pair-cell > .profile-records > .profile-milestone > :is(.profile-milestone-link, .profile-milestone-content) { height: 100%; }
+.academic-page .academic-pair-empty { display: flex; justify-content: center; align-items: center; color: var(--muted); }
+.academic-page .academic-pair-empty > span { font-size: 1.625rem; opacity: 0.5; }
+html[data-theme] .academic-page .academic-highlights .academic-course-pair .profile-records > .profile-milestone.profile-smoke-card.profile-record-distinction {
+  --smoke-rim: #c5aa70;
+  --smoke-border-rgb: 213,190,140;
+  --smoke-detail-rgb: 213,190,140;
 }
-.academic-page .academic-confirmed-heading::after { display: none; }
-.academic-page .academic-confirmed-records > .profile-records {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px;
-}
-.academic-page .academic-confirmed-records > .profile-records > .profile-milestone { grid-column: auto; }
-.academic-page .academic-additional-records {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px;
-  margin-top: 48px;
-  padding-top: 24px;
-  border-top: 1px dashed var(--line);
-}
-.academic-page .academic-additional-records > .academic-highlight-group { min-width: 0; margin: 0; }
-.academic-page .academic-additional-records > .academic-highlight-group > .academic-highlight-group-heading { display: none; }
-.academic-page .academic-additional-records .profile-records { grid-template-columns: minmax(0, 1fr); }
-.academic-page .academic-additional-records .profile-records > .profile-milestone { grid-column: 1 / -1; }
-.academic-page .academic-highlights .profile-records > .profile-milestone .profile-card-kind {
-  display: block;
-  margin: 0 0 7px;
-  color: inherit;
-  font-size: 0.75rem;
-  font-weight: 700;
-  line-height: 1.35;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  opacity: 0.76;
-}
+html[data-theme="light"] .academic-page .academic-highlights .academic-course-pair .profile-records > .profile-milestone.profile-smoke-card.profile-record-distinction { --smoke-rim: #a38747; }
+html[data-theme] .academic-page .academic-highlights .academic-course-pair .profile-records > .profile-milestone.profile-smoke-card.profile-record-distinction > .profile-smoke-motif { top: 58px; right: -26px; bottom: auto; width: 142px; height: 178px; opacity: 1; clip-path: polygon(70% 0,100% 0,30% 100%,0 100%); }
+html[data-theme] .academic-page .academic-highlights .academic-course-pair .profile-records > .profile-milestone.profile-smoke-card.profile-record-distinction::after { background: linear-gradient(128deg,transparent 0 68%,rgba(var(--smoke-detail-rgb),var(--smoke-detail)) 68% 86%,transparent 86%),linear-gradient(48deg,transparent 0 77%,rgba(var(--smoke-detail-rgb),calc(var(--smoke-detail) * 0.75)) 77% 90%,transparent 90%); clip-path: none; opacity: 1; }
 .academic-page .academic-recognition-records { margin-top: 56px; }
 @media (max-width: 700px) {
   .academic-page .academic-category-headings { display: none; }
-  .academic-page .academic-highlights > .academic-confirmed-records { margin-top: 0; }
-  .academic-page .academic-confirmed-records > .profile-records { grid-template-columns: minmax(0, 1fr); gap: 20px; }
-  .academic-page .academic-confirmed-heading > h2 { font-size: 1.125rem; }
-  .academic-page .academic-additional-records { grid-template-columns: minmax(0, 1fr); gap: 36px; }
-  .academic-page .academic-additional-records > .academic-highlight-group > .academic-highlight-group-heading {
-    display: block;
-    margin: 0 0 18px;
-    border: 1px solid var(--line);
-    background: color-mix(in srgb, var(--ink) 4%, var(--paper));
-  }
-  .academic-page .academic-additional-records .academic-highlight-group-heading h2 {
-    margin: 0;
-    padding: 14px 16px;
-    color: var(--ink);
-    font-size: 1.125rem;
-    font-weight: 750;
-    line-height: 1.4;
-  }
-  .academic-page .academic-additional-records .academic-highlight-group-heading::after { display: none; }
+  .academic-page .academic-pair-grid { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .academic-page .academic-pair-empty { display: none; }
   .academic-page .academic-recognition-records { margin-top: 48px; }
 }
 @media (forced-colors: active), print {
-  .academic-page .academic-category-headings,
-  .academic-page .academic-category-title + .academic-category-title,
-  .academic-page .academic-confirmed-heading > h2,
-  .academic-page .academic-additional-records,
-  .academic-page .academic-additional-records > .academic-highlight-group > .academic-highlight-group-heading { border-color: CanvasText; }
-  .academic-page .academic-category-headings,
-  .academic-page .academic-confirmed-heading > h2,
-  .academic-page .academic-additional-records > .academic-highlight-group > .academic-highlight-group-heading { background: Canvas; }
+  .academic-page .academic-supporting-records { border-color: CanvasText; background: Canvas; }
+  .academic-page .academic-supporting-records > strong,
+  .academic-page .academic-supporting-records p,
   .academic-page .academic-category-title,
-  .academic-page .academic-confirmed-heading > h2,
-  .academic-page .academic-additional-records .academic-highlight-group-heading h2 { color: CanvasText; }
-  .academic-page .academic-highlights .profile-records > .profile-milestone .profile-card-kind { opacity: 1; }
+  .academic-page .academic-pair-heading { color: CanvasText; }
+  .academic-page .academic-category-headings { border-color: CanvasText; background: Canvas; }
+  .academic-page .academic-category-title + .academic-category-title { border-color: CanvasText; }
+  .academic-page .academic-pair-heading::after { background: CanvasText; }
 }
