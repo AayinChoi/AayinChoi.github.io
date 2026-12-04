@@ -4569,7 +4569,7 @@ html[data-theme] .egr120-course-page {
   --egr-metal-ink: #eef2f7;
   --egr-metal-muted: #c2cbd5;
   --egr-metal-accent: #d0dae4;
-  --egr-metal-sheen: linear-gradient(172deg,#adbac8 0%,#e6eef7 34%,#c4d0dc 44%,#f5f8fc 50%,#d0d9e3 58%,#aebbc8 82%,#dce5ee 100%);
+  --egr-metal-sheen: linear-gradient(172deg,#171e26 0%,#293642 32%,#465563 44%,#70808f 49%,#344350 57%,#171e26 82%,#354451 100%);
   --egr-project-gold: #e4cc8b;
   --egr-project-sheen: var(--score-gold-light-sheen);
   --gold: var(--egr-accent);
@@ -4604,7 +4604,7 @@ html[data-theme] .egr120-course-page .calc-result-adaptive {
   --panel-score-shadow: none;
 }
 html[data-theme] .egr120-course-page .calc-final-score { color: var(--panel-score); }
-.egr120-course-page .egr120-overall-score { padding-inline-end: 0.1em; margin-inline-end: -0.1em; color: var(--panel-score); font-weight: inherit; line-height: inherit; letter-spacing: inherit; }
+.egr120-course-page .egr120-overall-score { padding-inline-end: 0.1em; margin-inline-end: -0.1em; color: #24303d; -webkit-text-stroke: 0.65px rgba(222,236,250,0.72); text-shadow: 0 1px 1px rgba(0,0,0,0.4); font-weight: inherit; line-height: inherit; letter-spacing: inherit; }
 html[data-theme] .egr120-course-page .calc-exam-grid { grid-template-columns: repeat(3,minmax(0,1fr)); border-color: var(--egr-grid-line); background: var(--egr-cell); box-shadow: 0 14px 32px rgba(16,32,51,0.08); }
 html[data-theme] .egr120-course-page .calc-exam-grid > li { box-shadow: none; border-color: var(--egr-grid-line); }
 .egr120-course-page .calc-exam-grid > li:nth-child(3n+1) { border-left: 0; }
@@ -4664,7 +4664,7 @@ html[data-theme] .egr120-course-page .calc-exam-score > span { color: var(--egr-
   .egr120-course-page .egr120-project-button { background: Canvas; color: CanvasText; }
   .egr120-course-page .egr120-project-button::after { border-color: CanvasText; }
   .egr120-course-page .egr120-project-action { color: LinkText; }
-  .egr120-course-page .egr120-overall-score { background-image: none; -webkit-text-fill-color: currentColor; color: CanvasText; }
+  .egr120-course-page .egr120-overall-score { background-image: none; -webkit-text-fill-color: currentColor; -webkit-text-stroke: 0; text-shadow: none; color: CanvasText; }
   .egr120-course-page .calc-exam-score .egr120-project-score { background-image: none; -webkit-text-fill-color: currentColor; color: CanvasText; }
 }
 
