@@ -4754,36 +4754,41 @@ html[data-theme] .academic-page .academic-highlights > .academic-highlight-group
 html[data-theme] .academic-page .academic-highlights > .academic-confirmed-records .profile-records > .profile-milestone.profile-smoke-card > .profile-smoke-motif { top: 58px; right: -26px; bottom: auto; width: 142px; height: 178px; opacity: 1; clip-path: polygon(70% 0,100% 0,30% 100%,0 100%); }
 html[data-theme] .academic-page .academic-highlights > .academic-confirmed-records .profile-records > .profile-milestone.profile-smoke-card::after { background: linear-gradient(128deg,transparent 0 68%,rgba(var(--smoke-detail-rgb),var(--smoke-detail)) 68% 86%,transparent 86%),linear-gradient(48deg,transparent 0 77%,rgba(var(--smoke-detail-rgb),calc(var(--smoke-detail) * 0.75)) 77% 90%,transparent 90%); clip-path: none; opacity: 1; }
 
-/* Selected full-page palette: Rose Gray projects with Rose Nickel ordinary project rims. */
+/* Selected Steel Graphite project faces, with quiet dark-silver ordinary project rims. */
 html[data-theme] .academic-page .academic-highlights .profile-smoke-card.profile-project-palette {
-  --smoke-surface: linear-gradient(132deg,#342b32,#241e27);
+  --smoke-surface: linear-gradient(132deg,#34383e,#242a32);
+  --project-palette-ink: #f1eee8;
+  --project-palette-muted: #c3c6c9;
+  --project-palette-score: #efd5a0;
+  --project-palette-sheen: linear-gradient(172deg,#cdb178,#efd5a0 35%,#f7e4bc 50%,#d0b47c 82%,#ead09d);
+  color: var(--project-palette-ink);
 }
-html[data-theme="light"] .academic-page .academic-highlights .profile-smoke-card.profile-project-palette {
-  --smoke-surface: linear-gradient(132deg,#faf6f8,#eee6eb);
-  --project-palette-muted: #58616f;
-  --project-palette-score: #79571b;
+html[data-theme] .academic-page .academic-highlights .academic-course-pair .profile-smoke-card.profile-project-palette .profile-milestone-title h3 {
+  color: var(--project-palette-ink);
 }
 html[data-theme] .academic-page .academic-highlights .profile-milestone-unranked.profile-project-palette {
-  --smoke-rim: #a18b98;
-  --smoke-border-rgb: 161,139,152;
+  --smoke-rim: #7b818a;
+  --smoke-border-rgb: 123,129,138;
+  --project-palette-line: #7b818a;
 }
 html[data-theme="light"] .academic-page .academic-highlights .profile-milestone-unranked.profile-project-palette {
-  --smoke-rim: #b5a1ae;
-  --smoke-border-rgb: 181,161,174;
+  --smoke-rim: #7b818a;
+  --smoke-border-rgb: 123,129,138;
+  --project-palette-line: #7b818a;
 }
 
 /* Ordinary course highlight returns to its original Steel Blue rim. */
 html[data-theme] .academic-page .academic-highlights > .academic-highlight-group:not(.academic-confirmed-records) .profile-smoke-card.profile-course-standard { --smoke-rim: #738aa6; --smoke-border-rgb: 115,138,166; }
 html[data-theme="light"] .academic-page .academic-highlights > .academic-highlight-group:not(.academic-confirmed-records) .profile-smoke-card.profile-course-standard { --smoke-rim: #8e9fb5; --smoke-border-rgb: 142,159,181; }
 
-/* Ordinary scores: Rose Gray project and Steel Blue Gray course. */
+/* Ordinary scores: restrained platinum project and unchanged Steel Blue Gray course. */
 html[data-theme] .academic-page .academic-highlights .profile-milestone-unranked.profile-project-palette .profile-milestone-score {
   background-image:none;
-  color:#d5c8d0;
+  color:#c4ccd3;
   -webkit-text-fill-color:currentColor;
   text-shadow:none;
 }
-html[data-theme="light"] .academic-page .academic-highlights .profile-milestone-unranked.profile-project-palette .profile-milestone-score { color:#62505e; }
+html[data-theme="light"] .academic-page .academic-highlights .profile-milestone-unranked.profile-project-palette .profile-milestone-score { color:#c4ccd3; }
 html[data-theme] .academic-page .academic-highlights .profile-records > .profile-milestone.profile-course-standard .profile-milestone-score {
   background-image:none;
   color:#bec9da;
