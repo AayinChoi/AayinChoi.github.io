@@ -4776,14 +4776,14 @@ html[data-theme="light"] .academic-page .academic-highlights > .academic-highlig
 html[data-theme] .academic-page .academic-highlights > .academic-highlight-group:not(.academic-confirmed-records) .profile-smoke-card.profile-course-standard { --smoke-rim: #738aa6; --smoke-border-rgb: 115,138,166; }
 html[data-theme="light"] .academic-page .academic-highlights > .academic-highlight-group:not(.academic-confirmed-records) .profile-smoke-card.profile-course-standard { --smoke-rim: #8e9fb5; --smoke-border-rgb: 142,159,181; }
 
-/* Ordinary scores: Platinum Blue project and Steel Blue Gray course. */
+/* Ordinary scores: Warm Platinum project and Steel Blue Gray course. */
 html[data-theme] .academic-page .academic-highlights .profile-milestone-unranked.profile-project-palette .profile-milestone-score {
   background-image:none;
-  color:#c6d3e2;
+  color:#d0cbc2;
   -webkit-text-fill-color:currentColor;
   text-shadow:none;
 }
-html[data-theme="light"] .academic-page .academic-highlights .profile-milestone-unranked.profile-project-palette .profile-milestone-score { color:#50657d; }
+html[data-theme="light"] .academic-page .academic-highlights .profile-milestone-unranked.profile-project-palette .profile-milestone-score { color:#655e54; }
 html[data-theme] .academic-page .academic-highlights .profile-records > .profile-milestone.profile-course-standard .profile-milestone-score {
   background-image:none;
   color:#bec9da;
