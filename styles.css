@@ -4569,7 +4569,6 @@ html[data-theme] .egr120-course-page {
   --egr-metal-ink: #f0eee5;
   --egr-metal-muted: #c7cbd8;
   --egr-metal-accent: #d4dbea;
-  --egr-metal-sheen: linear-gradient(172deg,#bcc6dc 0%,#d4dbea 32%,#c6d0e3 44%,#eef1fa 49%,#d4dbea 57%,#bac5da 82%,#d4dbea 100%);
   --egr-project-gold: #e4cc8b;
   --egr-project-sheen: var(--score-gold-light-sheen);
   --gold: var(--egr-accent);
@@ -4602,11 +4601,11 @@ html[data-theme] .egr120-course-page .calc-result-adaptive {
   --panel-line: var(--egr-grid-line);
   --panel-graph: #d1d7e8;
   --panel-curve: #b8c2dd;
-  --panel-score: var(--egr-metal-accent);
+  --panel-score: var(--panel-ink);
   --panel-score-shadow: none;
 }
 html[data-theme] .egr120-course-page .calc-final-score { color: var(--panel-score); }
-.egr120-course-page .egr120-overall-score { padding-inline-end: 0.1em; margin-inline-end: -0.1em; color: var(--egr-metal-accent); -webkit-text-stroke: 0.3px rgba(229,240,250,0.4); text-shadow: 0 1px 2px rgba(0,0,0,0.3); font-weight: inherit; line-height: inherit; letter-spacing: inherit; }
+.egr120-course-page .egr120-overall-score { padding-inline-end: 0.1em; margin-inline-end: -0.1em; color: inherit; background-image: none; -webkit-text-fill-color: currentColor; -webkit-text-stroke: 0; text-shadow: none; font-weight: inherit; line-height: inherit; letter-spacing: inherit; }
 html[data-theme] .egr120-course-page .calc-exam-grid { grid-template-columns: repeat(3,minmax(0,1fr)); border-color: var(--egr-grid-line); background: var(--egr-cell); box-shadow: 0 14px 32px rgba(16,32,51,0.08); }
 html[data-theme] .egr120-course-page .calc-exam-grid > li { box-shadow: none; border-color: var(--egr-grid-line); }
 .egr120-course-page .calc-exam-grid > li:nth-child(3n+1) { border-left: 0; }
@@ -4638,7 +4637,6 @@ html[data-theme] .egr120-course-page .calc-exam-grid > .egr120-project-cell { di
 html[data-theme] .egr120-course-page :is(.calc-exam-grid h3,.calc-exam-score) { color: var(--egr-metal-ink); }
 html[data-theme] .egr120-course-page .calc-exam-score > span { color: var(--egr-metal-muted); }
 @supports ((background-clip: text) or (-webkit-background-clip: text)) {
-  .egr120-course-page .egr120-overall-score { background-image: var(--egr-metal-sheen); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
   .egr120-course-page .egr120-project-score { background-image: var(--egr-project-sheen); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
 }
 @media (max-width: 900px) {
