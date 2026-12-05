@@ -4908,7 +4908,7 @@ html[data-theme] .academic-page .academic-highlights #calculus-record .profile-c
   html[data-theme] .academic-page .academic-highlights #calculus-record .profile-course-rank-square { border-color: CanvasText; background: Canvas; color: CanvasText; box-shadow: none; text-shadow: none; }
 }
 
-/* Selected Porcelain Veil project faces in both themes; card geometry stays unchanged. */
+/* Selected Black Chrome project faces in both themes; card geometry stays unchanged. */
 @media screen and (forced-colors: none) {
   html[data-theme] .academic-page .academic-highlights #project-highlights .profile-smoke-card.profile-project-palette {
     --smoke-surface: var(--project-smoke-surface, #141416);
