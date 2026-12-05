@@ -1,10 +1,19 @@
-/* Porcelain Veil: static project-card artwork, matching the selected fifth preview. */
+/* Porcelain Veil projects and Porcelain Echo course overlays; static artwork. */
 (() => {
   'use strict';
-  const cards = Array.from(document.querySelectorAll('.academic-page #project-highlights .profile-project-palette'));
+  const courseCards = new Set(document.querySelectorAll('.academic-page #course-highlights .profile-milestone-course'));
+  const cards = [...document.querySelectorAll('.academic-page #project-highlights .profile-project-palette'), ...courseCards];
   if (!cards.length) return;
 
   const palette = {"id":"porcelain-veil","name":"포슬린 베일","base":"#141416","white":"#fffdf7","curves":[{"p":[0.17,1.23,0.4,0.33,0.91,1.27,1.18,0.58],"w":0.13,"a":0.22,"e":0.86,"flutter":0.002},{"p":[0.3,1.16,0.45,0.57,0.87,1.11,1.13,0.71],"w":0.058,"a":0.11,"e":0.53},{"p":[1.13,0.76,0.68,0.22,1.17,0.3,0.97,-0.12],"w":0.032,"a":0.08,"e":0.42}]};
+  const coursePalette = {id: 'porcelain-echo', curves: [
+    {p: [-0.1,1.14,0.21,0.58,0.61,1.27,1.14,0.66], w: 0.115, a: 0.17, e: 0.64},
+    {p: [0.14,1.2,0.43,0.75,0.9,1.02,1.12,0.59], w: 0.039, a: 0.08, e: 0.43},
+    {p: [1.12,0.45,0.96,0.13,1.13,0.04,0.98,-0.18], w: 0.041, a: 0.06, e: 0.3}
+  ]};
+  const courseWidth = 480;
+  const courseHeight = 280;
+  let courseField;
   const width = 400;
   const height = 250;
   let field;
@@ -97,7 +106,61 @@ function colorWhiteSmoke(field,palette,width,height,masks=[],strength=1) {
     return masks;
   }
 
+  function paintCourse(card) {
+    const bounds = card.getBoundingClientRect();
+    if (!bounds.width || !bounds.height) return;
+    const masks = [];
+    card.querySelectorAll('.profile-milestone-title h3,.profile-milestone-score,.profile-milestone-context,.profile-course-meta').forEach(element => {
+      const range = document.createRange();
+      range.selectNodeContents(element);
+      Array.from(range.getClientRects()).forEach(rect => {
+        if (rect.width > 0 && rect.height > 0) masks.push({
+          left: (rect.left - bounds.left) / bounds.width * courseWidth - 3,
+          right: (rect.right - bounds.left) / bounds.width * courseWidth + 3,
+          top: (rect.top - bounds.top) / bounds.height * courseHeight - 3,
+          bottom: (rect.bottom - bounds.top) / bounds.height * courseHeight + 3
+        });
+      });
+    });
+    const signature = ['course', bounds.width, bounds.height, ...masks.flatMap(mask => [mask.left, mask.right, mask.top, mask.bottom])]
+      .map(value => typeof value === 'number' ? Math.round(value * 100) : value).join(',');
+    if (signatures.get(card) === signature) return;
+
+    const canvas = document.createElement('canvas');
+    canvas.width = courseWidth;
+    canvas.height = courseHeight;
+    const context = canvas.getContext('2d');
+    if (!context) return;
+    if (!courseField) courseField = makeWhiteSmoke(coursePalette, courseWidth, courseHeight);
+    const data = context.createImageData(courseWidth, courseHeight);
+    for (let y = 0; y < courseHeight; y++) for (let x = 0; x < courseWidth; x++) {
+      let cover = 0;
+      for (const mask of masks) {
+        const dx = Math.max(mask.left - x, 0, x - mask.right);
+        const dy = Math.max(mask.top - y, 0, y - mask.bottom);
+        const distance = Math.hypot(dx, dy);
+        if (distance < 9) {
+          const q = distance / 9;
+          cover = Math.max(cover, 1 - q * q * (3 - 2 * q));
+        }
+      }
+      const alpha = Math.min(0.45, courseField[y * courseWidth + x] * 0.32) * (1 - 0.86 * cover);
+      const i = (y * courseWidth + x) * 4;
+      data.data[i] = 198;
+      data.data[i + 1] = 204;
+      data.data[i + 2] = 222;
+      data.data[i + 3] = Math.round(255 * alpha);
+    }
+    context.putImageData(data, 0, 0);
+    card.style.setProperty('--course-echo-pattern', `url("${canvas.toDataURL('image/png')}") center / 100% 100% no-repeat`);
+    signatures.set(card, signature);
+  }
+
   function paint(card) {
+    if (courseCards.has(card)) {
+      paintCourse(card);
+      return;
+    }
     const bounds = card.getBoundingClientRect();
     if (!bounds.width || !bounds.height) return;
     const masks = measureMasks(card, bounds);

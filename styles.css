@@ -4915,3 +4915,14 @@ html[data-theme] .academic-page .academic-highlights #calculus-record .profile-c
     --project-palette-muted: #d4d8db;
   }
 }
+
+/* Course pattern 1, Porcelain Echo: transparent artwork over the original navy. */
+@media screen and (forced-colors: none) {
+  html[data-theme] .academic-page .academic-highlights #course-highlights .profile-smoke-card.profile-milestone-course {
+    --course-echo-base: linear-gradient(135deg, #171722, #262432);
+    --smoke-surface: var(--course-echo-pattern, linear-gradient(transparent, transparent)), var(--course-echo-base);
+  }
+  html[data-theme="light"] .academic-page .academic-highlights #course-highlights .profile-smoke-card.profile-milestone-course {
+    --course-echo-base: linear-gradient(140deg, rgba(255,255,255,0.045), transparent 48%), linear-gradient(125deg, #191c3e, #35395f);
+  }
+}
