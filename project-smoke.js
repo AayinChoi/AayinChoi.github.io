@@ -127,10 +127,10 @@ function colorWhiteSmoke(field,palette,width,height,masks=[],strength=1) {
     const context = canvas.getContext('2d');
     if (!context) return;
     const edge = ranked ? [222,201,156] : [193,198,208];
-    // First place keeps the original crystal face; ordinary uses the refined platinum face.
-    const face = ranked ? [224,216,231] : [214,216,222];
+    // Both course finishes match the latest approved Black Crystal preview.
+    const face = ranked ? [227,220,207] : [214,216,222];
     const gold = alpha => `rgba(${edge.join(',')},${alpha * (ranked ? 1 : 0.72)})`;
-    const pearl = alpha => `rgba(${face.join(',')},${alpha * (ranked ? 1 : 0.82)})`;
+    const pearl = alpha => `rgba(${face.join(',')},${alpha * (ranked ? 0.98 : 0.82)})`;
     const black = alpha => `rgba(0,0,0,${alpha})`;
     const gradient = (x1,y1,x2,y2,stops) => {
       const value = context.createLinearGradient(x1,y1,x2,y2);
