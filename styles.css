@@ -4916,34 +4916,50 @@ html[data-theme] .academic-page .academic-highlights #calculus-record .profile-c
   }
 }
 
-/* Course base 6, Petrol Charcoal, with the selected Porcelain Echo overlay. */
+/* Black Crystal: refined platinum ordinary face, original first-place face with gold edges. */
 @media screen and (forced-colors: none) {
   html[data-theme] .academic-page .academic-highlights #course-highlights .profile-smoke-card.profile-milestone-course {
-    --course-echo-base: linear-gradient(135deg, #1b252c, #29343a);
-    --smoke-surface: var(--course-echo-pattern, linear-gradient(transparent, transparent)), var(--course-echo-base);
+    --course-crystal-base: linear-gradient(135deg, #08080a 0%, #08080a 76%, #111114 100%);
+    --smoke-surface: var(--course-crystal-art, linear-gradient(transparent, transparent)), var(--course-crystal-base);
+  }
+  html[data-theme] .academic-page .academic-highlights #course-highlights .profile-smoke-card.profile-milestone-course::after,
+  html[data-theme] .academic-page .academic-highlights #course-highlights .profile-smoke-card.profile-milestone-course > .profile-smoke-motif {
+    display: none;
   }
 
-  /* Quiet silver-petrol accents for the ordinary course result. */
+  /* Ordinary: the latest restrained platinum treatment. */
   html[data-theme] .academic-page .academic-highlights #course-highlights #egr120-course-record {
-    --smoke-rim: #7f969e;
-    --smoke-border-rgb: 127,150,158;
-    --smoke-detail-rgb: 181,201,206;
+    --smoke-rim: #6f707b;
+    --smoke-border-rgb: 185,187,196;
+    --smoke-detail-rgb: 185,187,196;
+  }
+  html[data-theme] .academic-page .academic-highlights #course-highlights #egr120-course-record::before {
+    border-color: rgba(185,187,196,0.12);
   }
   html[data-theme] .academic-page .academic-highlights #course-highlights #egr120-course-record .profile-milestone-score {
     background-image: none;
-    color: #c7d8dc;
+    color: #d0d3dc;
     -webkit-text-fill-color: currentColor;
     text-shadow: none;
   }
   html[data-theme] .academic-page .academic-highlights #course-highlights #egr120-course-record .profile-milestone-score > span {
-    color: #b6c6ca;
+    color: #b8bbc6;
+  }
+  html[data-theme] .academic-page .academic-highlights #course-highlights #egr120-course-record :is(.profile-milestone-context,.profile-course-meta) {
+    color: #c9cbd3;
   }
 
-  /* Keep the verified distinction metallic gold, tuned to the cooler base. */
+  /* First place: original crystal reflection plus the latest gold rim and etched edge. */
   html[data-theme] .academic-page .academic-highlights #course-highlights #calculus-record {
-    --smoke-rim: #baa36a;
+    --smoke-rim: #c1aa73;
     --smoke-border-rgb: 205,183,132;
     --smoke-detail-rgb: 205,183,132;
+  }
+  html[data-theme] .academic-page .academic-highlights #course-highlights #calculus-record::before {
+    border-color: rgba(213,190,140,0.22);
+  }
+  html[data-theme] .academic-page .academic-highlights #course-highlights #calculus-record .profile-milestone-title h3 {
+    color: #f5eee1;
   }
   html[data-theme] .academic-page .academic-highlights #course-highlights #calculus-record .profile-milestone-score {
     --score-gold-sheen: linear-gradient(115deg, #d6bf87 14%, #fff0c8 43%, #d6bf87 70%);
@@ -4951,6 +4967,15 @@ html[data-theme] .academic-page .academic-highlights #calculus-record .profile-c
     color: #e5d0a0;
   }
   html[data-theme] .academic-page .academic-highlights #course-highlights #calculus-record .profile-milestone-score > span {
-    color: #c9c5b8;
+    color: #c5beaf;
+  }
+  html[data-theme] .academic-page .academic-highlights #course-highlights #calculus-record .profile-milestone-context {
+    color: #c5beaf;
+  }
+  html[data-theme] .academic-page .academic-highlights #course-highlights #calculus-record .profile-milestone-context strong {
+    color: #e6d4aa;
+  }
+  html[data-theme] .academic-page .academic-highlights #course-highlights #calculus-record .profile-course-meta {
+    color: #bcb6aa;
   }
 }

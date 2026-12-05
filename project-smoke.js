@@ -1,4 +1,4 @@
-/* Porcelain Veil projects and Porcelain Echo course overlays; static artwork. */
+/* Porcelain Veil projects and Black Crystal course surfaces; static artwork. */
 (() => {
   'use strict';
   const courseCards = new Set(document.querySelectorAll('.academic-page #course-highlights .profile-milestone-course'));
@@ -6,14 +6,8 @@
   if (!cards.length) return;
 
   const palette = {"id":"porcelain-veil","name":"포슬린 베일","base":"#141416","white":"#fffdf7","curves":[{"p":[0.17,1.23,0.4,0.33,0.91,1.27,1.18,0.58],"w":0.13,"a":0.22,"e":0.86,"flutter":0.002},{"p":[0.3,1.16,0.45,0.57,0.87,1.11,1.13,0.71],"w":0.058,"a":0.11,"e":0.53},{"p":[1.13,0.76,0.68,0.22,1.17,0.3,0.97,-0.12],"w":0.032,"a":0.08,"e":0.42}]};
-  const coursePalette = {id: 'porcelain-echo', curves: [
-    {p: [-0.1,1.14,0.21,0.58,0.61,1.27,1.14,0.66], w: 0.115, a: 0.17, e: 0.64},
-    {p: [0.14,1.2,0.43,0.75,0.9,1.02,1.12,0.59], w: 0.039, a: 0.08, e: 0.43},
-    {p: [1.12,0.45,0.96,0.13,1.13,0.04,0.98,-0.18], w: 0.041, a: 0.06, e: 0.3}
-  ]};
   const courseWidth = 480;
   const courseHeight = 280;
-  let courseField;
   const width = 400;
   const height = 250;
   let field;
@@ -122,7 +116,8 @@ function colorWhiteSmoke(field,palette,width,height,masks=[],strength=1) {
         });
       });
     });
-    const signature = ['course', bounds.width, bounds.height, ...masks.flatMap(mask => [mask.left, mask.right, mask.top, mask.bottom])]
+    const ranked = card.classList.contains('profile-record-distinction');
+    const signature = ['black-crystal', ranked, bounds.width, bounds.height, ...masks.flatMap(mask => [mask.left, mask.right, mask.top, mask.bottom])]
       .map(value => typeof value === 'number' ? Math.round(value * 100) : value).join(',');
     if (signatures.get(card) === signature) return;
 
@@ -131,28 +126,63 @@ function colorWhiteSmoke(field,palette,width,height,masks=[],strength=1) {
     canvas.height = courseHeight;
     const context = canvas.getContext('2d');
     if (!context) return;
-    if (!courseField) courseField = makeWhiteSmoke(coursePalette, courseWidth, courseHeight);
-    const data = context.createImageData(courseWidth, courseHeight);
-    for (let y = 0; y < courseHeight; y++) for (let x = 0; x < courseWidth; x++) {
-      let cover = 0;
-      for (const mask of masks) {
-        const dx = Math.max(mask.left - x, 0, x - mask.right);
-        const dy = Math.max(mask.top - y, 0, y - mask.bottom);
-        const distance = Math.hypot(dx, dy);
-        if (distance < 9) {
-          const q = distance / 9;
-          cover = Math.max(cover, 1 - q * q * (3 - 2 * q));
+    const edge = ranked ? [222,201,156] : [193,198,208];
+    // First place keeps the original crystal face; ordinary uses the refined platinum face.
+    const face = ranked ? [224,216,231] : [214,216,222];
+    const gold = alpha => `rgba(${edge.join(',')},${alpha * (ranked ? 1 : 0.72)})`;
+    const pearl = alpha => `rgba(${face.join(',')},${alpha * (ranked ? 1 : 0.82)})`;
+    const black = alpha => `rgba(0,0,0,${alpha})`;
+    const gradient = (x1,y1,x2,y2,stops) => {
+      const value = context.createLinearGradient(x1,y1,x2,y2);
+      stops.forEach(([position,color]) => value.addColorStop(position,color));
+      return value;
+    };
+    const polygon = (points,fill) => {
+      context.beginPath();
+      points.forEach(([x,y],index) => index ? context.lineTo(x,y) : context.moveTo(x,y));
+      context.closePath();
+      context.fillStyle = fill;
+      context.fill();
+    };
+    const line = (points,color) => {
+      context.beginPath();
+      points.forEach(([x,y],index) => index ? context.lineTo(x,y) : context.moveTo(x,y));
+      context.strokeStyle = color;
+      context.lineWidth = 0.8;
+      context.stroke();
+    };
+    polygon([[252,0],[480,0],[480,280]],gradient(260,0,480,240,[[0,pearl(0.02)],[0.6,pearl(0.2)],[1,black(0.5)]]));
+    polygon([[252,0],[480,280],[348,280]],gradient(250,0,380,280,[[0,black(0.7)],[0.55,gold(0.11)],[1,black(0.15)]]));
+    polygon([[252,0],[348,280],[195,280]],gradient(220,40,350,250,[[0,black(0.2)],[1,pearl(0.07)]]));
+    line([[252,0],[348,280]],gold(0.32));
+    line([[252,0],[480,280]],pearl(0.17));
+
+    if ('filter' in context) {
+      context.save();
+      context.globalCompositeOperation = 'destination-out';
+      context.filter = 'blur(5px)';
+      context.fillStyle = 'rgba(0,0,0,0.9)';
+      masks.forEach(mask => context.fillRect(mask.left - 1, mask.top - 1, mask.right - mask.left + 2, mask.bottom - mask.top + 2));
+      context.restore();
+    } else {
+      const data = context.getImageData(0,0,courseWidth,courseHeight);
+      for (let y = 0; y < courseHeight; y++) for (let x = 0; x < courseWidth; x++) {
+        let cover = 0;
+        for (const mask of masks) {
+          const dx = Math.max(mask.left - x, 0, x - mask.right);
+          const dy = Math.max(mask.top - y, 0, y - mask.bottom);
+          const distance = Math.hypot(dx,dy);
+          if (distance < 9) {
+            const q = distance / 9;
+            cover = Math.max(cover,1 - q * q * (3 - 2 * q));
+          }
         }
+        const i = (y * courseWidth + x) * 4 + 3;
+        data.data[i] = Math.round(data.data[i] * (1 - 0.9 * cover));
       }
-      const alpha = Math.min(0.45, courseField[y * courseWidth + x] * 0.32) * (1 - 0.86 * cover);
-      const i = (y * courseWidth + x) * 4;
-      data.data[i] = 198;
-      data.data[i + 1] = 204;
-      data.data[i + 2] = 222;
-      data.data[i + 3] = Math.round(255 * alpha);
+      context.putImageData(data,0,0);
     }
-    context.putImageData(data, 0, 0);
-    card.style.setProperty('--course-echo-pattern', `url("${canvas.toDataURL('image/png')}") center / 100% 100% no-repeat`);
+    card.style.setProperty('--course-crystal-art', `url("${canvas.toDataURL('image/png')}") center / 100% 100% no-repeat`);
     signatures.set(card, signature);
   }
 
