@@ -4907,3 +4907,11 @@ html[data-theme] .academic-page .academic-highlights #calculus-record .profile-c
   html[data-theme] .academic-page .academic-highlights #catia-record .profile-project-rank-square,
   html[data-theme] .academic-page .academic-highlights #calculus-record .profile-course-rank-square { border-color: CanvasText; background: Canvas; color: CanvasText; box-shadow: none; text-shadow: none; }
 }
+
+/* Selected Porcelain Veil project faces in both themes; card geometry stays unchanged. */
+@media screen and (forced-colors: none) {
+  html[data-theme] .academic-page .academic-highlights #project-highlights .profile-smoke-card.profile-project-palette {
+    --smoke-surface: var(--project-smoke-surface, #141416);
+    --project-palette-muted: #d4d8db;
+  }
+}
