@@ -4916,13 +4916,41 @@ html[data-theme] .academic-page .academic-highlights #calculus-record .profile-c
   }
 }
 
-/* Course pattern 1, Porcelain Echo: transparent artwork over the original navy. */
+/* Course base 6, Petrol Charcoal, with the selected Porcelain Echo overlay. */
 @media screen and (forced-colors: none) {
   html[data-theme] .academic-page .academic-highlights #course-highlights .profile-smoke-card.profile-milestone-course {
-    --course-echo-base: linear-gradient(135deg, #171722, #262432);
+    --course-echo-base: linear-gradient(135deg, #1b252c, #29343a);
     --smoke-surface: var(--course-echo-pattern, linear-gradient(transparent, transparent)), var(--course-echo-base);
   }
-  html[data-theme="light"] .academic-page .academic-highlights #course-highlights .profile-smoke-card.profile-milestone-course {
-    --course-echo-base: linear-gradient(140deg, rgba(255,255,255,0.045), transparent 48%), linear-gradient(125deg, #191c3e, #35395f);
+
+  /* Quiet silver-petrol accents for the ordinary course result. */
+  html[data-theme] .academic-page .academic-highlights #course-highlights #egr120-course-record {
+    --smoke-rim: #7f969e;
+    --smoke-border-rgb: 127,150,158;
+    --smoke-detail-rgb: 181,201,206;
+  }
+  html[data-theme] .academic-page .academic-highlights #course-highlights #egr120-course-record .profile-milestone-score {
+    background-image: none;
+    color: #c7d8dc;
+    -webkit-text-fill-color: currentColor;
+    text-shadow: none;
+  }
+  html[data-theme] .academic-page .academic-highlights #course-highlights #egr120-course-record .profile-milestone-score > span {
+    color: #b6c6ca;
+  }
+
+  /* Keep the verified distinction metallic gold, tuned to the cooler base. */
+  html[data-theme] .academic-page .academic-highlights #course-highlights #calculus-record {
+    --smoke-rim: #baa36a;
+    --smoke-border-rgb: 205,183,132;
+    --smoke-detail-rgb: 205,183,132;
+  }
+  html[data-theme] .academic-page .academic-highlights #course-highlights #calculus-record .profile-milestone-score {
+    --score-gold-sheen: linear-gradient(115deg, #d6bf87 14%, #fff0c8 43%, #d6bf87 70%);
+    --score-gold-shadow: 0 1px 2px rgba(0,0,0,0.16);
+    color: #e5d0a0;
+  }
+  html[data-theme] .academic-page .academic-highlights #course-highlights #calculus-record .profile-milestone-score > span {
+    color: #c9c5b8;
   }
 }
