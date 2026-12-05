@@ -4553,23 +4553,23 @@ html[data-theme] .academic-page .profile-records > .profile-milestone.profile-co
 }
 html[data-theme] .academic-page .profile-records > .profile-milestone.profile-course-standard :is(.profile-milestone-context, .profile-milestone-score > span, .profile-course-meta) { color: #c7ccdc; }
 
-/* Graphical Communications: shared Calculus backdrop, dark steel and silver accents. */
+/* Graphical Communications shares the Calculus navy palette; only project score 198 stays gold. */
 html[data-theme] .egr120-course-page {
-  --egr-ink: #28343f;
-  --egr-muted: #5c6773;
-  --egr-accent: #596875;
-  --egr-rim: #8996a4;
-  --egr-grid-line: rgba(187,200,215,0.26);
-  --egr-cell: linear-gradient(135deg,#3a434e,#303943 58%,#2c343e);
-  --egr-button: linear-gradient(135deg,#424d59,#343e49 55%,#3b4652);
-  --egr-button-hover: linear-gradient(135deg,#4b5764,#3d4854 55%,#46525f);
-  --egr-frame: #a2afbd;
-  --egr-panel-start: #3b444f;
-  --egr-panel-end: #2c343d;
-  --egr-metal-ink: #eef2f7;
-  --egr-metal-muted: #c2cbd5;
-  --egr-metal-accent: #d0dae4;
-  --egr-metal-sheen: linear-gradient(172deg,#a7b2bb 0%,#c0cad2 32%,#b3c0c9 44%,#d5dee5 49%,#c0cad2 57%,#a7b2bb 82%,#b3c0c9 100%);
+  --egr-ink: #222c47;
+  --egr-muted: #5e6370;
+  --egr-accent: #3d3f73;
+  --egr-rim: #9ca6b8;
+  --egr-grid-line: rgba(184,197,222,0.2);
+  --egr-cell: rgba(255,255,255,0.55);
+  --egr-button: transparent;
+  --egr-button-hover: rgba(61,63,115,0.045);
+  --egr-frame: #8c9ab3;
+  --egr-panel-start: #242a47;
+  --egr-panel-end: #303655;
+  --egr-metal-ink: #f0eee5;
+  --egr-metal-muted: #c7cbd8;
+  --egr-metal-accent: #d4dbea;
+  --egr-metal-sheen: linear-gradient(172deg,#bcc6dc 0%,#d4dbea 32%,#c6d0e3 44%,#eef1fa 49%,#d4dbea 57%,#bac5da 82%,#d4dbea 100%);
   --egr-project-gold: #e4cc8b;
   --egr-project-sheen: var(--score-gold-light-sheen);
   --gold: var(--egr-accent);
@@ -4582,29 +4582,31 @@ html[data-theme] .egr120-course-page {
   color: var(--egr-ink);
 }
 html[data-theme="dark"] .egr120-course-page {
-  --egr-ink: #eff2f5;
-  --egr-muted: #c4cbd3;
-  --egr-accent: #c4ced9;
-  --egr-rim: #9aa8b8;
+  --egr-ink: #f0eee5;
+  --egr-muted: #c7cbd8;
+  --egr-accent: #c7cbd8;
+  --egr-rim: #7e88a2;
 }
 html[data-theme] .egr120-course-page :is(.calc-hero h1,.calc-course-facts dd,.calc-section-heading h2,.calc-grading-note strong,.course-overview h2) { color: var(--egr-ink); }
 html[data-theme] .egr120-course-page .calc-hero h1 { font-size: clamp(2.7rem,5.4vw,4.5rem); }
 html[data-theme] .egr120-course-page .calc-hero h1 > span { display: block; color: var(--egr-accent); }
 html[data-theme] .egr120-course-page .course-overview-description { color: var(--egr-muted); }
-html[data-theme] .egr120-course-page .theme-toggle:hover { border-color: var(--egr-rim); background: rgba(128,144,163,0.12); }
+html[data-theme] .egr120-course-page .theme-toggle { color: var(--egr-ink); }
+html[data-theme] .egr120-course-page .theme-toggle:hover { border-color: var(--egr-rim); background: rgba(184,194,221,0.12); }
+html[data-theme] .egr120-course-page :focus-visible { outline-color: var(--egr-accent); }
 html[data-theme] .egr120-course-page .calc-result-adaptive {
-  --panel-surface: linear-gradient(145deg,var(--egr-panel-start),var(--egr-panel-end));
+  --panel-surface: radial-gradient(ellipse at 100% 0,rgba(184,194,221,0.08),transparent 60%),linear-gradient(145deg,var(--egr-panel-start),var(--egr-panel-end));
   --panel-ink: var(--egr-metal-ink);
   --panel-muted: var(--egr-metal-muted);
-  --panel-border: var(--egr-rim);
+  --panel-border: #7e88a2;
   --panel-line: var(--egr-grid-line);
-  --panel-graph: var(--egr-metal-muted);
-  --panel-curve: var(--egr-metal-accent);
+  --panel-graph: #d1d7e8;
+  --panel-curve: #b8c2dd;
   --panel-score: var(--egr-metal-accent);
   --panel-score-shadow: none;
 }
 html[data-theme] .egr120-course-page .calc-final-score { color: var(--panel-score); }
-.egr120-course-page .egr120-overall-score { padding-inline-end: 0.1em; margin-inline-end: -0.1em; color: #c0cad2; -webkit-text-stroke: 0.3px rgba(229,240,250,0.4); text-shadow: 0 1px 2px rgba(0,0,0,0.3); font-weight: inherit; line-height: inherit; letter-spacing: inherit; }
+.egr120-course-page .egr120-overall-score { padding-inline-end: 0.1em; margin-inline-end: -0.1em; color: var(--egr-metal-accent); -webkit-text-stroke: 0.3px rgba(229,240,250,0.4); text-shadow: 0 1px 2px rgba(0,0,0,0.3); font-weight: inherit; line-height: inherit; letter-spacing: inherit; }
 html[data-theme] .egr120-course-page .calc-exam-grid { grid-template-columns: repeat(3,minmax(0,1fr)); border-color: var(--egr-grid-line); background: var(--egr-cell); box-shadow: 0 14px 32px rgba(16,32,51,0.08); }
 html[data-theme] .egr120-course-page .calc-exam-grid > li { box-shadow: none; border-color: var(--egr-grid-line); }
 .egr120-course-page .calc-exam-grid > li:nth-child(3n+1) { border-left: 0; }
@@ -4678,10 +4680,10 @@ html[data-theme] .egr120-course-page .calc-exam-score > span { color: var(--egr-
   --egr-button: transparent;
   --egr-button-hover: rgba(61,63,115,0.045);
   --egr-grid-line: rgba(61,63,115,0.15);
-  --egr-frame: #7f8da3;
+  --egr-frame: #8c9ab3;
   --egr-metal-ink: #191c3e;
   --egr-metal-muted: #666970;
-  --egr-metal-accent: #52647c;
+  --egr-metal-accent: #3d3f73;
   --egr-project-gold: #9b7600;
   --egr-project-sheen: var(--score-gold-sheen);
 }
@@ -4692,7 +4694,7 @@ html[data-theme="dark"] .egr120-course-page .calc-examinations {
   --egr-frame: #8c9daf;
   --egr-metal-ink: var(--theme-heading);
   --egr-metal-muted: var(--muted);
-  --egr-metal-accent: #ccd8e5;
+  --egr-metal-accent: #c7cbd8;
   --egr-project-gold: #e4cc8b;
   --egr-project-sheen: var(--score-gold-light-sheen);
 }
@@ -4754,9 +4756,9 @@ html[data-theme] .academic-page .academic-highlights > .academic-highlight-group
 html[data-theme] .academic-page .academic-highlights > .academic-confirmed-records .profile-records > .profile-milestone.profile-smoke-card > .profile-smoke-motif { top: 58px; right: -26px; bottom: auto; width: 142px; height: 178px; opacity: 1; clip-path: polygon(70% 0,100% 0,30% 100%,0 100%); }
 html[data-theme] .academic-page .academic-highlights > .academic-confirmed-records .profile-records > .profile-milestone.profile-smoke-card::after { background: linear-gradient(128deg,transparent 0 68%,rgba(var(--smoke-detail-rgb),var(--smoke-detail)) 68% 86%,transparent 86%),linear-gradient(48deg,transparent 0 77%,rgba(var(--smoke-detail-rgb),calc(var(--smoke-detail) * 0.75)) 77% 90%,transparent 90%); clip-path: none; opacity: 1; }
 
-/* Selected Black Titanium project faces, with quiet dark-silver ordinary project rims. */
+/* Selected Carbon Steel project faces, with quiet dark-silver ordinary project rims. */
 html[data-theme] .academic-page .academic-highlights .profile-smoke-card.profile-project-palette {
-  --smoke-surface: linear-gradient(132deg,#292c30,#1c2025);
+  --smoke-surface: linear-gradient(132deg,#25282d,#191d23);
   --project-palette-ink: #f1eee8;
   --project-palette-muted: #c3c6c9;
   --project-palette-score: #efd5a0;
