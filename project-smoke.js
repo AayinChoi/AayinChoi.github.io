@@ -1,10 +1,10 @@
-/* Silk Drift: static project-card artwork, matching the selected first preview. */
+/* Porcelain Veil: static project-card artwork, matching the selected fifth preview. */
 (() => {
   'use strict';
   const cards = Array.from(document.querySelectorAll('.academic-page #project-highlights .profile-project-palette'));
   if (!cards.length) return;
 
-  const palette = {"id":"silk-drift","name":"실크 드리프트","base":"#101215","white":"#fafbf6","curves":[{"p":[-0.1,0.9,0.17,0.45,0.55,1.3,1.12,0.68],"w":0.067,"a":0.19,"e":0.91,"flutter":0.005},{"p":[-0.08,1.06,0.36,0.48,0.63,1.05,1.08,0.58],"w":0.025,"a":0.11,"e":0.58},{"p":[0.95,1.1,0.55,0.42,1.25,0.45,0.9,-0.12],"w":0.035,"a":0.1,"e":0.52,"flutter":0.012}]};
+  const palette = {"id":"porcelain-veil","name":"포슬린 베일","base":"#141416","white":"#fffdf7","curves":[{"p":[0.17,1.23,0.4,0.33,0.91,1.27,1.18,0.58],"w":0.13,"a":0.22,"e":0.86,"flutter":0.002},{"p":[0.3,1.16,0.45,0.57,0.87,1.11,1.13,0.71],"w":0.058,"a":0.11,"e":0.53},{"p":[1.13,0.76,0.68,0.22,1.17,0.3,0.97,-0.12],"w":0.032,"a":0.08,"e":0.42}]};
   const width = 400;
   const height = 250;
   let field;
