@@ -129,58 +129,34 @@
       .map(value => Math.round(value * 100)).join(',');
     if (signatures.get(card) === signature) return;
 
-    const canvas = document.createElement('canvas');
-    canvas.width = width;
-    canvas.height = height;
-    const context = canvas.getContext('2d');
-    if (!context) return;
-    // The approved Black Chrome curve and reflections at 100% strength.
-    const white = alpha => `rgba(255,253,247,${Math.min(0.95,alpha)})`;
-    const black = alpha => `rgba(0,0,0,${alpha})`;
-    const gradient = context.createLinearGradient(270,0,500,0);
-    [[0,black(0.65)],[0.35,white(0.025)],[0.55,white(0.7)],[0.6,black(0.8)],[0.75,white(0.16)],[1,black(0.2)]]
-      .forEach(([position,color]) => gradient.addColorStop(position,color));
-    context.beginPath();
-    context.moveTo(370,-10);
-    context.bezierCurveTo(520,110,260,180,325,300);
-    context.lineTo(480,300);
-    context.lineTo(480,-10);
-    context.closePath();
-    context.fillStyle = gradient;
-    context.fill();
-    context.beginPath();
-    context.moveTo(370,-10);
-    context.bezierCurveTo(520,110,260,180,325,300);
-    context.strokeStyle = white(0.65);
-    context.lineWidth = 1.1;
-    context.stroke();
-
-    if ('filter' in context) {
-      context.save();
-      context.globalCompositeOperation = 'destination-out';
-      context.filter = 'blur(5px)';
-      context.fillStyle = 'rgba(0,0,0,.92)';
-      masks.forEach(mask => context.fillRect(mask.left - 1, mask.top - 1, mask.right - mask.left + 2, mask.bottom - mask.top + 2));
-      context.restore();
-    } else {
-      const data = context.getImageData(0,0,width,height);
-      for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) {
-        let cover = 0;
-        for (const mask of masks) {
-          const dx = Math.max(mask.left - x, 0, x - mask.right);
-          const dy = Math.max(mask.top - y, 0, y - mask.bottom);
-          const distance = Math.hypot(dx,dy);
-          if (distance < 9) {
-            const q = distance / 9;
-            cover = Math.max(cover,1 - q * q * (3 - 2 * q));
-          }
-        }
-        const i = (y * width + x) * 4 + 3;
-        data.data[i] = Math.round(data.data[i] * (1 - 0.92 * cover));
-      }
-      context.putImageData(data,0,0);
-    }
-    card.style.setProperty('--project-smoke-surface', `url("${canvas.toDataURL('image/png')}") center / 100% 100% no-repeat,#141416`);
+    // Keep the approved artwork as vectors, so curves stay sharp at any screen density.
+    const clearText = masks.map(mask =>
+      `<rect x="${mask.left - 1}" y="${mask.top - 1}" width="${mask.right - mask.left + 2}" height="${mask.bottom - mask.top + 2}" fill="#000" opacity="0.92" filter="url(#text-blur)"/>`
+    ).join('');
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" preserveAspectRatio="none" shape-rendering="geometricPrecision" color-interpolation="sRGB">
+      <defs>
+        <linearGradient id="chrome" gradientUnits="userSpaceOnUse" x1="270" y1="0" x2="500" y2="0">
+          <stop offset="0" stop-color="#000" stop-opacity="0.65"/>
+          <stop offset="0.35" stop-color="#fffdf7" stop-opacity="0.025"/>
+          <stop offset="0.55" stop-color="#fffdf7" stop-opacity="0.7"/>
+          <stop offset="0.6" stop-color="#000" stop-opacity="0.8"/>
+          <stop offset="0.75" stop-color="#fffdf7" stop-opacity="0.16"/>
+          <stop offset="1" stop-color="#000" stop-opacity="0.2"/>
+        </linearGradient>
+        <filter id="text-blur" filterUnits="userSpaceOnUse" x="-30" y="-30" width="540" height="340" color-interpolation-filters="sRGB">
+          <feGaussianBlur stdDeviation="5"/>
+        </filter>
+        <mask id="text-clear" maskUnits="userSpaceOnUse" x="0" y="0" width="${width}" height="${height}" style="mask-type:luminance">
+          <rect width="${width}" height="${height}" fill="#fff"/>
+          ${clearText}
+        </mask>
+      </defs>
+      <g mask="url(#text-clear)">
+        <path d="M370 -10 C520 110 260 180 325 300 L480 300 L480 -10 Z" fill="url(#chrome)"/>
+        <path d="M370 -10 C520 110 260 180 325 300" fill="none" stroke="#fffdf7" stroke-opacity="0.65" stroke-width="1.1"/>
+      </g>
+    </svg>`;
+    card.style.setProperty('--project-smoke-surface', `url("data:image/svg+xml,${encodeURIComponent(svg)}") center / 100% 100% no-repeat,#141416`);
     signatures.set(card, signature);
   }
 
