@@ -4980,8 +4980,10 @@ html[data-theme] .academic-page .academic-highlights #calculus-record .profile-c
   }
 }
 
-/* Ordinary projects share the first-place tape geometry, retaining their neutral colors. */
+/* Single Prism is part of the vector surface; hide the old overlapping project tapes. */
 @media screen and (forced-colors: none) {
-  html[data-theme] .academic-page .academic-highlights #project-highlights .profile-smoke-card.profile-milestone-unranked > .profile-smoke-motif { top: 58px; right: -26px; bottom: auto; width: 142px; height: 178px; opacity: 1; clip-path: polygon(70% 0,100% 0,30% 100%,0 100%); }
-  html[data-theme] .academic-page .academic-highlights #project-highlights .profile-smoke-card.profile-milestone-unranked::after { background: linear-gradient(128deg,transparent 0 68%,rgba(var(--smoke-detail-rgb),var(--smoke-detail)) 68% 86%,transparent 86%),linear-gradient(48deg,transparent 0 77%,rgba(var(--smoke-detail-rgb),calc(var(--smoke-detail) * 0.75)) 77% 90%,transparent 90%); clip-path: none; opacity: 1; }
+  html[data-theme] .academic-page .academic-highlights #project-highlights .profile-smoke-card.profile-project-palette::after,
+  html[data-theme] .academic-page .academic-highlights #project-highlights .profile-smoke-card.profile-project-palette > .profile-smoke-motif {
+    display: none;
+  }
 }

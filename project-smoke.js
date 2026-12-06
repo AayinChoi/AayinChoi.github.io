@@ -125,7 +125,9 @@
     const bounds = card.getBoundingClientRect();
     if (!bounds.width || !bounds.height) return;
     const masks = measureMasks(card, bounds);
-    const signature = [bounds.width, bounds.height, ...masks.flatMap(mask => [mask.left, mask.right, mask.top, mask.bottom])]
+    const ranked = card.classList.contains('profile-record-distinction');
+    const prismColor = ranked ? 'rgb(213,190,140)' : 'rgb(199,207,221)';
+    const signature = [ranked ? 1 : 0, bounds.width, bounds.height, ...masks.flatMap(mask => [mask.left, mask.right, mask.top, mask.bottom])]
       .map(value => Math.round(value * 100)).join(',');
     if (signatures.get(card) === signature) return;
 
@@ -154,6 +156,8 @@
       <g mask="url(#text-clear)">
         <path d="M370 -10 C520 110 260 180 325 300 L480 300 L480 -10 Z" fill="url(#chrome)"/>
         <path d="M370 -10 C520 110 260 180 325 300" fill="none" stroke="#fffdf7" stroke-opacity="0.65" stroke-width="1.1"/>
+        <path d="M428 0 L480 0 L480 280 L354 280 Z" fill="${prismColor}" fill-opacity="0.075"/>
+        <path d="M428 0 L354 280" fill="none" stroke="${prismColor}" stroke-opacity="0.32" stroke-width="0.9"/>
       </g>
     </svg>`;
     card.style.setProperty('--project-smoke-surface', `url("data:image/svg+xml,${encodeURIComponent(svg)}") center / 100% 100% no-repeat,#141416`);
