@@ -5059,14 +5059,16 @@ html[data-theme] .academic-page .academic-highlights #calculus-record .profile-c
   }
 }
 
-/* EGR 120 keeps its basic page treatment; project score 198 uses the MA 241 gold finish. */
+/* EGR 120 keeps its basic page treatment; project score 198 uses flat champagne gold. */
 @media screen and (forced-colors: none) {
   html[data-theme] .egr120-course-page .calc-examinations {
     --egr-project-gold: #e5d0a0;
-    --egr-project-sheen: linear-gradient(115deg, #d6bf87 14%, #fff0c8 43%, #d6bf87 70%);
+    --egr-project-sheen: none;
   }
   html[data-theme] .egr120-course-page .egr120-project-score {
-    text-shadow: 0 1px 2px rgba(0,0,0,0.16);
+    background-image: none;
+    -webkit-text-fill-color: currentColor;
+    text-shadow: none;
   }
   /* The existing project link provides a dark backing for the pale gold in light mode. */
   html[data-theme="light"] .egr120-course-page .egr120-project-button {
@@ -5079,4 +5081,11 @@ html[data-theme] .academic-page .academic-highlights #calculus-record .profile-c
     background: #1c202b;
   }
   html[data-theme="light"] .egr120-course-page .egr120-project-button:hover { background: #232835; }
+}
+
+/* Keep only the existing right-aligned project arrow, without the separator line. */
+.egr120-course-page .calc-examinations .egr120-project-action {
+  justify-content: flex-end;
+  border-top: 0;
+  text-decoration: none;
 }
