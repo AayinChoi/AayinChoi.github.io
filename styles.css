@@ -4553,7 +4553,7 @@ html[data-theme] .academic-page .profile-records > .profile-milestone.profile-co
 }
 html[data-theme] .academic-page .profile-records > .profile-milestone.profile-course-standard :is(.profile-milestone-context, .profile-milestone-score > span, .profile-course-meta) { color: #c7ccdc; }
 
-/* Graphical Communications shares the Calculus navy palette; only project score 198 stays gold. */
+/* EGR 120 shares the Calculus page structure and five-entry score layout, with its ordinary finish. */
 html[data-theme] .egr120-course-page {
   --egr-ink: #222c47;
   --egr-muted: #5e6370;
@@ -4563,14 +4563,12 @@ html[data-theme] .egr120-course-page {
   --egr-cell: rgba(255,255,255,0.55);
   --egr-button: transparent;
   --egr-button-hover: rgba(61,63,115,0.045);
-  --egr-frame: #8c9ab3;
   --egr-panel-start: #242a47;
   --egr-panel-end: #303655;
   --egr-metal-ink: #f0eee5;
   --egr-metal-muted: #c7cbd8;
   --egr-metal-accent: #d4dbea;
-  --egr-project-gold: #e4cc8b;
-  --egr-project-sheen: var(--score-gold-light-sheen);
+  --egr-project-gold: #e5d0a0;
   --gold: var(--egr-accent);
   --ink: var(--egr-ink);
   --muted: var(--egr-muted);
@@ -4587,6 +4585,7 @@ html[data-theme="dark"] .egr120-course-page {
   --egr-rim: #7e88a2;
 }
 html[data-theme] .egr120-course-page :is(.calc-hero h1,.calc-course-facts dd,.calc-section-heading h2,.calc-grading-note strong,.course-overview h2) { color: var(--egr-ink); }
+/* The longer course name retains its fitted headline; all other page geometry is shared. */
 html[data-theme] .egr120-course-page .calc-hero h1 { font-size: clamp(2.7rem,5.4vw,4.5rem); }
 html[data-theme] .egr120-course-page .calc-hero h1 > span { display: block; color: var(--egr-accent); }
 html[data-theme] .egr120-course-page .course-overview-description { color: var(--egr-muted); }
@@ -4605,145 +4604,78 @@ html[data-theme] .egr120-course-page .calc-result-adaptive {
   --panel-score-shadow: none;
 }
 html[data-theme] .egr120-course-page .calc-final-score { color: var(--panel-score); }
-.egr120-course-page .egr120-overall-score { padding-inline-end: 0.1em; margin-inline-end: -0.1em; color: inherit; background-image: none; -webkit-text-fill-color: currentColor; -webkit-text-stroke: 0; text-shadow: none; font-weight: inherit; line-height: inherit; letter-spacing: inherit; }
-html[data-theme] .egr120-course-page .calc-exam-grid { grid-template-columns: repeat(3,minmax(0,1fr)); border-color: var(--egr-grid-line); background: var(--egr-cell); box-shadow: 0 14px 32px rgba(16,32,51,0.08); }
-html[data-theme] .egr120-course-page .calc-exam-grid > li { box-shadow: none; border-color: var(--egr-grid-line); }
-.egr120-course-page .calc-exam-grid > li:nth-child(3n+1) { border-left: 0; }
-.egr120-course-page .calc-exam-grid > li:nth-child(n+4) { border-top: 1px solid var(--egr-grid-line); }
-.egr120-course-page .calc-exam-grid > li:last-child { grid-column: auto; }
-.egr120-course-page .egr120-score-note { margin: 12px 0 0; color: var(--egr-metal-muted); font-size: 0.875rem; line-height: 1.5; }
-html[data-theme] .egr120-course-page .calc-exam-grid > .egr120-project-cell { display: block; padding: 0; }
-.egr120-course-page .egr120-project-button {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  width: 100%;
-  height: 100%;
-  min-height: 168px;
-  padding: 24px 22px 20px;
-  background: var(--egr-button);
-  color: var(--egr-metal-ink);
-  text-decoration: none;
-  transition: background-color 160ms ease;
-}
-.egr120-course-page .egr120-project-button::after { box-shadow: inset 0 1px 0 rgba(236,244,255,0.06); content: ""; position: absolute; inset: 7px; border: 1px solid var(--egr-frame); border-radius: 9px; opacity: 0.75; pointer-events: none; transition: opacity 160ms ease; }
-.egr120-course-page .egr120-project-button:hover { background: var(--egr-button-hover); }
-.egr120-course-page .egr120-project-button:hover::after { opacity: 1; }
-.egr120-course-page .egr120-project-button:focus-visible { outline: 3px solid var(--egr-accent); outline-offset: -5px; }
-.egr120-course-page .egr120-project-action { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--egr-grid-line); color: var(--egr-metal-accent); font-size: 0.875rem; font-weight: 600; line-height: 1.5; }
-.egr120-course-page .egr120-project-action svg { width: 18px; height: 18px; flex: 0 0 auto; }
-.egr120-course-page .calc-exam-score .egr120-project-score { padding-inline-end: 0.1em; margin-inline-end: -0.1em; color: var(--egr-project-gold); }
-html[data-theme] .egr120-course-page :is(.calc-exam-grid h3,.calc-exam-score) { color: var(--egr-metal-ink); }
-html[data-theme] .egr120-course-page .calc-exam-score > span { color: var(--egr-metal-muted); }
-@supports ((background-clip: text) or (-webkit-background-clip: text)) {
-  .egr120-course-page .egr120-project-score { background-image: var(--egr-project-sheen); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-}
-@media (max-width: 900px) {
-  html[data-theme] .egr120-course-page .calc-hero h1 { font-size: clamp(3rem,8.2vw,4.75rem); }
-  html[data-theme] .egr120-course-page .calc-exam-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
-  .egr120-course-page .calc-exam-grid > li:nth-child(n) { border-left: 0; border-top: 0; }
-  .egr120-course-page .calc-exam-grid > li:nth-child(even) { border-left: 1px solid var(--egr-grid-line); }
-  .egr120-course-page .calc-exam-grid > li:nth-child(n+3) { border-top: 1px solid var(--egr-grid-line); }
-  .egr120-course-page .egr120-project-button { min-height: 160px; }
-}
-@media (max-width: 620px) {
-  html[data-theme] .egr120-course-page .calc-hero h1 { font-size: clamp(2.05rem,8.2vw,3.4rem); }
-  html[data-theme] .egr120-course-page .calc-exam-grid { grid-template-columns: minmax(0,1fr); }
-  .egr120-course-page .calc-exam-grid > li { grid-template-columns: minmax(0,1fr); justify-items: start; gap: 12px; min-height: 128px; }
-  .egr120-course-page .calc-exam-grid > li:nth-child(even) { border-left: 0; }
-  .egr120-course-page .calc-exam-grid > li:nth-child(n+2) { border-top: 1px solid var(--egr-grid-line); }
-  .egr120-course-page .egr120-score-note { margin: 0; }
-  .egr120-course-page .egr120-project-button { min-height: 168px; padding: 20px 24px; }
-  .egr120-course-page .egr120-project-button h3 { margin-bottom: 12px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .egr120-course-page .egr120-project-button,.egr120-course-page .egr120-project-button::after { transition: none; }
-}
-@media (forced-colors: active), print {
-  .egr120-course-page .egr120-project-button { background: Canvas; color: CanvasText; }
-  .egr120-course-page .egr120-project-button::after { border-color: CanvasText; }
-  .egr120-course-page .egr120-project-action { color: LinkText; }
-  .egr120-course-page .egr120-overall-score { background-image: none; -webkit-text-fill-color: currentColor; -webkit-text-stroke: 0; text-shadow: none; color: CanvasText; }
-  .egr120-course-page .calc-exam-score .egr120-project-score { background-image: none; -webkit-text-fill-color: currentColor; color: CanvasText; }
-}
+.egr120-course-page .egr120-overall-score { color: inherit; background-image: none; -webkit-text-fill-color: currentColor; text-shadow: none; font-weight: inherit; line-height: inherit; letter-spacing: inherit; }
 
-@media (forced-colors: active), print {
-  html[data-theme] .academic-page .profile-records > .profile-milestone.profile-course-standard :is(.profile-milestone-score,.profile-milestone-title h3,.profile-milestone-context,.profile-milestone-score > span,.profile-course-meta) { color: CanvasText; }
-}
-
-/* EGR 120 uses the Calculus examination frame and surfaces, with six compact entries. */
 .egr120-course-page .calc-examinations {
   --egr-cell: rgba(255,255,255,0.55);
   --egr-button: transparent;
   --egr-button-hover: rgba(61,63,115,0.045);
   --egr-grid-line: rgba(61,63,115,0.15);
-  --egr-frame: #8c9ab3;
   --egr-metal-ink: #191c3e;
   --egr-metal-muted: #666970;
   --egr-metal-accent: #3d3f73;
-  --egr-project-gold: #9b7600;
-  --egr-project-sheen: var(--score-gold-sheen);
 }
 html[data-theme="dark"] .egr120-course-page .calc-examinations {
   --egr-cell: var(--theme-surface);
   --egr-button-hover: var(--theme-surface-raised);
   --egr-grid-line: var(--line);
-  --egr-frame: #8c9daf;
   --egr-metal-ink: var(--theme-heading);
   --egr-metal-muted: var(--muted);
   --egr-metal-accent: #c7cbd8;
-  --egr-project-gold: #e4cc8b;
-  --egr-project-sheen: var(--score-gold-light-sheen);
 }
-html[data-theme] .egr120-course-page .calc-examinations .calc-exam-grid {
-  gap: 0;
-  overflow: hidden;
-  border: 1px solid rgba(61,63,115,0.22);
-  border-radius: 16px;
-  background: var(--egr-cell);
-  box-shadow: none;
+/* Column counts, padding, label spacing, borders and mobile rows come from .calc-exam-grid. */
+html[data-theme] .egr120-course-page .calc-exam-grid { background: var(--egr-cell); }
+html[data-theme] .egr120-course-page .calc-exam-grid > li { box-shadow: none; border-color: var(--egr-grid-line); }
+html[data-theme] .egr120-course-page :is(.calc-exam-grid h3,.calc-exam-score) { color: var(--egr-metal-ink); }
+html[data-theme] .egr120-course-page .calc-exam-score > span { color: var(--egr-metal-muted); }
+.egr120-course-page .egr120-score-note { margin: 12px 0 0; color: var(--egr-metal-muted); font-size: 0.8125rem; line-height: 1.5; }
+html[data-theme] .egr120-course-page .calc-exam-grid > .egr120-project-cell { padding: 0; }
+.egr120-course-page .egr120-project-button {
+  position: relative; display: flex; flex-direction: column; align-items: stretch;
+  width: 100%; height: 100%; min-height: 168px; padding: 24px 22px 20px;
+  color: var(--egr-metal-ink); background: var(--egr-button); text-decoration: none;
+  transition: background-color 160ms ease;
 }
-html[data-theme="dark"] .egr120-course-page .calc-examinations .calc-exam-grid { border-color: var(--line); box-shadow: 0 16px 40px rgba(0,0,0,0.12); }
-html[data-theme] .egr120-course-page .calc-examinations .calc-exam-grid > li {
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  gap: 0;
-  min-height: 156px;
-  padding: 20px 24px 18px;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
+.egr120-course-page .egr120-project-button:hover { background: var(--egr-button-hover); }
+.egr120-course-page .egr120-project-button:focus-visible { outline: 3px solid var(--egr-accent); outline-offset: -5px; }
+.egr120-course-page .egr120-project-action {
+  position: absolute; right: 22px; bottom: 20px; display: flex; margin: 0; padding: 0;
+  color: var(--egr-metal-accent); border: 0; text-decoration: none;
 }
-html[data-theme] .egr120-course-page .calc-examinations .calc-exam-grid > li:nth-child(3n+2),
-html[data-theme] .egr120-course-page .calc-examinations .calc-exam-grid > li:nth-child(3n) { border-left: 1px solid var(--egr-grid-line); }
-html[data-theme] .egr120-course-page .calc-examinations .calc-exam-grid > li:nth-child(n+4) { border-top: 1px solid var(--egr-grid-line); }
-html[data-theme] .egr120-course-page .calc-examinations .calc-exam-grid h3 { margin: 0 0 14px; color: var(--egr-metal-ink); font-size: 1rem; font-weight: 600; line-height: 1.4; letter-spacing: -0.015em; }
-.egr120-course-page .calc-examinations .egr120-score-note { margin: 8px 0 0; color: var(--egr-metal-muted); }
-html[data-theme] .egr120-course-page .calc-examinations .calc-exam-grid > .egr120-project-cell { padding: 0; }
-.egr120-course-page .calc-examinations .egr120-project-button { min-height: 154px; padding: 20px 24px 18px; border-radius: 0; }
-.egr120-course-page .calc-examinations .egr120-project-action { margin-top: 10px; padding-top: 6px; }
+.egr120-course-page .egr120-project-action svg { width: 18px; height: 18px; flex: 0 0 auto; }
+.egr120-course-page .calc-exam-score .egr120-project-score { color: var(--egr-project-gold); background-image: none; -webkit-text-fill-color: currentColor; text-shadow: none; }
+
+@media (min-width: 901px) and (max-width: 1100px) {
+  .egr120-course-page .calc-exam-grid > :is([data-earned="1150"],[data-earned="217.75"]) .calc-exam-score strong { font-size: clamp(1.625rem,calc(4.5vw - 15px),2.75rem); }
+  .egr120-course-page .calc-exam-grid > :is([data-earned="1150"],[data-earned="217.75"]) .calc-exam-score > span { font-size: 0.875rem; }
+}
 @media (max-width: 900px) {
-  html[data-theme] .egr120-course-page .calc-examinations .calc-exam-grid > li:nth-child(n) { border-left: 0; border-top: 0; }
-  html[data-theme] .egr120-course-page .calc-examinations .calc-exam-grid > li:nth-child(even) { border-left: 1px solid var(--egr-grid-line); }
-  html[data-theme] .egr120-course-page .calc-examinations .calc-exam-grid > li:nth-child(n+3) { border-top: 1px solid var(--egr-grid-line); }
+  html[data-theme] .egr120-course-page .calc-hero h1 { font-size: clamp(3rem,8.2vw,4.75rem); }
+  .egr120-course-page .egr120-project-button { min-height: 160px; }
 }
 @media (max-width: 620px) {
-  html[data-theme] .egr120-course-page .calc-examinations .calc-exam-grid > li { min-height: 152px; padding: 18px 22px 16px; }
-  html[data-theme] .egr120-course-page .calc-examinations .calc-exam-grid > li:nth-child(n) { border-left: 0; }
-  html[data-theme] .egr120-course-page .calc-examinations .calc-exam-grid > li:nth-child(n+2) { border-top: 1px solid var(--egr-grid-line); }
-  html[data-theme] .egr120-course-page .calc-examinations .calc-exam-grid h3 { margin-bottom: 12px; }
-  html[data-theme] .egr120-course-page .calc-examinations .calc-exam-grid > .egr120-project-cell { padding: 0; }
-  .egr120-course-page .calc-examinations .egr120-project-button { min-height: 150px; padding: 18px 22px 16px; }
+  html[data-theme] .egr120-course-page .calc-hero h1 { font-size: clamp(2.05rem,8.2vw,3.4rem); }
+  .egr120-course-page .egr120-score-note { grid-column: 1 / -1; margin: -2px 0 0; }
+  .egr120-course-page .egr120-project-button {
+    display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 10px 14px; align-items: center;
+    min-height: 98px; padding: 20px 24px;
+  }
+  .egr120-course-page .egr120-project-action { position: static; grid-column: 1 / -1; justify-self: end; margin: -2px 0 0; }
+  .egr120-course-page .calc-exam-grid > :is([data-earned="1150"],[data-earned="217.75"]) .calc-exam-score strong { font-size: clamp(1.5rem,calc(10vw - 8px),2.35rem); }
+  .egr120-course-page .calc-exam-grid > :is([data-earned="1150"],[data-earned="217.75"]) .calc-exam-score > span { font-size: clamp(0.8125rem,calc(1vw + 10px),1rem); }
 }
+@media (prefers-reduced-motion: reduce) { .egr120-course-page .egr120-project-button { transition: none; } }
 @media (forced-colors: active), print {
-  html[data-theme] .egr120-course-page .calc-examinations .calc-exam-grid { border-color: CanvasText; background: Canvas; box-shadow: none; }
-  html[data-theme] .egr120-course-page .calc-examinations .calc-exam-grid > li { border-color: CanvasText; }
-  .egr120-course-page .calc-examinations .egr120-project-button { background: Canvas; }
-  html[data-theme] .egr120-course-page .calc-examinations :is(.calc-exam-grid h3,.calc-exam-score,.calc-exam-score > span,.egr120-score-note) { color: CanvasText; }
-  .egr120-course-page .calc-examinations .egr120-project-action { color: LinkText; }
+  html[data-theme] .egr120-course-page .calc-exam-grid { background: Canvas; border-color: CanvasText; box-shadow: none; }
+  html[data-theme] .egr120-course-page .calc-exam-grid > li { border-color: CanvasText; }
+  .egr120-course-page .egr120-project-button { background: Canvas; color: CanvasText; }
+  html[data-theme] .egr120-course-page :is(.calc-exam-grid h3,.calc-exam-score,.calc-exam-score > span,.egr120-score-note,.egr120-overall-score) { color: CanvasText; }
+  .egr120-course-page .calc-exam-score .egr120-project-score { color: CanvasText; }
+  .egr120-course-page .egr120-project-action { color: LinkText; }
+}
+
+@media (forced-colors: active), print {
+  html[data-theme] .academic-page .profile-records > .profile-milestone.profile-course-standard :is(.profile-milestone-score,.profile-milestone-title h3,.profile-milestone-context,.profile-milestone-score > span,.profile-course-meta) { color: CanvasText; }
 }
 
 /* Ordinary academic highlights retain quieter ribbons; documented first-place cards stay unchanged. */
@@ -5083,9 +5015,3 @@ html[data-theme] .academic-page .academic-highlights #calculus-record .profile-c
   html[data-theme="light"] .egr120-course-page .egr120-project-button:hover { background: #232835; }
 }
 
-/* Keep only the existing right-aligned project arrow, without the separator line. */
-.egr120-course-page .calc-examinations .egr120-project-action {
-  justify-content: flex-end;
-  border-top: 0;
-  text-decoration: none;
-}
