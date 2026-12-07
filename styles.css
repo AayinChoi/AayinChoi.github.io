@@ -5017,3 +5017,14 @@ html[data-theme] .academic-page .academic-highlights #calculus-record .profile-c
   html[data-theme="light"] .egr120-course-page .egr120-project-button:hover { background: #232835; }
 }
 
+
+/* Campus context sits directly under the university in introductions and course facts. */
+.personal-school .campus-location,
+.calc-course-facts .campus-location {
+  display: block;
+  color: var(--quiet-muted,var(--muted));
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.5;
+}
+.calc-course-facts .campus-location { margin-top: 2px; }
