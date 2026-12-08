@@ -5059,3 +5059,31 @@ html[data-theme] .academic-page .academic-highlights :is(#calculus-record,#calcu
     font-size: clamp(1.5rem,calc(4vw - 12px),2.75rem);
   }
 }
+
+
+/* Calculus exams: keep the existing score treatment, with extra credit on a quiet second line. */
+.calculus-feature-page .calc-exam-score-block { min-width: 0; }
+.calculus-feature-page .calc-exam-bonus {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 400;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.calculus-feature-page .calc-exam-score-block:has(.calc-exam-bonus) + .calc-exam-distinction {
+  margin-top: 4px;
+}
+@media screen and (forced-colors: none) {
+  html[data-theme] .calculus-feature-page:not(.egr120-course-page) .calc-exam-bonus { color: #b8bbc6; }
+}
+@media (max-width: 620px) {
+  .calculus-feature-page .calc-exam-grid:has(.calc-exam-score-block) h3 {
+    align-self: start;
+    margin-top: 0.475rem;
+  }
+  .calculus-feature-page .calc-exam-score-block:has(.calc-exam-bonus) + .calc-exam-distinction {
+    margin-top: -2px;
+  }
+}
