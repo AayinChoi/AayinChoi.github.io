@@ -5078,7 +5078,7 @@ html[data-theme] .academic-page .academic-highlights :is(#calculus-record,#calcu
   gap: 5px;
   max-width: 100%;
   margin: 0;
-  padding: 4px 8px;
+  padding: 2px 6px;
   border: 1px solid var(--line);
   border-radius: 5px;
   color: var(--ink);
