@@ -5059,12 +5059,3 @@ html[data-theme] .academic-page .academic-highlights :is(#calculus-record,#calcu
     font-size: clamp(1.5rem,calc(4vw - 12px),2.75rem);
   }
 }
-/* Three course highlights share a row on wide screens; project cards retain their two columns. */
-@media (min-width: 1101px) {
-  .academic-page #course-highlights > .academic-pair-grid {
-    grid-template-columns: repeat(3,minmax(0,1fr));
-  }
-  .academic-page #course-highlights .profile-milestone-title {
-    min-height: 64px;
-  }
-}
