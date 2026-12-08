@@ -4316,13 +4316,13 @@ html[data-theme="dark"] .academic-page .academic-institution-type { color: #cbd0
 .academic-page .academic-recognition-records { margin-top: 28px; }
 /* Keep the existing card insets after moving the records into their own groups. */
 .academic-page .academic-highlight-group #catia-record > .profile-milestone-link { padding-left: clamp(32px, 4.5vw, 54px); }
-.academic-page .academic-highlight-group #calculus-record > .profile-milestone-link { padding-left: 44px; }
+.academic-page .academic-highlight-group :is(#calculus-record,#calculus-iii-record) > .profile-milestone-link { padding-left: 44px; }
 @media (max-width: 620px) {
   .academic-page .academic-institution-banner { gap: 10px; margin-bottom: 24px; padding-block: 16px; }
   .academic-page .academic-institution-name { font-size: clamp(1.75rem, 7.5vw, 2.25rem); letter-spacing: -0.045em; }
   .academic-page .academic-institution-type { font-size: 0.75rem; letter-spacing: 0.12em; }
   .academic-page .academic-highlight-group #catia-record > .profile-milestone-link,
-  .academic-page .academic-highlight-group #calculus-record > .profile-milestone-link { padding-left: 24px; }
+  .academic-page .academic-highlight-group :is(#calculus-record,#calculus-iii-record) > .profile-milestone-link { padding-left: 24px; }
 }
 
 /* The institution wordmark now introduces the Academic Profile page. */
@@ -4818,28 +4818,28 @@ html[data-theme] .academic-page .academic-highlights #catia-record .profile-proj
   text-shadow: 0 1px 0 rgba(255,255,255,0.3);
 }
 html[data-theme] .academic-page .academic-highlights #catia-record .profile-project-rank-square::after { border-color: rgba(255,255,255,0.55); }
-html[data-theme] .academic-page .academic-highlights #calculus-record .profile-course-rank-square {
+html[data-theme] .academic-page .academic-highlights :is(#calculus-record,#calculus-iii-record) .profile-course-rank-square {
   border-color: #d0b47c;
   background: linear-gradient(145deg,#54452c,#30271b 68%,#54452c);
   color: #f1dfb4;
   box-shadow: inset 0 1px 0 rgba(255,255,255,0.15), 0 2px 7px rgba(0,0,0,0.1);
   text-shadow: none;
 }
-html[data-theme="light"] .academic-page .academic-highlights #calculus-record .profile-course-rank-square {
+html[data-theme="light"] .academic-page .academic-highlights :is(#calculus-record,#calculus-iii-record) .profile-course-rank-square {
   border-color: #b69a63;
   background: linear-gradient(145deg,#d6bd8c,#ad8d57 68%,#d7c49f);
   color: #463218;
   box-shadow: inset 0 1px 0 rgba(255,255,255,0.45), 0 2px 7px rgba(0,0,0,0.1);
   text-shadow: 0 1px 0 rgba(255,255,255,0.25);
 }
-html[data-theme] .academic-page .academic-highlights #calculus-record .profile-course-rank-square::after { border-color: rgba(255,255,255,0.26); }
+html[data-theme] .academic-page .academic-highlights :is(#calculus-record,#calculus-iii-record) .profile-course-rank-square::after { border-color: rgba(255,255,255,0.26); }
 @media (forced-colors: active), print {
   .academic-page .academic-subject-heading,
   .academic-page .academic-subject-group > .academic-course-pair + .academic-course-pair { border-color: CanvasText; }
 }
 @media (forced-colors: active) {
   html[data-theme] .academic-page .academic-highlights #catia-record .profile-project-rank-square,
-  html[data-theme] .academic-page .academic-highlights #calculus-record .profile-course-rank-square { border-color: CanvasText; background: Canvas; color: CanvasText; box-shadow: none; text-shadow: none; }
+  html[data-theme] .academic-page .academic-highlights :is(#calculus-record,#calculus-iii-record) .profile-course-rank-square { border-color: CanvasText; background: Canvas; color: CanvasText; box-shadow: none; text-shadow: none; }
 }
 
 /* Selected Black Chrome project faces in both themes; card geometry stays unchanged. */
@@ -4884,32 +4884,32 @@ html[data-theme] .academic-page .academic-highlights #calculus-record .profile-c
   }
 
   /* First place: original crystal reflection plus the latest gold rim and etched edge. */
-  html[data-theme] .academic-page .academic-highlights #course-highlights #calculus-record {
+  html[data-theme] .academic-page .academic-highlights #course-highlights :is(#calculus-record,#calculus-iii-record) {
     --smoke-rim: #c1aa73;
     --smoke-border-rgb: 205,183,132;
     --smoke-detail-rgb: 205,183,132;
   }
-  html[data-theme] .academic-page .academic-highlights #course-highlights #calculus-record::before {
+  html[data-theme] .academic-page .academic-highlights #course-highlights :is(#calculus-record,#calculus-iii-record)::before {
     border-color: rgba(213,190,140,0.22);
   }
-  html[data-theme] .academic-page .academic-highlights #course-highlights #calculus-record .profile-milestone-title h3 {
+  html[data-theme] .academic-page .academic-highlights #course-highlights :is(#calculus-record,#calculus-iii-record) .profile-milestone-title h3 {
     color: #f5eee1;
   }
-  html[data-theme] .academic-page .academic-highlights #course-highlights #calculus-record .profile-milestone-score {
+  html[data-theme] .academic-page .academic-highlights #course-highlights :is(#calculus-record,#calculus-iii-record) .profile-milestone-score {
     --score-gold-sheen: linear-gradient(115deg, #d6bf87 14%, #fff0c8 43%, #d6bf87 70%);
     --score-gold-shadow: 0 1px 2px rgba(0,0,0,0.16);
     color: #e5d0a0;
   }
-  html[data-theme] .academic-page .academic-highlights #course-highlights #calculus-record .profile-milestone-score > span {
+  html[data-theme] .academic-page .academic-highlights #course-highlights :is(#calculus-record,#calculus-iii-record) .profile-milestone-score > span {
     color: #c5beaf;
   }
-  html[data-theme] .academic-page .academic-highlights #course-highlights #calculus-record .profile-milestone-context {
+  html[data-theme] .academic-page .academic-highlights #course-highlights :is(#calculus-record,#calculus-iii-record) .profile-milestone-context {
     color: #c5beaf;
   }
-  html[data-theme] .academic-page .academic-highlights #course-highlights #calculus-record .profile-milestone-context strong {
+  html[data-theme] .academic-page .academic-highlights #course-highlights :is(#calculus-record,#calculus-iii-record) .profile-milestone-context strong {
     color: #e6d4aa;
   }
-  html[data-theme] .academic-page .academic-highlights #course-highlights #calculus-record .profile-course-meta {
+  html[data-theme] .academic-page .academic-highlights #course-highlights :is(#calculus-record,#calculus-iii-record) .profile-course-meta {
     color: #bcb6aa;
   }
 }
@@ -4922,7 +4922,7 @@ html[data-theme] .academic-page .academic-highlights #calculus-record .profile-c
   }
 }
 
-/* Calculus I material refinement; existing layout, typography and content are retained. */
+/* Completed Calculus course material; existing layout, typography and content are retained. */
 @media screen and (forced-colors: none) {
   html[data-theme] .calculus-feature-page:not(.egr120-course-page) {
     --calc-crystal-base: linear-gradient(135deg, #08080a 0%, #08080a 76%, #111114 100%);
@@ -5037,4 +5037,34 @@ html[data-theme] .academic-page .academic-highlights #calculus-record .profile-c
 @media (max-width: 620px) {
   .personal-intro-campus .personal-capabilities { gap: 14px 20px; }
   .calc-course-facts-campus { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px 18px; }
+}
+
+/* Completed Calculus III keeps plain examination scores without per-exam ranking accents. */
+@media screen and (forced-colors: none) {
+  html[data-theme] .calculus-feature-page.calculus-three-page .calc-exam-grid > li:nth-child(n) {
+    box-shadow: none;
+  }
+  html[data-theme] .calculus-feature-page.calculus-three-page .calc-exam-grid > .calc-exam-final {
+    background: transparent;
+  }
+  html[data-theme] .calculus-feature-page.calculus-three-page .calc-exam-final .calc-exam-score strong {
+    background-image: none;
+    -webkit-text-fill-color: currentColor;
+    text-shadow: none;
+    color: #d0d3dc;
+  }
+}
+@media (min-width: 901px) {
+  html[data-theme] .calculus-feature-page.calculus-three-page .calc-exam-score strong {
+    font-size: clamp(1.5rem,calc(4vw - 12px),2.75rem);
+  }
+}
+/* Three course highlights share a row on wide screens; project cards retain their two columns. */
+@media (min-width: 1101px) {
+  .academic-page #course-highlights > .academic-pair-grid {
+    grid-template-columns: repeat(3,minmax(0,1fr));
+  }
+  .academic-page #course-highlights .profile-milestone-title {
+    min-height: 64px;
+  }
 }
