@@ -5298,6 +5298,7 @@ html[data-theme] .academic-page :is(#upcoming-course-record,#upcoming-course-rec
 /* The university name sits directly on the page, with an overlapping outline and flight-grid texture. */
 .academic-page .academic-page-masthead {
   --university-blue: #03539e;
+  --masthead-inset: clamp(12px,6vw,80px);
   --university-deep: #1c2b57;
   --university-yellow: #ffcb06;
   --masthead-name: #1c2b57;
@@ -5312,7 +5313,7 @@ html[data-theme] .academic-page :is(#upcoming-course-record,#upcoming-course-rec
   position: relative;
   isolation: isolate;
   margin: 0 0 32px;
-  padding: clamp(28px,3.8vw,48px) 0 28px;
+  padding: clamp(34px,4.5vw,54px) 0 28px;
   border: 0;
   border-radius: 0;
   background: none;
@@ -5337,7 +5338,7 @@ html[data-theme="dark"] .academic-page .academic-page-masthead {
   background:
     radial-gradient(ellipse at 68% 26%,var(--masthead-blue-glow),transparent 66%),
     radial-gradient(ellipse at 58% 65%,var(--masthead-gold-glow),transparent 55%);
-  mask-image: radial-gradient(ellipse closest-side at 50% 50%, #000 28%, transparent 100%);
+  mask-image: radial-gradient(ellipse closest-side at 50% 50%, #000 55%, transparent 100%);
   pointer-events: none;
 }
 .academic-page .academic-page-masthead::after {
@@ -5349,17 +5350,16 @@ html[data-theme="dark"] .academic-page .academic-page-masthead {
     linear-gradient(116deg, transparent 63.7%, var(--masthead-route) 63.8%, var(--masthead-route) 64%, transparent 64.1%),
     repeating-linear-gradient(0deg,transparent 0 31px,var(--masthead-grid) 31px 32px),
     repeating-linear-gradient(90deg,transparent 0 47px,var(--masthead-grid) 47px 48px);
-  mask-image: radial-gradient(ellipse closest-side at 60% 40%, #000 0%, transparent 100%);
+  mask-image: radial-gradient(ellipse closest-side at 60% 40%, #000 35%, transparent 100%);
   pointer-events: none;
 }
 .academic-page .academic-university-ghost {
   position: absolute;
   z-index: -1;
   top: 0;
-  left: 50%;
+  right: clamp(8px,2vw,24px);
   width: max-content;
   padding: 0.045em 0.09em;
-  transform: translateX(-50%);
   color: transparent;
   -webkit-text-stroke: 1.1px var(--masthead-outline);
   font-size: clamp(104px,20vw,250px);
@@ -5372,14 +5372,14 @@ html[data-theme="dark"] .academic-page .academic-page-masthead {
 }
 html[data-theme] .academic-page .academic-page-masthead .academic-institution-title {
   position: relative;
-  margin: 0 0 24px;
-  text-align: center;
+  margin: 0 var(--masthead-inset) 28px;
+  text-align: left;
 }
 html[data-theme] .academic-page .academic-page-masthead .academic-institution-name {
   display: block;
   width: fit-content;
   max-width: 100%;
-  margin-inline: auto;
+  margin-inline: 0;
   padding: 0.035em 0.11em 0.07em;
   color: var(--masthead-name);
   font-size: clamp(2.25rem,7.4vw,5.6rem);
@@ -5407,11 +5407,11 @@ html[data-theme] .academic-page .academic-page-masthead .academic-institution-ty
 }
 .academic-page .academic-masthead-details {
   display: grid;
-  grid-template-columns: minmax(0,1fr);
-  justify-items: center;
+  grid-template-columns: repeat(2,minmax(0,1fr));
   align-items: center;
-  gap: 12px;
-  text-align: center;
+  gap: 28px 40px;
+  margin-inline: var(--masthead-inset);
+  text-align: left;
 }
 .academic-page .academic-masthead-details .academic-heading-identity { min-width: 0; }
 .academic-page .academic-page-masthead h1 {
@@ -5421,7 +5421,7 @@ html[data-theme] .academic-page .academic-page-masthead .academic-institution-ty
   font-weight: 700;
   line-height: 1.12;
   letter-spacing: -0.045em;
-  text-align: center;
+  text-align: left;
 }
 .academic-page .academic-page-masthead h1 span { color: var(--masthead-secondary); }
 .academic-page .academic-page-masthead .academic-heading-summary {
@@ -5430,23 +5430,23 @@ html[data-theme] .academic-page .academic-page-masthead .academic-institution-ty
   border: 0;
 }
 .academic-page .academic-page-masthead .academic-heading-summary > p {
-  max-width: 60ch;
-  margin-inline: auto;
+  max-width: 47ch;
+  margin-inline: 0;
   color: var(--muted);
 }
-.academic-page .academic-page-masthead .academic-heading-links { justify-content: center; margin-top: 6px; }
+.academic-page .academic-page-masthead .academic-heading-links { justify-content: flex-start; margin-top: 6px; }
 html[data-theme] .academic-page .academic-page-masthead .academic-heading-links a {
   color: var(--ink);
   text-decoration-color: var(--masthead-secondary);
 }
 html[data-theme] .academic-page .academic-page-masthead .academic-heading-links a:hover { color: var(--masthead-secondary); }
-@media (max-width: 760px) {
+@media (max-width: 900px) {
   .academic-page .academic-masthead-details { grid-template-columns: minmax(0,1fr); gap: 15px; }
 }
 @media (max-width: 620px) {
-  .academic-page .academic-page-masthead { margin-bottom: 26px; padding-block: 30px 20px; }
+  .academic-page .academic-page-masthead { --masthead-inset: 8px; margin-bottom: 26px; padding-block: 30px 20px; }
   html[data-theme] .academic-page .academic-page-masthead .academic-institution-title { margin-bottom: 24px; }
-  .academic-page .academic-university-ghost { top: 8px; left: 50%; font-size: clamp(96px,26vw,160px); }
+  .academic-page .academic-university-ghost { top: 12px; right: auto; left: 50%; transform: translateX(-50%); font-size: clamp(104px,28vw,170px); }
   html[data-theme] .academic-page .academic-page-masthead .academic-institution-type { letter-spacing: 0.15em; }
 }
 @media (forced-colors: active), print {
