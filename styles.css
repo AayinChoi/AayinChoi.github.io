@@ -5298,6 +5298,7 @@ html[data-theme] .academic-page :is(#upcoming-course-record,#upcoming-course-rec
 /* The university name sits directly on the page, with an overlapping outline and flight-grid texture. */
 .academic-page .academic-page-masthead {
   --university-blue: #03539e;
+  --academic-label-size: clamp(0.8125rem,1.15vw,1.0625rem);
   --masthead-inset: clamp(12px,6vw,80px);
   --masthead-identity-start: calc(17px + clamp(32px,4.5vw,58px));
   --university-deep: #1c2b57;
@@ -5358,7 +5359,7 @@ html[data-theme="dark"] .academic-page .academic-page-masthead {
   position: absolute;
   z-index: -1;
   top: 0;
-  right: clamp(8px,2vw,24px);
+  right: calc(-0.06383em + var(--academic-label-size) * 0.04732 + 0.55px);
   width: max-content;
   padding: 0.045em 0.09em;
   color: transparent;
@@ -5383,7 +5384,7 @@ html[data-theme] .academic-page .academic-page-masthead .academic-institution-ti
   display: inline-block;
   width: max-content;
   max-width: 100%;
-  margin-inline-start: calc(var(--masthead-identity-start) - var(--masthead-inset) - 0.11em);
+  margin-inline-start: calc(0px - var(--masthead-inset) - 0.16322em + var(--academic-label-size) * 0.01270);
   padding-bottom: calc(var(--university-type-size) * 1.4);
   font-size: var(--university-name-size);
   vertical-align: top;
@@ -5412,8 +5413,8 @@ html[data-theme] .academic-page .academic-page-masthead .academic-institution-na
 }
 html[data-theme] .academic-page .academic-page-masthead .academic-institution-type {
   position: absolute;
-  left: calc(var(--university-name-size) * 0.11);
-  right: calc(var(--university-name-size) * 0.11);
+  left: calc(var(--university-name-size) * 0.16322 - var(--university-type-size) * 0.01270);
+  right: calc(var(--university-name-size) * 0.08);
   bottom: 0;
   display: block;
   margin: 0;
@@ -5456,7 +5457,7 @@ html[data-theme] .academic-page .academic-page-masthead .academic-institution-ty
   padding: 12px 0 0;
   color: var(--masthead-academic);
   font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  font-size: clamp(0.8125rem,1.15vw,1.0625rem);
+  font-size: var(--academic-label-size);
   font-style: normal;
   font-weight: 600;
   line-height: 1.5;
@@ -5469,7 +5470,7 @@ html[data-theme] .academic-page .academic-page-masthead .academic-institution-ty
 @media (max-width: 620px) {
   .academic-page .academic-page-masthead { --masthead-inset: 8px; --masthead-identity-start: 34px; margin-bottom: 26px; padding-block: 30px 20px; }
   html[data-theme] .academic-page .academic-page-masthead .academic-institution-title { margin-bottom: 24px; }
-  .academic-page .academic-university-ghost { top: 12px; right: auto; left: 50%; transform: translateX(-50%); font-size: clamp(104px,28vw,170px); }
+  .academic-page .academic-university-ghost { top: 12px; font-size: clamp(104px,28vw,170px); }
 }
 @media (forced-colors: active), print {
   html[data-theme] .academic-page .academic-page-masthead { --masthead-secondary: CanvasText; --masthead-academic: CanvasText; }
@@ -5584,12 +5585,6 @@ html[data-theme] .calculus-feature-page.course-standard-page .calc-grading-note 
   html[data-theme] .calculus-feature-page.course-standard-page :is(.calc-exam-grid,.math441-pending-scores,.course-pending-scores) { background: Canvas; border-color: CanvasText; box-shadow: none; }
   html[data-theme] .calculus-feature-page.course-standard-page .calc-exam-grid > li { border-color: CanvasText; }
   html[data-theme] .calculus-feature-page.course-standard-page :is(.calc-exam-grid h3,.calc-exam-score,.calc-exam-score > span,.calc-exam-score .egr120-project-score) { color: CanvasText; }
-}
-
-/* Fine-tune only the two masthead text starts; keep the approved header proportions. */
-.academic-page .academic-page-masthead .academic-school-lockup { transform: translateX(-42px); }
-@media (max-width: 620px) {
-  .academic-page .academic-page-masthead .academic-school-lockup { transform: translateX(-16px); }
 }
 
 /* Differential Equations uses the full hero width for a large, single-line course title. */
