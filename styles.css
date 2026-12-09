@@ -5294,3 +5294,164 @@ html[data-theme] .academic-page :is(#upcoming-course-record,#upcoming-course-rec
 }
 .academic-page #aerospace-highlights details[open] .aero-disclosure-indicator { transform: rotate(225deg); }
 .academic-page #aerospace-highlights .academic-aero-disclosure .academic-plan-note { margin-top: 16px; }
+
+/* The university signature belongs to the Academic Profile heading. */
+.academic-page .academic-heading-identity { min-width: 0; }
+.academic-page .academic-institution-lockup {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  margin-bottom: 20px;
+}
+.academic-page .academic-institution-mark {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  flex: 0 0 48px;
+  height: 48px;
+  overflow: hidden;
+  border: 1px solid #747781;
+  border-radius: 3px 12px 3px 12px;
+  background: linear-gradient(135deg, #24252b, #0c0d10 68%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.12);
+  color: #e3e5ec;
+  font-size: 0.6875rem;
+  font-weight: 650;
+  line-height: 1;
+  letter-spacing: 0.05em;
+}
+.academic-page .academic-institution-mark::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(125deg, transparent 54%, rgba(227,230,239,0.2) 55%, transparent 57%);
+}
+.academic-page .academic-institution-lockup .academic-institution-title { text-align: left; }
+html[data-theme] .academic-page .academic-institution-lockup .academic-institution-name {
+  color: var(--ink);
+  font-size: clamp(1.3rem, 2.4vw, 1.9rem);
+  font-weight: 650;
+  line-height: 1.1;
+  letter-spacing: -0.045em;
+  text-transform: none;
+  white-space: normal;
+}
+html[data-theme] .academic-page .academic-institution-lockup .academic-institution-type {
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 0.71875rem;
+  font-weight: 500;
+  line-height: 1.45;
+  letter-spacing: 0.085em;
+}
+@media (max-width: 620px) {
+  .academic-page .academic-institution-lockup { gap: 10px; margin-bottom: 17px; }
+  .academic-page .academic-institution-mark { flex-basis: 40px; height: 40px; font-size: 0.625rem; }
+}
+@media (forced-colors: active), print {
+  .academic-page .academic-institution-mark { border-color: CanvasText; background: Canvas; color: CanvasText; box-shadow: none; }
+  .academic-page .academic-institution-mark::before { display: none; }
+}
+
+/* Ordinary course pages share the Calculus warm-black finish without gold accents. */
+html[data-theme] .calculus-feature-page.course-standard-page {
+  --feature-ink: #282b32;
+  --feature-muted: #616670;
+  --feature-gold: #626a79;
+  --feature-rule: #9299a5;
+  --gold: var(--feature-gold);
+  --calc-crystal-base: linear-gradient(135deg, #08080a 0%, #08080a 76%, #111114 100%);
+  --egr-ink: var(--feature-ink);
+  --egr-muted: var(--feature-muted);
+  --egr-accent: var(--feature-gold);
+  --egr-rim: var(--feature-rule);
+  --egr-frame: #6f707b;
+  --calc-crystal-art: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22480%22%20height%3D%22280%22%20viewBox%3D%220%200%20480%20280%22%20preserveAspectRatio%3D%22none%22%20shape-rendering%3D%22geometricPrecision%22%20color-interpolation%3D%22sRGB%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22face-a%22%20gradientUnits%3D%22userSpaceOnUse%22%20x1%3D%22260%22%20y1%3D%220%22%20x2%3D%22480%22%20y2%3D%22240%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23e3dccf%22%20stop-opacity%3D%220.0196%22%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220.6%22%20stop-color%3D%22%23e3dccf%22%20stop-opacity%3D%220.196%22%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23000%22%20stop-opacity%3D%220.5%22%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22face-b%22%20gradientUnits%3D%22userSpaceOnUse%22%20x1%3D%22250%22%20y1%3D%220%22%20x2%3D%22380%22%20y2%3D%22280%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23000%22%20stop-opacity%3D%220.7%22%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220.55%22%20stop-color%3D%22%23c9c4ba%22%20stop-opacity%3D%220.11%22%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23000%22%20stop-opacity%3D%220.15%22%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22face-c%22%20gradientUnits%3D%22userSpaceOnUse%22%20x1%3D%22220%22%20y1%3D%2240%22%20x2%3D%22350%22%20y2%3D%22250%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23000%22%20stop-opacity%3D%220.2%22%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23e3dccf%22%20stop-opacity%3D%220.0686%22%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22edge-fade%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220.35%22%20stop-color%3D%22%23fff%22%20stop-opacity%3D%220%22%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220.72%22%20stop-color%3D%22%23fff%22%20stop-opacity%3D%220.7%22%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23fff%22%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3Cmask%20id%3D%22right-light%22%20maskUnits%3D%22userSpaceOnUse%22%20x%3D%220%22%20y%3D%220%22%20width%3D%22480%22%20height%3D%22280%22%20style%3D%22mask-type%3Aluminance%22%3E%0A%20%20%20%20%20%20%3Crect%20width%3D%22480%22%20height%3D%22280%22%20fill%3D%22url%28%23edge-fade%29%22%2F%3E%0A%20%20%20%20%3C%2Fmask%3E%0A%20%20%3C%2Fdefs%3E%0A%20%20%3Cg%20mask%3D%22url%28%23right-light%29%22%3E%0A%20%20%20%20%3Cpath%20d%3D%22M252%200%20L480%200%20L480%20280%20Z%22%20fill%3D%22url%28%23face-a%29%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M252%200%20L480%20280%20L348%20280%20Z%22%20fill%3D%22url%28%23face-b%29%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M252%200%20L348%20280%20L195%20280%20Z%22%20fill%3D%22url%28%23face-c%29%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M252%200%20L348%20280%22%20fill%3D%22none%22%20stroke%3D%22%23c9c4ba%22%20stroke-opacity%3D%220.32%22%20stroke-width%3D%220.8%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M252%200%20L480%20280%22%20fill%3D%22none%22%20stroke%3D%22%23e3dccf%22%20stroke-opacity%3D%220.1666%22%20stroke-width%3D%220.8%22%2F%3E%0A%20%20%3C%2Fg%3E%0A%3C%2Fsvg%3E%0A") center / 100% 100% no-repeat;
+}
+html[data-theme="dark"] .calculus-feature-page.course-standard-page {
+  --paper: #101114;
+  --ink: #f1eee8;
+  --muted: #bcb6aa;
+  --line: rgba(185,187,196,0.16);
+  --theme-heading: #f5eee1;
+  --theme-secondary: #c9c4ba;
+  --feature-ink: #f5eee1;
+  --feature-muted: #c5beaf;
+  --feature-gold: #d8d3ca;
+  --feature-rule: #6f707b;
+  background: radial-gradient(ellipse at 85% 0, rgba(214,216,222,0.025), transparent 36rem), #101114;
+}
+html[data-theme] .calculus-feature-page.course-standard-page :is(.calc-hero h1,.calc-course-facts dd,.calc-section-heading h2,.course-overview h2) { color: var(--feature-ink); }
+html[data-theme] .calculus-feature-page.math441-course-page .calc-hero h1 {
+  font-size: clamp(2.25rem, 4.3vw, 3.65rem);
+  line-height: 1.06;
+  letter-spacing: -0.045em;
+}
+html[data-theme] .calculus-feature-page.math441-course-page .calc-hero h1 > span {
+  display: block;
+  margin-top: 12px;
+  color: var(--feature-gold);
+  font-size: 0.66em;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+}
+html[data-theme] .calculus-feature-page.course-standard-page .calc-result-adaptive {
+  --panel-surface: var(--calc-crystal-art), var(--calc-crystal-base);
+  --panel-ink: #f5eee1;
+  --panel-muted: #c5beaf;
+  --panel-border: #6f707b;
+  --panel-line: rgba(185,187,196,0.16);
+  --panel-graph: #d1cabd;
+  --panel-curve: #c9c4ba;
+  --panel-score: #f1eee8;
+  --panel-sheen: none;
+  --panel-score-shadow: none;
+  box-shadow: 0 16px 36px rgba(0,0,0,0.16), inset 0 1px 0 rgba(227,220,207,0.06);
+}
+html[data-theme] .calculus-feature-page.course-standard-page .calc-final-score { color: var(--panel-score); }
+html[data-theme] .calculus-feature-page.course-standard-page .math441-score-placeholder {
+  color: inherit;
+  background-image: none;
+  -webkit-text-fill-color: currentColor;
+  text-shadow: none;
+}
+html[data-theme] .calculus-feature-page.course-standard-page .course-overview-description { color: var(--feature-muted); }
+html[data-theme] .calculus-feature-page.course-standard-page .math441-pending-scores {
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  place-items: center;
+  min-height: 160px;
+  color: #c5beaf;
+  font-size: 2.75rem;
+  font-weight: 500;
+  line-height: 1;
+}
+
+html[data-theme] .calculus-feature-page.course-standard-page .calc-examinations {
+  --egr-button-hover: rgba(227,220,207,0.045);
+  --egr-grid-line: rgba(185,187,196,0.16);
+  --egr-metal-ink: #dedad3;
+  --egr-metal-muted: #c5beaf;
+}
+html[data-theme] .calculus-feature-page.course-standard-page .calc-exam-grid {
+  border-color: #6f707b;
+  background: linear-gradient(135deg, rgba(227,220,207,0.025), transparent 65%), #08080a;
+  box-shadow: 0 14px 32px rgba(0,0,0,0.12), inset 0 1px 0 rgba(227,220,207,0.04);
+}
+html[data-theme] .calculus-feature-page.course-standard-page .calc-exam-grid > li { border-color: rgba(185,187,196,0.16); }
+html[data-theme] .calculus-feature-page.course-standard-page :is(.calc-exam-grid h3,.calc-exam-score) { color: #dedad3; }
+html[data-theme] .calculus-feature-page.course-standard-page .calc-exam-score > span { color: #c5beaf; }
+html[data-theme] .calculus-feature-page.course-standard-page .calc-grading-note { color: var(--feature-muted); }
+html[data-theme] .calculus-feature-page.course-standard-page .calc-grading-note strong { color: var(--feature-ink); }
+@media (forced-colors: active), print {
+  html[data-theme] .calculus-feature-page.course-standard-page .calc-result-adaptive { background: Canvas; color: CanvasText; border-color: CanvasText; box-shadow: none; }
+  html[data-theme] .calculus-feature-page.course-standard-page .calc-result-adaptive::after { border-color: CanvasText; }
+  html[data-theme] .calculus-feature-page.course-standard-page .calc-result-drawing { display: none; }
+  html[data-theme] .calculus-feature-page.course-standard-page :is(.calc-final-score,.calc-result-top > span:first-child,.calc-result-confirmed,.math441-pending-scores) { color: CanvasText; }
+  html[data-theme] .calculus-feature-page.course-standard-page :is(.calc-exam-grid,.math441-pending-scores) { background: Canvas; border-color: CanvasText; box-shadow: none; }
+  html[data-theme] .calculus-feature-page.course-standard-page .calc-exam-grid > li { border-color: CanvasText; }
+  html[data-theme] .calculus-feature-page.course-standard-page :is(.calc-exam-grid h3,.calc-exam-score,.calc-exam-score > span,.calc-exam-score .egr120-project-score) { color: CanvasText; }
+}
