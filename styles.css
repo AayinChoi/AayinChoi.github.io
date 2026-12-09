@@ -5663,3 +5663,67 @@ html[data-theme] .calculus-feature-page.math345-course-page .calc-hero h1 > span
   .academic-page .academic-contact-name,
   .academic-page .academic-contact-links :is(a,button) { color: CanvasText; }
 }
+
+/* A compact typographic signature and the restored resume button. */
+.academic-page .academic-contact-name {
+  --contact-family-ink: #675c43;
+  --contact-family-sheen: linear-gradient(110deg,#1c2b57 0%,#646976 45%,#8b713b 100%);
+  display: inline-flex;
+  align-items: baseline;
+  justify-self: start;
+  gap: 0.18em;
+  letter-spacing: -0.04em;
+}
+.academic-page .academic-contact-name::before {
+  content: "";
+  align-self: center;
+  flex: 0 0 3px;
+  width: 3px;
+  height: 0.9em;
+  margin-right: 0.18em;
+  border-radius: 1px;
+  background: linear-gradient(180deg,#03539e,#c4b083);
+}
+.academic-page .academic-contact-given { font-weight: 500; }
+.academic-page .academic-contact-family { color: var(--contact-family-ink); font-weight: 750; }
+html[data-theme="dark"] .academic-page .academic-contact-name {
+  --contact-family-ink: #d6c8a9;
+  --contact-family-sheen: linear-gradient(110deg,#a2b6d0 0%,#eee4cf 47%,#c8b992 100%);
+}
+@supports ((background-clip: text) or (-webkit-background-clip: text)) {
+  .academic-page .academic-contact-family {
+    background-image: var(--contact-family-sheen);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+}
+.academic-page .academic-contact-links .academic-resume-button {
+  justify-content: center;
+  padding: 10px 16px;
+  border: 1px solid var(--navy-deep);
+  border-radius: 8px;
+  background: var(--navy-deep);
+  color: #fff;
+  font-weight: 650;
+  white-space: nowrap;
+}
+.academic-page .academic-contact-links .academic-resume-button:hover {
+  background: var(--navy-soft);
+  border-color: var(--navy-soft);
+  text-decoration: none;
+}
+html[data-theme="dark"] .academic-page .academic-contact-links .academic-resume-button {
+  background: #34373f;
+  border-color: #626670;
+  color: #f0eee5;
+}
+html[data-theme="dark"] .academic-page .academic-contact-links .academic-resume-button:hover {
+  background: #444850;
+  border-color: #838791;
+}
+@media (forced-colors: active), print {
+  .academic-page .academic-contact-name::before { display: none; }
+  .academic-page .academic-contact-family { color: CanvasText; background-image: none; -webkit-text-fill-color: currentColor; }
+  html[data-theme] .academic-page .academic-contact-links .academic-resume-button { border-color: CanvasText; background: Canvas; color: CanvasText; }
+}
