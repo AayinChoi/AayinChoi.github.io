@@ -5303,6 +5303,7 @@ html[data-theme] .academic-page :is(#upcoming-course-record,#upcoming-course-rec
   --masthead-name: #1c2b57;
   --masthead-sheen: linear-gradient(112deg, #1c2b57 4%, #03539e 42%, #1c2b57 76%, #93733b 100%);
   --masthead-secondary: #83652d;
+  --masthead-academic: #1c2b57;
   --masthead-outline: rgba(3,83,158,0.15);
   --masthead-grid: rgba(3,83,158,0.10);
   --masthead-route: rgba(150,114,45,0.17);
@@ -5311,7 +5312,7 @@ html[data-theme] .academic-page :is(#upcoming-course-record,#upcoming-course-rec
   position: relative;
   isolation: isolate;
   margin: 0 0 32px;
-  padding: clamp(34px,4.5vw,54px) 0 28px;
+  padding: clamp(28px,3.8vw,48px) 0 28px;
   border: 0;
   border-radius: 0;
   background: none;
@@ -5321,6 +5322,7 @@ html[data-theme="dark"] .academic-page .academic-page-masthead {
   --masthead-name: #d8c69a;
   --masthead-sheen: linear-gradient(110deg, #98abc6 0%, #e1c992 25%, #f3e2bc 44%, #c9b47f 68%, #7d9ac2 100%);
   --masthead-secondary: #c4b083;
+  --masthead-academic: #b7c6dc;
   --masthead-outline: rgba(105,145,193,0.22);
   --masthead-grid: rgba(83,125,179,0.12);
   --masthead-route: rgba(255,203,6,0.11);
@@ -5331,11 +5333,11 @@ html[data-theme="dark"] .academic-page .academic-page-masthead {
   content: "";
   position: absolute;
   z-index: -2;
-  inset: -24px;
+  inset: 0;
   background:
-    radial-gradient(ellipse at 81% 26%,var(--masthead-blue-glow),transparent 66%),
-    radial-gradient(ellipse at 90% 65%,var(--masthead-gold-glow),transparent 55%);
-  mask-image: linear-gradient(transparent, #000 20%, #000 73%, transparent);
+    radial-gradient(ellipse at 68% 26%,var(--masthead-blue-glow),transparent 66%),
+    radial-gradient(ellipse at 58% 65%,var(--masthead-gold-glow),transparent 55%);
+  mask-image: radial-gradient(ellipse closest-side at 50% 50%, #000 28%, transparent 100%);
   pointer-events: none;
 }
 .academic-page .academic-page-masthead::after {
@@ -5347,19 +5349,22 @@ html[data-theme="dark"] .academic-page .academic-page-masthead {
     linear-gradient(116deg, transparent 63.7%, var(--masthead-route) 63.8%, var(--masthead-route) 64%, transparent 64.1%),
     repeating-linear-gradient(0deg,transparent 0 31px,var(--masthead-grid) 31px 32px),
     repeating-linear-gradient(90deg,transparent 0 47px,var(--masthead-grid) 47px 48px);
-  mask-image: radial-gradient(ellipse at 90% 18%,#000 0%,transparent 73%);
+  mask-image: radial-gradient(ellipse closest-side at 60% 40%, #000 0%, transparent 100%);
   pointer-events: none;
 }
 .academic-page .academic-university-ghost {
   position: absolute;
   z-index: -1;
   top: 0;
-  right: 4px;
+  left: 50%;
+  width: max-content;
+  padding: 0.045em 0.09em;
+  transform: translateX(-50%);
   color: transparent;
   -webkit-text-stroke: 1.1px var(--masthead-outline);
   font-size: clamp(104px,20vw,250px);
   font-weight: 850;
-  line-height: 0.82;
+  line-height: 1.05;
   letter-spacing: -0.075em;
   white-space: nowrap;
   user-select: none;
@@ -5367,17 +5372,19 @@ html[data-theme="dark"] .academic-page .academic-page-masthead {
 }
 html[data-theme] .academic-page .academic-page-masthead .academic-institution-title {
   position: relative;
-  margin: 0 0 30px;
-  text-align: left;
+  margin: 0 0 24px;
+  text-align: center;
 }
 html[data-theme] .academic-page .academic-page-masthead .academic-institution-name {
   display: block;
   width: fit-content;
   max-width: 100%;
+  margin-inline: auto;
+  padding: 0.035em 0.11em 0.07em;
   color: var(--masthead-name);
   font-size: clamp(2.25rem,7.4vw,5.6rem);
   font-weight: 800;
-  line-height: 1.06;
+  line-height: 1.12;
   letter-spacing: -0.055em;
   text-transform: none;
   white-space: normal;
@@ -5400,29 +5407,34 @@ html[data-theme] .academic-page .academic-page-masthead .academic-institution-ty
 }
 .academic-page .academic-masthead-details {
   display: grid;
-  grid-template-columns: minmax(0,0.85fr) minmax(0,1.15fr);
-  align-items: end;
-  gap: 28px 40px;
+  grid-template-columns: minmax(0,1fr);
+  justify-items: center;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
 }
 .academic-page .academic-masthead-details .academic-heading-identity { min-width: 0; }
 .academic-page .academic-page-masthead h1 {
   margin: 0;
-  color: var(--ink);
-  font-size: clamp(1.625rem,3vw,2.25rem);
-  font-weight: 650;
-  line-height: 1.15;
+  color: var(--masthead-academic);
+  font-size: clamp(2rem,4.2vw,3.25rem);
+  font-weight: 700;
+  line-height: 1.12;
   letter-spacing: -0.045em;
+  text-align: center;
 }
-.academic-page .academic-page-masthead h1 span { color: var(--ink); }
+.academic-page .academic-page-masthead h1 span { color: var(--masthead-secondary); }
 .academic-page .academic-page-masthead .academic-heading-summary {
   min-width: 0;
   padding: 0;
   border: 0;
 }
 .academic-page .academic-page-masthead .academic-heading-summary > p {
-  max-width: 47ch;
+  max-width: 60ch;
+  margin-inline: auto;
   color: var(--muted);
 }
+.academic-page .academic-page-masthead .academic-heading-links { justify-content: center; margin-top: 6px; }
 html[data-theme] .academic-page .academic-page-masthead .academic-heading-links a {
   color: var(--ink);
   text-decoration-color: var(--masthead-secondary);
@@ -5434,7 +5446,7 @@ html[data-theme] .academic-page .academic-page-masthead .academic-heading-links 
 @media (max-width: 620px) {
   .academic-page .academic-page-masthead { margin-bottom: 26px; padding-block: 30px 20px; }
   html[data-theme] .academic-page .academic-page-masthead .academic-institution-title { margin-bottom: 24px; }
-  .academic-page .academic-university-ghost { top: 12px; right: 0; font-size: clamp(104px,28vw,170px); }
+  .academic-page .academic-university-ghost { top: 8px; left: 50%; font-size: clamp(96px,26vw,160px); }
   html[data-theme] .academic-page .academic-page-masthead .academic-institution-type { letter-spacing: 0.15em; }
 }
 @media (forced-colors: active), print {
@@ -5447,6 +5459,8 @@ html[data-theme] .academic-page .academic-page-masthead .academic-heading-links 
     -webkit-text-fill-color: currentColor;
   }
   html[data-theme] .academic-page .academic-page-masthead .academic-institution-type { color: CanvasText; }
+  .academic-page .academic-page-masthead h1,
+  .academic-page .academic-page-masthead h1 span { color: CanvasText; }
 }
 
 /* Ordinary course pages share the Calculus warm-black finish without gold accents. */
