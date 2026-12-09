@@ -5727,3 +5727,67 @@ html[data-theme="dark"] .academic-page .academic-contact-links .academic-resume-
   .academic-page .academic-contact-family { color: CanvasText; background-image: none; -webkit-text-fill-color: currentColor; }
   html[data-theme] .academic-page .academic-contact-links .academic-resume-button { border-color: CanvasText; background: Canvas; color: CanvasText; }
 }
+
+/* Light course records use the compact dark-mode result geometry and Calculus base palette. */
+@media screen and (forced-colors: none) {
+  html[data-theme="light"] .calculus-page .calc-result-adaptive {
+    justify-content: flex-start;
+    gap: 20px;
+    min-height: 0;
+    padding: 30px 32px 26px;
+  }
+  html[data-theme="light"] .calculus-page .calc-result-adaptive .calc-result-main {
+    margin: 0;
+    padding: 10px 0 6px;
+  }
+  html[data-theme="light"] .calculus-page .calc-result-adaptive .calc-result-confirmed {
+    padding-top: 15px;
+  }
+
+  html[data-theme="light"] .calculus-feature-page.course-standard-page {
+    --ink: #17191f;
+    --muted: #666970;
+    --feature-ink: #222c47;
+    --feature-muted: #5e6370;
+    color: var(--ink);
+  }
+  html[data-theme="light"] .calculus-feature-page.course-standard-page :is(.calc-hero h1,.calc-course-facts dd,.calc-section-heading h2,.course-overview h2,.calc-grading-note strong) {
+    color: var(--navy-deep);
+  }
+  html[data-theme="light"] .calculus-feature-page.course-standard-page .course-overview-description {
+    color: #4d515d;
+  }
+  html[data-theme="light"] .calculus-feature-page.course-standard-page .calc-examinations {
+    --egr-metal-ink: #d0d3dc;
+    --egr-metal-muted: #b8bbc6;
+    --egr-button-hover: rgba(214,216,222,0.045);
+  }
+  html[data-theme="light"] .calculus-feature-page.course-standard-page .calc-exam-grid {
+    background: linear-gradient(135deg, rgba(214,216,222,0.025), transparent 65%), #08080a;
+  }
+  html[data-theme="light"] .calculus-feature-page.course-standard-page .calc-exam-grid .calc-exam-score {
+    color: #d0d3dc;
+  }
+  html[data-theme="light"] .calculus-feature-page.course-standard-page .calc-exam-score > span {
+    color: #b8bbc6;
+  }
+  html[data-theme="light"] .calculus-feature-page.course-standard-page :is(.egr120-project-button,.egr101-project-button) {
+    --egr-metal-ink: #d0d3dc;
+    --egr-metal-muted: #b8bbc6;
+    --egr-frame: #6f707b;
+    background: transparent;
+  }
+  html[data-theme="light"] .calculus-feature-page.course-standard-page :is(.egr120-project-button,.egr101-project-button):hover {
+    background: var(--egr-button-hover);
+  }
+
+  @media (max-width: 620px) {
+    html[data-theme="light"] .calculus-page .calc-result-adaptive {
+      gap: 17px;
+      padding: 24px 24px 22px;
+    }
+    html[data-theme="light"] .calculus-page .calc-result-adaptive .calc-result-main {
+      padding: 8px 0 5px;
+    }
+  }
+}
