@@ -5135,12 +5135,12 @@ html[data-theme] .academic-page .academic-highlights :is(#calculus-record,#calcu
 }
 
 /* Course / project pairs keep the approved card surfaces and share a small type label. */
-.academic-page :is(#project-highlights,#aerospace-highlights) .academic-pair-cell {
+.academic-page :is(#project-highlights,#aerospace-highlights,#course-highlights) .academic-pair-cell {
   display: flex;
   flex-direction: column;
   gap: 10px;
 }
-.academic-page :is(#project-highlights,#aerospace-highlights) .academic-pair-cell > .profile-records {
+.academic-page :is(#project-highlights,#aerospace-highlights,#course-highlights) .academic-pair-cell > .profile-records {
   flex: 1;
   height: auto;
 }
