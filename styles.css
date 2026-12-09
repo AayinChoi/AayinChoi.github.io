@@ -5211,3 +5211,32 @@ html[data-theme] .academic-page :is(#upcoming-course-record,#upcoming-course-rec
 @media (forced-colors: active), print {
   .academic-page #aerospace-highlights .academic-project-frame { border-color: CanvasText; }
 }
+
+/* Temporary compact AERO disclosure; native details keeps keyboard and no-script access. */
+.academic-page #aerospace-highlights .academic-aero-disclosure > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+  list-style: none;
+  cursor: pointer;
+}
+.academic-page #aerospace-highlights .academic-aero-disclosure > summary::-webkit-details-marker { display: none; }
+.academic-page #aerospace-highlights .academic-aero-disclosure .academic-subject-heading {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.academic-page #aerospace-highlights .aero-disclosure-indicator {
+  flex: 0 0 8px;
+  width: 8px;
+  height: 8px;
+  margin-right: 4px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg);
+}
+.academic-page #aerospace-highlights details[open] .aero-disclosure-indicator { transform: rotate(225deg); }
+.academic-page #aerospace-highlights .academic-aero-disclosure .academic-plan-note { margin-top: 16px; }
