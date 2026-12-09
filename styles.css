@@ -5791,3 +5791,20 @@ html[data-theme="dark"] .academic-page .academic-contact-links .academic-resume-
     }
   }
 }
+
+/* Light ordinary course typography follows Calculus, including its flat gold text accents. */
+@media screen and (forced-colors: none) {
+  html[data-theme="light"] .calculus-feature-page.course-standard-page {
+    --feature-gold: #8a6629;
+    --gold: #9b7600;
+  }
+  html[data-theme="light"] .calculus-feature-page.course-standard-page .calc-hero h1 > span {
+    color: var(--gold);
+  }
+  html[data-theme="light"] .calculus-feature-page.course-standard-page .calc-result-adaptive {
+    --panel-score: #e5d0a0;
+  }
+  html[data-theme="light"] .calculus-feature-page.course-standard-page .calc-grading-note {
+    color: var(--muted);
+  }
+}
