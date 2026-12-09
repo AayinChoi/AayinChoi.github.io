@@ -4666,6 +4666,16 @@ html[data-theme] :is(.egr120-course-page,.egr101-course-page) .calc-exam-grid > 
   html[data-theme] :is(.egr120-course-page,.egr101-course-page) .calc-exam-score strong { font-size: clamp(1.5rem,calc(10vw - 8px),2rem); }
   html[data-theme] :is(.egr120-course-page,.egr101-course-page) .calc-exam-score > span { font-size: clamp(0.8125rem,calc(1vw + 10px),0.875rem); }
 }
+/* EGR 101 uses the Calculus score scale; longer EGR 120 totals retain their fitted size. */
+html[data-theme] .egr101-course-page .calc-exam-score strong { font-size: clamp(2rem,3.2vw,2.75rem); }
+html[data-theme] .egr101-course-page .calc-exam-score > span { font-size: 1rem; }
+.egr101-course-page .calc-grading-note { max-width: none; }
+@media (min-width: 901px) {
+  html[data-theme] .egr101-course-page .calc-exam-score strong { font-size: clamp(1.5rem,calc(4vw - 12px),2.75rem); }
+}
+@media (max-width: 620px) {
+  html[data-theme] .egr101-course-page .calc-exam-score strong { font-size: 2.35rem; }
+}
 @media (prefers-reduced-motion: reduce) { :is(.egr120-course-page,.egr101-course-page) :is(.egr120-project-button,.egr101-project-button) { transition: none; } }
 @media (forced-colors: active), print {
   html[data-theme] :is(.egr120-course-page,.egr101-course-page) .calc-exam-grid { background: Canvas; border-color: CanvasText; box-shadow: none; }
