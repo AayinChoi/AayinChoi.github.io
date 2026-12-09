@@ -4872,24 +4872,24 @@ html[data-theme] .academic-page .academic-highlights :is(#calculus-record,#calcu
   }
 
   /* Ordinary: the latest restrained platinum treatment. */
-  html[data-theme] .academic-page .academic-highlights :is(#project-highlights,#course-highlights) :is(#egr120-course-record,#egr101-course-record) {
+  html[data-theme] .academic-page .academic-highlights :is(#project-highlights,#course-highlights) :is(#egr120-course-record,#egr101-course-record,#upcoming-course-record) {
     --smoke-rim: #6f707b;
     --smoke-border-rgb: 185,187,196;
     --smoke-detail-rgb: 185,187,196;
   }
-  html[data-theme] .academic-page .academic-highlights :is(#project-highlights,#course-highlights) :is(#egr120-course-record,#egr101-course-record)::before {
+  html[data-theme] .academic-page .academic-highlights :is(#project-highlights,#course-highlights) :is(#egr120-course-record,#egr101-course-record,#upcoming-course-record)::before {
     border-color: rgba(185,187,196,0.12);
   }
-  html[data-theme] .academic-page .academic-highlights :is(#project-highlights,#course-highlights) :is(#egr120-course-record,#egr101-course-record) .profile-milestone-score {
+  html[data-theme] .academic-page .academic-highlights :is(#project-highlights,#course-highlights) :is(#egr120-course-record,#egr101-course-record,#upcoming-course-record) .profile-milestone-score {
     background-image: none;
     color: #d0d3dc;
     -webkit-text-fill-color: currentColor;
     text-shadow: none;
   }
-  html[data-theme] .academic-page .academic-highlights :is(#project-highlights,#course-highlights) :is(#egr120-course-record,#egr101-course-record) .profile-milestone-score > span {
+  html[data-theme] .academic-page .academic-highlights :is(#project-highlights,#course-highlights) :is(#egr120-course-record,#egr101-course-record,#upcoming-course-record) .profile-milestone-score > span {
     color: #b8bbc6;
   }
-  html[data-theme] .academic-page .academic-highlights :is(#project-highlights,#course-highlights) :is(#egr120-course-record,#egr101-course-record) :is(.profile-milestone-context,.profile-course-meta) {
+  html[data-theme] .academic-page .academic-highlights :is(#project-highlights,#course-highlights) :is(#egr120-course-record,#egr101-course-record,#upcoming-course-record) :is(.profile-milestone-context,.profile-course-meta) {
     color: #c9cbd3;
   }
 
@@ -5160,4 +5160,12 @@ html[data-theme] .academic-page .academic-highlights :is(#calculus-record,#calcu
 }
 @media (forced-colors: active), print {
   .academic-page .academic-card-type { border-color: CanvasText; color: CanvasText; background: Canvas; }
+}
+
+/* Upcoming course: retain the ordinary card and fit its text-only result. */
+html[data-theme] .academic-page #upcoming-course-record .profile-milestone-score {
+  font-size: clamp(1.375rem,3.5vw,2rem);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.025em;
 }
