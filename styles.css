@@ -5600,3 +5600,66 @@ html[data-theme] .calculus-feature-page.math345-course-page .calc-hero h1 {
 }
 html[data-theme] .calculus-feature-page.math345-course-page .calc-hero h1 > span { display: inline; }
 .math345-course-page .calc-hero-copy .calc-achievement { margin-top: 0; }
+
+/* Academic Profile keeps only a compact name and contact row above the records. */
+.academic-page .academic-contact-strip {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto;
+  align-items: center;
+  column-gap: 24px;
+  margin-top: 14px;
+  padding-block: 8px 12px;
+  border-bottom: 1px solid var(--line);
+}
+.academic-page .academic-contact-name {
+  min-width: 0;
+  margin: 0;
+  color: var(--ink);
+  font-size: clamp(1.35rem,2.3vw,1.75rem);
+  font-weight: 650;
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+}
+.academic-page .academic-contact-links {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 0 22px;
+  min-width: 0;
+}
+.academic-page .academic-contact-links :is(a,button) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 550;
+  line-height: 1.4;
+  text-decoration: none;
+  cursor: pointer;
+}
+.academic-page .academic-contact-links :is(a,button):hover { text-decoration: underline; text-underline-offset: 4px; }
+.academic-page .academic-contact-links :is(a,button):focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+.academic-page .academic-contact-strip > .email-contact {
+  grid-column: 1 / -1;
+  justify-self: end;
+  width: min(100%,390px);
+  margin-top: 2px;
+}
+@media (max-width: 480px) {
+  .academic-page .academic-contact-strip { grid-template-columns: minmax(0,1fr); row-gap: 2px; }
+  .academic-page .academic-contact-links { justify-content: flex-start; }
+  .academic-page .academic-contact-strip > .email-contact { justify-self: start; }
+}
+@media (forced-colors: active), print {
+  .academic-page .academic-contact-strip { border-color: CanvasText; }
+  .academic-page .academic-contact-name,
+  .academic-page .academic-contact-links :is(a,button) { color: CanvasText; }
+}
