@@ -5400,56 +5400,53 @@ html[data-theme] .academic-page .academic-page-masthead .academic-institution-na
   }
 }
 html[data-theme] .academic-page .academic-page-masthead .academic-institution-type {
-  margin-top: 12px;
+  margin-top: 0;
+  margin-inline-start: calc(var(--masthead-identity-start) - var(--masthead-inset));
   color: var(--masthead-secondary);
-  font-size: clamp(0.6875rem,1.2vw,0.9375rem);
-  font-weight: 550;
-  line-height: 1.5;
-  letter-spacing: 0.22em;
+  font-size: clamp(1rem,2.3vw,1.75rem);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: 0.055em;
+  text-transform: none;
 }
 .academic-page .academic-masthead-details {
-  display: grid;
-  grid-template-columns: repeat(2,minmax(0,1fr));
-  align-items: center;
-  gap: 28px 40px;
-  margin-inline: var(--masthead-inset);
+  display: block;
+  margin: 0;
   text-align: left;
 }
-.academic-page .academic-masthead-details .academic-heading-identity { min-width: 0; }
 .academic-page .academic-page-masthead h1 {
+  display: flex;
+  align-items: center;
+  gap: 0.22em;
+  width: 100%;
   margin: 0;
+  padding-inline: 0.04em;
   color: var(--masthead-academic);
-  font-size: clamp(2rem,4.2vw,3.25rem);
-  font-weight: 700;
-  line-height: 1.12;
-  letter-spacing: -0.045em;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2rem,4.7vw,3.75rem);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
   text-align: left;
 }
 .academic-page .academic-page-masthead h1 span { color: var(--masthead-secondary); }
-.academic-page .academic-page-masthead .academic-heading-summary {
+.academic-page .academic-page-masthead h1::after {
+  content: "";
+  flex: 1;
   min-width: 0;
-  padding: 0;
-  border: 0;
-}
-.academic-page .academic-page-masthead .academic-heading-summary > p {
-  max-width: 47ch;
-  margin-inline: 0;
-  color: var(--muted);
-}
-.academic-page .academic-page-masthead .academic-heading-links { justify-content: flex-start; margin-top: 6px; }
-html[data-theme] .academic-page .academic-page-masthead .academic-heading-links a {
-  color: var(--ink);
-  text-decoration-color: var(--masthead-secondary);
-}
-html[data-theme] .academic-page .academic-page-masthead .academic-heading-links a:hover { color: var(--masthead-secondary); }
-@media (max-width: 900px) {
-  .academic-page .academic-masthead-details { grid-template-columns: minmax(0,1fr); gap: 15px; }
+  height: 1px;
+  margin-left: 0.2em;
+  background: linear-gradient(90deg,var(--masthead-secondary),transparent);
+  opacity: 0.35;
 }
 @media (max-width: 620px) {
   .academic-page .academic-page-masthead { --masthead-inset: 8px; --masthead-identity-start: 34px; margin-bottom: 26px; padding-block: 30px 20px; }
   html[data-theme] .academic-page .academic-page-masthead .academic-institution-title { margin-bottom: 24px; }
   .academic-page .academic-university-ghost { top: 12px; right: auto; left: 50%; transform: translateX(-50%); font-size: clamp(104px,28vw,170px); }
-  html[data-theme] .academic-page .academic-page-masthead .academic-institution-type { letter-spacing: 0.15em; }
+  html[data-theme] .academic-page .academic-page-masthead .academic-institution-type { letter-spacing: 0.04em; }
+  .academic-page .academic-page-masthead h1 { font-size: clamp(1.875rem,7vw,2.625rem); }
+  .academic-page .academic-page-masthead h1::after { display: none; }
 }
 @media (forced-colors: active), print {
   .academic-page .academic-page-masthead::before,
@@ -5566,9 +5563,9 @@ html[data-theme] .calculus-feature-page.course-standard-page .calc-grading-note 
 }
 
 /* Fine-tune only the two masthead text starts; keep the approved header proportions. */
-.academic-page .academic-page-masthead :is(.academic-institution-name,h1) { transform: translateX(-42px); }
+.academic-page .academic-page-masthead :is(.academic-institution-name,.academic-institution-type) { transform: translateX(-42px); }
 @media (max-width: 620px) {
-  .academic-page .academic-page-masthead :is(.academic-institution-name,h1) { transform: translateX(-16px); }
+  .academic-page .academic-page-masthead :is(.academic-institution-name,.academic-institution-type) { transform: translateX(-16px); }
 }
 
 /* Differential Equations uses the full hero width for a large, single-line course title. */
