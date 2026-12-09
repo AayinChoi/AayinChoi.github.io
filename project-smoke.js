@@ -1,7 +1,7 @@
 /* Black Chrome project and Black Crystal course surfaces; static artwork. */
 (() => {
   'use strict';
-  const courseCards = new Set(document.querySelectorAll('.academic-page #course-highlights .profile-milestone-course'));
+  const courseCards = new Set(document.querySelectorAll('.academic-page .academic-highlights .profile-milestone-course'));
   const cards = [...document.querySelectorAll('.academic-page #project-highlights .profile-project-palette'), ...courseCards];
   if (!cards.length) return;
 

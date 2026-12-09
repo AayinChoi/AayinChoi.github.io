@@ -4554,7 +4554,7 @@ html[data-theme] .academic-page .profile-records > .profile-milestone.profile-co
 html[data-theme] .academic-page .profile-records > .profile-milestone.profile-course-standard :is(.profile-milestone-context, .profile-milestone-score > span, .profile-course-meta) { color: #c7ccdc; }
 
 /* EGR 120 shares the Calculus page structure and five-entry score layout, with its ordinary finish. */
-html[data-theme] .egr120-course-page {
+html[data-theme] :is(.egr120-course-page,.egr101-course-page) {
   --egr-ink: #222c47;
   --egr-muted: #5e6370;
   --egr-accent: #3d3f73;
@@ -4578,21 +4578,21 @@ html[data-theme] .egr120-course-page {
   --feature-rule: var(--egr-rim);
   color: var(--egr-ink);
 }
-html[data-theme="dark"] .egr120-course-page {
+html[data-theme="dark"] :is(.egr120-course-page,.egr101-course-page) {
   --egr-ink: #f0eee5;
   --egr-muted: #c7cbd8;
   --egr-accent: #c7cbd8;
   --egr-rim: #7e88a2;
 }
-html[data-theme] .egr120-course-page :is(.calc-hero h1,.calc-course-facts dd,.calc-section-heading h2,.calc-grading-note strong,.course-overview h2) { color: var(--egr-ink); }
+html[data-theme] :is(.egr120-course-page,.egr101-course-page) :is(.calc-hero h1,.calc-course-facts dd,.calc-section-heading h2,.calc-grading-note strong,.course-overview h2) { color: var(--egr-ink); }
 /* The longer course name retains its fitted headline; all other page geometry is shared. */
-html[data-theme] .egr120-course-page .calc-hero h1 { font-size: clamp(2.7rem,5.4vw,4.5rem); }
-html[data-theme] .egr120-course-page .calc-hero h1 > span { display: block; color: var(--egr-accent); }
-html[data-theme] .egr120-course-page .course-overview-description { color: var(--egr-muted); }
-html[data-theme] .egr120-course-page .theme-toggle { color: var(--egr-ink); }
-html[data-theme] .egr120-course-page .theme-toggle:hover { border-color: var(--egr-rim); background: rgba(184,194,221,0.12); }
-html[data-theme] .egr120-course-page :focus-visible { outline-color: var(--egr-accent); }
-html[data-theme] .egr120-course-page .calc-result-adaptive {
+html[data-theme] :is(.egr120-course-page,.egr101-course-page) .calc-hero h1 { font-size: clamp(2.7rem,5.4vw,4.5rem); }
+html[data-theme] :is(.egr120-course-page,.egr101-course-page) .calc-hero h1 > span { display: block; color: var(--egr-accent); }
+html[data-theme] :is(.egr120-course-page,.egr101-course-page) .course-overview-description { color: var(--egr-muted); }
+html[data-theme] :is(.egr120-course-page,.egr101-course-page) .theme-toggle { color: var(--egr-ink); }
+html[data-theme] :is(.egr120-course-page,.egr101-course-page) .theme-toggle:hover { border-color: var(--egr-rim); background: rgba(184,194,221,0.12); }
+html[data-theme] :is(.egr120-course-page,.egr101-course-page) :focus-visible { outline-color: var(--egr-accent); }
+html[data-theme] :is(.egr120-course-page,.egr101-course-page) .calc-result-adaptive {
   --panel-surface: radial-gradient(ellipse at 100% 0,rgba(184,194,221,0.08),transparent 60%),linear-gradient(145deg,var(--egr-panel-start),var(--egr-panel-end));
   --panel-ink: var(--egr-metal-ink);
   --panel-muted: var(--egr-metal-muted);
@@ -4603,10 +4603,10 @@ html[data-theme] .egr120-course-page .calc-result-adaptive {
   --panel-score: var(--panel-ink);
   --panel-score-shadow: none;
 }
-html[data-theme] .egr120-course-page .calc-final-score { color: var(--panel-score); }
-.egr120-course-page .egr120-overall-score { color: inherit; background-image: none; -webkit-text-fill-color: currentColor; text-shadow: none; font-weight: inherit; line-height: inherit; letter-spacing: inherit; }
+html[data-theme] :is(.egr120-course-page,.egr101-course-page) .calc-final-score { color: var(--panel-score); }
+:is(.egr120-course-page,.egr101-course-page) :is(.egr120-overall-score,.egr101-overall-score) { color: inherit; background-image: none; -webkit-text-fill-color: currentColor; text-shadow: none; font-weight: inherit; line-height: inherit; letter-spacing: inherit; }
 
-.egr120-course-page .calc-examinations {
+:is(.egr120-course-page,.egr101-course-page) .calc-examinations {
   --egr-cell: rgba(255,255,255,0.55);
   --egr-button: transparent;
   --egr-button-hover: rgba(61,63,115,0.045);
@@ -4615,7 +4615,7 @@ html[data-theme] .egr120-course-page .calc-final-score { color: var(--panel-scor
   --egr-metal-muted: #666970;
   --egr-metal-accent: #3d3f73;
 }
-html[data-theme="dark"] .egr120-course-page .calc-examinations {
+html[data-theme="dark"] :is(.egr120-course-page,.egr101-course-page) .calc-examinations {
   --egr-cell: var(--theme-surface);
   --egr-button-hover: var(--theme-surface-raised);
   --egr-grid-line: var(--line);
@@ -4624,56 +4624,56 @@ html[data-theme="dark"] .egr120-course-page .calc-examinations {
   --egr-metal-accent: #c7cbd8;
 }
 /* Column counts, padding, label spacing, borders and mobile rows come from .calc-exam-grid. */
-html[data-theme] .egr120-course-page .calc-exam-grid { background: var(--egr-cell); }
-html[data-theme] .egr120-course-page .calc-exam-grid > li { box-shadow: none; border-color: var(--egr-grid-line); }
-html[data-theme] .egr120-course-page :is(.calc-exam-grid h3,.calc-exam-score) { color: var(--egr-metal-ink); }
-html[data-theme] .egr120-course-page .calc-exam-score { gap: 6px; }
-html[data-theme] .egr120-course-page .calc-exam-score strong { font-size: clamp(1.5rem,2.5vw,2rem); }
-html[data-theme] .egr120-course-page .calc-exam-score > span { color: var(--egr-metal-muted); font-size: 0.875rem; }
-.egr120-course-page .egr120-score-note { margin: 12px 0 0; color: var(--egr-metal-muted); font-size: 0.8125rem; line-height: 1.5; }
-html[data-theme] .egr120-course-page .calc-exam-grid > .egr120-project-cell { padding: 0; }
-.egr120-course-page .egr120-project-button {
+html[data-theme] :is(.egr120-course-page,.egr101-course-page) .calc-exam-grid { background: var(--egr-cell); }
+html[data-theme] :is(.egr120-course-page,.egr101-course-page) .calc-exam-grid > li { box-shadow: none; border-color: var(--egr-grid-line); }
+html[data-theme] :is(.egr120-course-page,.egr101-course-page) :is(.calc-exam-grid h3,.calc-exam-score) { color: var(--egr-metal-ink); }
+html[data-theme] :is(.egr120-course-page,.egr101-course-page) .calc-exam-score { gap: 6px; }
+html[data-theme] :is(.egr120-course-page,.egr101-course-page) .calc-exam-score strong { font-size: clamp(1.5rem,2.5vw,2rem); }
+html[data-theme] :is(.egr120-course-page,.egr101-course-page) .calc-exam-score > span { color: var(--egr-metal-muted); font-size: 0.875rem; }
+:is(.egr120-course-page,.egr101-course-page) .egr120-score-note { margin: 12px 0 0; color: var(--egr-metal-muted); font-size: 0.8125rem; line-height: 1.5; }
+html[data-theme] :is(.egr120-course-page,.egr101-course-page) .calc-exam-grid > .egr120-project-cell { padding: 0; }
+:is(.egr120-course-page,.egr101-course-page) .egr120-project-button {
   position: relative; display: flex; flex-direction: column; align-items: stretch;
   width: 100%; height: 100%; min-height: 168px; padding: 24px 22px 20px;
   color: var(--egr-metal-ink); background: var(--egr-button); text-decoration: none;
   transition: background-color 160ms ease;
 }
-.egr120-course-page .egr120-project-button::after {
+:is(.egr120-course-page,.egr101-course-page) .egr120-project-button::after {
   content: ""; position: absolute; inset: 7px; pointer-events: none;
   border: 1px solid var(--egr-frame,#8c9daf); border-radius: 9px;
 }
-.egr120-course-page .egr120-project-button:hover { background: var(--egr-button-hover); }
-.egr120-course-page .egr120-project-button:hover::after,
-.egr120-course-page .egr120-project-button:focus-visible::after { border-color: #c7cbd8; }
-.egr120-course-page .egr120-project-button:focus-visible { outline: 3px solid var(--egr-accent); outline-offset: -5px; }
-.egr120-course-page .calc-exam-score .egr120-project-score { color: var(--egr-project-gold); background-image: none; -webkit-text-fill-color: currentColor; text-shadow: none; }
+:is(.egr120-course-page,.egr101-course-page) .egr120-project-button:hover { background: var(--egr-button-hover); }
+:is(.egr120-course-page,.egr101-course-page) .egr120-project-button:hover::after,
+:is(.egr120-course-page,.egr101-course-page) .egr120-project-button:focus-visible::after { border-color: #c7cbd8; }
+:is(.egr120-course-page,.egr101-course-page) .egr120-project-button:focus-visible { outline: 3px solid var(--egr-accent); outline-offset: -5px; }
+:is(.egr120-course-page,.egr101-course-page) .calc-exam-score .egr120-project-score { color: var(--egr-project-gold); background-image: none; -webkit-text-fill-color: currentColor; text-shadow: none; }
 
 @media (min-width: 901px) {
-  html[data-theme] .egr120-course-page .calc-exam-grid h3 { min-height: 2.8em; margin-bottom: 14px; }
+  html[data-theme] :is(.egr120-course-page,.egr101-course-page) .calc-exam-grid h3 { min-height: 2.8em; margin-bottom: 14px; }
 }
 @media (max-width: 900px) {
-  html[data-theme] .egr120-course-page .calc-hero h1 { font-size: clamp(3rem,8.2vw,4.75rem); }
-  html[data-theme] .egr120-course-page .calc-exam-score strong { font-size: 2rem; }
-  .egr120-course-page .egr120-project-button { min-height: 160px; }
+  html[data-theme] :is(.egr120-course-page,.egr101-course-page) .calc-hero h1 { font-size: clamp(3rem,8.2vw,4.75rem); }
+  html[data-theme] :is(.egr120-course-page,.egr101-course-page) .calc-exam-score strong { font-size: 2rem; }
+  :is(.egr120-course-page,.egr101-course-page) .egr120-project-button { min-height: 160px; }
 }
 @media (max-width: 620px) {
-  html[data-theme] .egr120-course-page .calc-hero h1 { font-size: clamp(2.05rem,8.2vw,3.4rem); }
-  .egr120-course-page .egr120-score-note { grid-column: 1 / -1; margin: -2px 0 0; }
-  .egr120-course-page .egr120-project-button {
+  html[data-theme] :is(.egr120-course-page,.egr101-course-page) .calc-hero h1 { font-size: clamp(2.05rem,8.2vw,3.4rem); }
+  :is(.egr120-course-page,.egr101-course-page) .egr120-score-note { grid-column: 1 / -1; margin: -2px 0 0; }
+  :is(.egr120-course-page,.egr101-course-page) .egr120-project-button {
     display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 10px 14px; align-items: center;
     min-height: 98px; padding: 20px 24px;
   }
-  html[data-theme] .egr120-course-page .calc-exam-score strong { font-size: clamp(1.5rem,calc(10vw - 8px),2rem); }
-  html[data-theme] .egr120-course-page .calc-exam-score > span { font-size: clamp(0.8125rem,calc(1vw + 10px),0.875rem); }
+  html[data-theme] :is(.egr120-course-page,.egr101-course-page) .calc-exam-score strong { font-size: clamp(1.5rem,calc(10vw - 8px),2rem); }
+  html[data-theme] :is(.egr120-course-page,.egr101-course-page) .calc-exam-score > span { font-size: clamp(0.8125rem,calc(1vw + 10px),0.875rem); }
 }
-@media (prefers-reduced-motion: reduce) { .egr120-course-page .egr120-project-button { transition: none; } }
+@media (prefers-reduced-motion: reduce) { :is(.egr120-course-page,.egr101-course-page) .egr120-project-button { transition: none; } }
 @media (forced-colors: active), print {
-  html[data-theme] .egr120-course-page .calc-exam-grid { background: Canvas; border-color: CanvasText; box-shadow: none; }
-  html[data-theme] .egr120-course-page .calc-exam-grid > li { border-color: CanvasText; }
-  .egr120-course-page .egr120-project-button { background: Canvas; color: CanvasText; }
-  .egr120-course-page .egr120-project-button::after { border-color: CanvasText; }
-  html[data-theme] .egr120-course-page :is(.calc-exam-grid h3,.calc-exam-score,.calc-exam-score > span,.egr120-score-note,.egr120-overall-score) { color: CanvasText; }
-  .egr120-course-page .calc-exam-score .egr120-project-score { color: CanvasText; }
+  html[data-theme] :is(.egr120-course-page,.egr101-course-page) .calc-exam-grid { background: Canvas; border-color: CanvasText; box-shadow: none; }
+  html[data-theme] :is(.egr120-course-page,.egr101-course-page) .calc-exam-grid > li { border-color: CanvasText; }
+  :is(.egr120-course-page,.egr101-course-page) .egr120-project-button { background: Canvas; color: CanvasText; }
+  :is(.egr120-course-page,.egr101-course-page) .egr120-project-button::after { border-color: CanvasText; }
+  html[data-theme] :is(.egr120-course-page,.egr101-course-page) :is(.calc-exam-grid h3,.calc-exam-score,.calc-exam-score > span,.egr120-score-note,:is(.egr120-overall-score,.egr101-overall-score)) { color: CanvasText; }
+  :is(.egr120-course-page,.egr101-course-page) .calc-exam-score .egr120-project-score { color: CanvasText; }
 }
 
 @media (forced-colors: active), print {
@@ -4852,34 +4852,34 @@ html[data-theme] .academic-page .academic-highlights :is(#calculus-record,#calcu
 
 /* Black Crystal: refined platinum ordinary face, original first-place face with gold edges. */
 @media screen and (forced-colors: none) {
-  html[data-theme] .academic-page .academic-highlights #course-highlights .profile-smoke-card.profile-milestone-course {
+  html[data-theme] .academic-page .academic-highlights .profile-smoke-card.profile-milestone-course {
     --course-crystal-base: linear-gradient(135deg, #08080a 0%, #08080a 76%, #111114 100%);
     --smoke-surface: var(--course-crystal-art, linear-gradient(transparent, transparent)), var(--course-crystal-base);
   }
-  html[data-theme] .academic-page .academic-highlights #course-highlights .profile-smoke-card.profile-milestone-course::after,
-  html[data-theme] .academic-page .academic-highlights #course-highlights .profile-smoke-card.profile-milestone-course > .profile-smoke-motif {
+  html[data-theme] .academic-page .academic-highlights .profile-smoke-card.profile-milestone-course::after,
+  html[data-theme] .academic-page .academic-highlights .profile-smoke-card.profile-milestone-course > .profile-smoke-motif {
     display: none;
   }
 
   /* Ordinary: the latest restrained platinum treatment. */
-  html[data-theme] .academic-page .academic-highlights #course-highlights #egr120-course-record {
+  html[data-theme] .academic-page .academic-highlights :is(#egr120-course-record,#egr101-course-record) {
     --smoke-rim: #6f707b;
     --smoke-border-rgb: 185,187,196;
     --smoke-detail-rgb: 185,187,196;
   }
-  html[data-theme] .academic-page .academic-highlights #course-highlights #egr120-course-record::before {
+  html[data-theme] .academic-page .academic-highlights :is(#egr120-course-record,#egr101-course-record)::before {
     border-color: rgba(185,187,196,0.12);
   }
-  html[data-theme] .academic-page .academic-highlights #course-highlights #egr120-course-record .profile-milestone-score {
+  html[data-theme] .academic-page .academic-highlights :is(#egr120-course-record,#egr101-course-record) .profile-milestone-score {
     background-image: none;
     color: #d0d3dc;
     -webkit-text-fill-color: currentColor;
     text-shadow: none;
   }
-  html[data-theme] .academic-page .academic-highlights #course-highlights #egr120-course-record .profile-milestone-score > span {
+  html[data-theme] .academic-page .academic-highlights :is(#egr120-course-record,#egr101-course-record) .profile-milestone-score > span {
     color: #b8bbc6;
   }
-  html[data-theme] .academic-page .academic-highlights #course-highlights #egr120-course-record :is(.profile-milestone-context,.profile-course-meta) {
+  html[data-theme] .academic-page .academic-highlights :is(#egr120-course-record,#egr101-course-record) :is(.profile-milestone-context,.profile-course-meta) {
     color: #c9cbd3;
   }
 
@@ -4924,13 +4924,13 @@ html[data-theme] .academic-page .academic-highlights :is(#calculus-record,#calcu
 
 /* Completed Calculus course material; existing layout, typography and content are retained. */
 @media screen and (forced-colors: none) {
-  html[data-theme] .calculus-feature-page:not(.egr120-course-page) {
+  html[data-theme] .calculus-feature-page:not(:is(.egr120-course-page,.egr101-course-page)) {
     --calc-crystal-base: linear-gradient(135deg, #08080a 0%, #08080a 76%, #111114 100%);
     --calc-crystal-sheen: linear-gradient(115deg, #d6bf87 14%, #fff0c8 43%, #d6bf87 70%);
     --calc-crystal-art: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22480%22%20height%3D%22280%22%20viewBox%3D%220%200%20480%20280%22%20preserveAspectRatio%3D%22none%22%20shape-rendering%3D%22geometricPrecision%22%20color-interpolation%3D%22sRGB%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22face-a%22%20gradientUnits%3D%22userSpaceOnUse%22%20x1%3D%22260%22%20y1%3D%220%22%20x2%3D%22480%22%20y2%3D%22240%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23e3dccf%22%20stop-opacity%3D%220.0196%22%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220.6%22%20stop-color%3D%22%23e3dccf%22%20stop-opacity%3D%220.196%22%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23000%22%20stop-opacity%3D%220.5%22%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22face-b%22%20gradientUnits%3D%22userSpaceOnUse%22%20x1%3D%22250%22%20y1%3D%220%22%20x2%3D%22380%22%20y2%3D%22280%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23000%22%20stop-opacity%3D%220.7%22%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220.55%22%20stop-color%3D%22%23dec99c%22%20stop-opacity%3D%220.11%22%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23000%22%20stop-opacity%3D%220.15%22%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22face-c%22%20gradientUnits%3D%22userSpaceOnUse%22%20x1%3D%22220%22%20y1%3D%2240%22%20x2%3D%22350%22%20y2%3D%22250%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23000%22%20stop-opacity%3D%220.2%22%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23e3dccf%22%20stop-opacity%3D%220.0686%22%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22edge-fade%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220.35%22%20stop-color%3D%22%23fff%22%20stop-opacity%3D%220%22%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220.72%22%20stop-color%3D%22%23fff%22%20stop-opacity%3D%220.7%22%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23fff%22%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3Cmask%20id%3D%22right-light%22%20maskUnits%3D%22userSpaceOnUse%22%20x%3D%220%22%20y%3D%220%22%20width%3D%22480%22%20height%3D%22280%22%20style%3D%22mask-type%3Aluminance%22%3E%0A%20%20%20%20%20%20%3Crect%20width%3D%22480%22%20height%3D%22280%22%20fill%3D%22url%28%23edge-fade%29%22%2F%3E%0A%20%20%20%20%3C%2Fmask%3E%0A%20%20%3C%2Fdefs%3E%0A%20%20%3Cg%20mask%3D%22url%28%23right-light%29%22%3E%0A%20%20%20%20%3Cpath%20d%3D%22M252%200%20L480%200%20L480%20280%20Z%22%20fill%3D%22url%28%23face-a%29%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M252%200%20L480%20280%20L348%20280%20Z%22%20fill%3D%22url%28%23face-b%29%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M252%200%20L348%20280%20L195%20280%20Z%22%20fill%3D%22url%28%23face-c%29%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M252%200%20L348%20280%22%20fill%3D%22none%22%20stroke%3D%22%23dec99c%22%20stroke-opacity%3D%220.32%22%20stroke-width%3D%220.8%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M252%200%20L480%20280%22%20fill%3D%22none%22%20stroke%3D%22%23e3dccf%22%20stroke-opacity%3D%220.1666%22%20stroke-width%3D%220.8%22%2F%3E%0A%20%20%3C%2Fg%3E%0A%3C%2Fsvg%3E%0A") center / 100% 100% no-repeat;
   }
 
-  html[data-theme="dark"] .calculus-feature-page:not(.egr120-course-page) {
+  html[data-theme="dark"] .calculus-feature-page:not(:is(.egr120-course-page,.egr101-course-page)) {
     --paper: #101114;
     --ink: #f1eee8;
     --muted: #bcb6aa;
@@ -4945,7 +4945,7 @@ html[data-theme] .academic-page .academic-highlights :is(#calculus-record,#calcu
     background: radial-gradient(ellipse at 85% 0, rgba(227,220,207,0.025), transparent 36rem), #101114;
   }
 
-  html[data-theme] .calculus-feature-page:not(.egr120-course-page) .calc-result-adaptive {
+  html[data-theme] .calculus-feature-page:not(:is(.egr120-course-page,.egr101-course-page)) .calc-result-adaptive {
     --panel-surface: var(--calc-crystal-art), var(--calc-crystal-base);
     --panel-ink: #f5eee1;
     --panel-muted: #c5beaf;
@@ -4958,36 +4958,36 @@ html[data-theme] .academic-page .academic-highlights :is(#calculus-record,#calcu
     --panel-score-shadow: 0 1px 2px rgba(0,0,0,0.16);
     box-shadow: 0 16px 36px rgba(0,0,0,0.16), inset 0 1px 0 rgba(227,220,207,0.06);
   }
-  html[data-theme] .calculus-feature-page:not(.egr120-course-page) .calc-result-drawing { opacity: 0.085; }
-  html[data-theme] .calculus-feature-page:not(.egr120-course-page) .calc-result-guide { opacity: 0.5; }
+  html[data-theme] .calculus-feature-page:not(:is(.egr120-course-page,.egr101-course-page)) .calc-result-drawing { opacity: 0.085; }
+  html[data-theme] .calculus-feature-page:not(:is(.egr120-course-page,.egr101-course-page)) .calc-result-guide { opacity: 0.5; }
 
-  html[data-theme] .calculus-feature-page:not(.egr120-course-page) .calc-exam-grid {
+  html[data-theme] .calculus-feature-page:not(:is(.egr120-course-page,.egr101-course-page)) .calc-exam-grid {
     border-color: #6f707b;
     background: linear-gradient(135deg, rgba(214,216,222,0.025), transparent 65%), #08080a;
     box-shadow: 0 14px 32px rgba(0,0,0,0.12), inset 0 1px 0 rgba(214,216,222,0.04);
   }
-  html[data-theme] .calculus-feature-page:not(.egr120-course-page) .calc-exam-grid > li { border-color: rgba(185,187,196,0.16); }
-  html[data-theme] .calculus-feature-page:not(.egr120-course-page) .calc-exam-grid h3 { color: #dedad3; }
-  html[data-theme] .calculus-feature-page:not(.egr120-course-page) .calc-exam-score { color: #d0d3dc; }
-  html[data-theme] .calculus-feature-page:not(.egr120-course-page) .calc-exam-score > span { color: #b8bbc6; }
-  html[data-theme] .calculus-feature-page:not(.egr120-course-page) .calc-exam-distinction { color: #ddc99d; }
-  html[data-theme] .calculus-feature-page:not(.egr120-course-page) .calc-exam-grid > li:nth-child(2),
-  html[data-theme] .calculus-feature-page:not(.egr120-course-page) .calc-exam-grid > li:nth-child(3) {
+  html[data-theme] .calculus-feature-page:not(:is(.egr120-course-page,.egr101-course-page)) .calc-exam-grid > li { border-color: rgba(185,187,196,0.16); }
+  html[data-theme] .calculus-feature-page:not(:is(.egr120-course-page,.egr101-course-page)) .calc-exam-grid h3 { color: #dedad3; }
+  html[data-theme] .calculus-feature-page:not(:is(.egr120-course-page,.egr101-course-page)) .calc-exam-score { color: #d0d3dc; }
+  html[data-theme] .calculus-feature-page:not(:is(.egr120-course-page,.egr101-course-page)) .calc-exam-score > span { color: #b8bbc6; }
+  html[data-theme] .calculus-feature-page:not(:is(.egr120-course-page,.egr101-course-page)) .calc-exam-distinction { color: #ddc99d; }
+  html[data-theme] .calculus-feature-page:not(:is(.egr120-course-page,.egr101-course-page)) .calc-exam-grid > li:nth-child(2),
+  html[data-theme] .calculus-feature-page:not(:is(.egr120-course-page,.egr101-course-page)) .calc-exam-grid > li:nth-child(3) {
     box-shadow: inset 0 3px 0 rgba(193,170,115,0.55);
   }
-  html[data-theme] .calculus-feature-page:not(.egr120-course-page) .calc-exam-grid > .calc-exam-final {
+  html[data-theme] .calculus-feature-page:not(:is(.egr120-course-page,.egr101-course-page)) .calc-exam-grid > .calc-exam-final {
     background: var(--calc-crystal-art), var(--calc-crystal-base);
     box-shadow: inset 0 3px 0 #c1aa73;
   }
-  html[data-theme] .calculus-feature-page:not(.egr120-course-page) .calc-exam-final .calc-exam-score strong {
+  html[data-theme] .calculus-feature-page:not(:is(.egr120-course-page,.egr101-course-page)) .calc-exam-final .calc-exam-score strong {
     --score-gold-sheen: var(--calc-crystal-sheen);
     --score-gold-shadow: 0 1px 2px rgba(0,0,0,0.16);
     color: #e5d0a0;
   }
 
   @media (max-width: 620px) {
-    html[data-theme] .calculus-feature-page:not(.egr120-course-page) .calc-exam-grid > li:nth-child(2),
-    html[data-theme] .calculus-feature-page:not(.egr120-course-page) .calc-exam-grid > li:nth-child(3) {
+    html[data-theme] .calculus-feature-page:not(:is(.egr120-course-page,.egr101-course-page)) .calc-exam-grid > li:nth-child(2),
+    html[data-theme] .calculus-feature-page:not(:is(.egr120-course-page,.egr101-course-page)) .calc-exam-grid > li:nth-child(3) {
       box-shadow: inset 3px 0 0 rgba(193,170,115,0.55);
     }
   }
@@ -4995,17 +4995,17 @@ html[data-theme] .academic-page .academic-highlights :is(#calculus-record,#calcu
 
 /* EGR 120 keeps its basic page treatment; project score 198 uses flat champagne gold. */
 @media screen and (forced-colors: none) {
-  html[data-theme] .egr120-course-page .calc-examinations {
+  html[data-theme] :is(.egr120-course-page,.egr101-course-page) .calc-examinations {
     --egr-project-gold: #e5d0a0;
     --egr-project-sheen: none;
   }
-  html[data-theme] .egr120-course-page .egr120-project-score {
+  html[data-theme] :is(.egr120-course-page,.egr101-course-page) .egr120-project-score {
     background-image: none;
     -webkit-text-fill-color: currentColor;
     text-shadow: none;
   }
   /* The existing project link provides a dark backing for the pale gold in light mode. */
-  html[data-theme="light"] .egr120-course-page .egr120-project-button {
+  html[data-theme="light"] :is(.egr120-course-page,.egr101-course-page) .egr120-project-button {
     --egr-metal-ink: #f0eee5;
     --egr-metal-muted: #c7cbd8;
     --egr-metal-accent: #c7cbd8;
@@ -5014,7 +5014,7 @@ html[data-theme] .academic-page .academic-highlights :is(#calculus-record,#calcu
     --egr-grid-line: rgba(207,214,235,0.18);
     background: #1c202b;
   }
-  html[data-theme="light"] .egr120-course-page .egr120-project-button:hover { background: #232835; }
+  html[data-theme="light"] :is(.egr120-course-page,.egr101-course-page) .egr120-project-button:hover { background: #232835; }
 }
 
 
@@ -5090,7 +5090,7 @@ html[data-theme] .academic-page .academic-highlights :is(#calculus-record,#calcu
 }
 .calculus-feature-page .calc-exam-bonus-badge strong { font-weight: 650; }
 @media screen and (forced-colors: none) {
-  html[data-theme] .calculus-feature-page:not(.egr120-course-page) .calc-exam-bonus-badge {
+  html[data-theme] .calculus-feature-page:not(:is(.egr120-course-page,.egr101-course-page)) .calc-exam-bonus-badge {
     border-color: #65616a;
     background: #222126;
     color: #e3dfd6;
@@ -5122,4 +5122,32 @@ html[data-theme] .academic-page .academic-highlights :is(#calculus-record,#calcu
     justify-self: start;
     margin-top: -2px;
   }
+}
+
+/* Course / project pairs keep the approved card surfaces and share a small type label. */
+.academic-page #project-highlights .academic-pair-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.academic-page #project-highlights .academic-pair-cell > .profile-records {
+  flex: 1;
+  height: auto;
+}
+.academic-page .academic-card-type {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  margin: 0;
+  padding: 3px 9px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  color: var(--ink);
+  background: color-mix(in srgb, var(--ink) 3%, var(--paper));
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+@media (forced-colors: active), print {
+  .academic-page .academic-card-type { border-color: CanvasText; color: CanvasText; background: Canvas; }
 }
