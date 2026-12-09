@@ -4854,7 +4854,7 @@ html[data-theme] .academic-page .academic-highlights :is(#calculus-record,#calcu
 
 /* Selected Black Chrome project faces in both themes; card geometry stays unchanged. */
 @media screen and (forced-colors: none) {
-  html[data-theme] .academic-page .academic-highlights #project-highlights .profile-smoke-card.profile-project-palette {
+  html[data-theme] .academic-page .academic-highlights :is(#project-highlights,#aerospace-highlights) .profile-smoke-card.profile-project-palette {
     --smoke-surface: var(--project-smoke-surface, #141416);
     --project-palette-muted: #d4d8db;
   }
@@ -4862,34 +4862,34 @@ html[data-theme] .academic-page .academic-highlights :is(#calculus-record,#calcu
 
 /* Black Crystal: refined platinum ordinary face, original first-place face with gold edges. */
 @media screen and (forced-colors: none) {
-  html[data-theme] .academic-page .academic-highlights :is(#project-highlights,#course-highlights) .profile-smoke-card.profile-milestone-course {
+  html[data-theme] .academic-page .academic-highlights :is(#project-highlights,#course-highlights,#aerospace-highlights) .profile-smoke-card.profile-milestone-course {
     --course-crystal-base: linear-gradient(135deg, #08080a 0%, #08080a 76%, #111114 100%);
     --smoke-surface: var(--course-crystal-art, linear-gradient(transparent, transparent)), var(--course-crystal-base);
   }
-  html[data-theme] .academic-page .academic-highlights :is(#project-highlights,#course-highlights) .profile-smoke-card.profile-milestone-course::after,
-  html[data-theme] .academic-page .academic-highlights :is(#project-highlights,#course-highlights) .profile-smoke-card.profile-milestone-course > .profile-smoke-motif {
+  html[data-theme] .academic-page .academic-highlights :is(#project-highlights,#course-highlights,#aerospace-highlights) .profile-smoke-card.profile-milestone-course::after,
+  html[data-theme] .academic-page .academic-highlights :is(#project-highlights,#course-highlights,#aerospace-highlights) .profile-smoke-card.profile-milestone-course > .profile-smoke-motif {
     display: none;
   }
 
   /* Ordinary: the latest restrained platinum treatment. */
-  html[data-theme] .academic-page .academic-highlights :is(#project-highlights,#course-highlights) :is(#egr120-course-record,#egr101-course-record,#upcoming-course-record,#upcoming-course-record-2) {
+  html[data-theme] .academic-page .academic-highlights :is(#project-highlights,#course-highlights,#aerospace-highlights) :is(#egr120-course-record,#egr101-course-record,#upcoming-course-record,#upcoming-course-record-2,.profile-planned-card.profile-milestone-course) {
     --smoke-rim: #6f707b;
     --smoke-border-rgb: 185,187,196;
     --smoke-detail-rgb: 185,187,196;
   }
-  html[data-theme] .academic-page .academic-highlights :is(#project-highlights,#course-highlights) :is(#egr120-course-record,#egr101-course-record,#upcoming-course-record,#upcoming-course-record-2)::before {
+  html[data-theme] .academic-page .academic-highlights :is(#project-highlights,#course-highlights,#aerospace-highlights) :is(#egr120-course-record,#egr101-course-record,#upcoming-course-record,#upcoming-course-record-2,.profile-planned-card.profile-milestone-course)::before {
     border-color: rgba(185,187,196,0.12);
   }
-  html[data-theme] .academic-page .academic-highlights :is(#project-highlights,#course-highlights) :is(#egr120-course-record,#egr101-course-record,#upcoming-course-record,#upcoming-course-record-2) .profile-milestone-score {
+  html[data-theme] .academic-page .academic-highlights :is(#project-highlights,#course-highlights,#aerospace-highlights) :is(#egr120-course-record,#egr101-course-record,#upcoming-course-record,#upcoming-course-record-2,.profile-planned-card.profile-milestone-course) .profile-milestone-score {
     background-image: none;
     color: #d0d3dc;
     -webkit-text-fill-color: currentColor;
     text-shadow: none;
   }
-  html[data-theme] .academic-page .academic-highlights :is(#project-highlights,#course-highlights) :is(#egr120-course-record,#egr101-course-record,#upcoming-course-record,#upcoming-course-record-2) .profile-milestone-score > span {
+  html[data-theme] .academic-page .academic-highlights :is(#project-highlights,#course-highlights,#aerospace-highlights) :is(#egr120-course-record,#egr101-course-record,#upcoming-course-record,#upcoming-course-record-2,.profile-planned-card.profile-milestone-course) .profile-milestone-score > span {
     color: #b8bbc6;
   }
-  html[data-theme] .academic-page .academic-highlights :is(#project-highlights,#course-highlights) :is(#egr120-course-record,#egr101-course-record,#upcoming-course-record,#upcoming-course-record-2) :is(.profile-milestone-context,.profile-course-meta) {
+  html[data-theme] .academic-page .academic-highlights :is(#project-highlights,#course-highlights,#aerospace-highlights) :is(#egr120-course-record,#egr101-course-record,#upcoming-course-record,#upcoming-course-record-2,.profile-planned-card.profile-milestone-course) :is(.profile-milestone-context,.profile-course-meta) {
     color: #c9cbd3;
   }
 
@@ -4926,8 +4926,8 @@ html[data-theme] .academic-page .academic-highlights :is(#calculus-record,#calcu
 
 /* Single Prism is part of the vector surface; hide the old overlapping project tapes. */
 @media screen and (forced-colors: none) {
-  html[data-theme] .academic-page .academic-highlights #project-highlights .profile-smoke-card.profile-project-palette::after,
-  html[data-theme] .academic-page .academic-highlights #project-highlights .profile-smoke-card.profile-project-palette > .profile-smoke-motif {
+  html[data-theme] .academic-page .academic-highlights :is(#project-highlights,#aerospace-highlights) .profile-smoke-card.profile-project-palette::after,
+  html[data-theme] .academic-page .academic-highlights :is(#project-highlights,#aerospace-highlights) .profile-smoke-card.profile-project-palette > .profile-smoke-motif {
     display: none;
   }
 }
@@ -5135,12 +5135,12 @@ html[data-theme] .academic-page .academic-highlights :is(#calculus-record,#calcu
 }
 
 /* Course / project pairs keep the approved card surfaces and share a small type label. */
-.academic-page #project-highlights .academic-pair-cell {
+.academic-page :is(#project-highlights,#aerospace-highlights) .academic-pair-cell {
   display: flex;
   flex-direction: column;
   gap: 10px;
 }
-.academic-page #project-highlights .academic-pair-cell > .profile-records {
+.academic-page :is(#project-highlights,#aerospace-highlights) .academic-pair-cell > .profile-records {
   flex: 1;
   height: auto;
 }
@@ -5168,4 +5168,46 @@ html[data-theme] .academic-page :is(#upcoming-course-record,#upcoming-course-rec
   font-weight: 700;
   line-height: 1.3;
   letter-spacing: 0.025em;
+}
+
+/* Planned AERO records: course / project pairs and an undecorated shared project frame. */
+.academic-page #aerospace-highlights .academic-plan-note {
+  margin: 0 0 16px;
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+.academic-page #aerospace-highlights .academic-aero-grid {
+  grid-template-areas:
+    "course314 project314"
+    "course416 project416"
+    "course420 capstone"
+    "course421 capstone";
+  grid-template-rows: repeat(4, minmax(0, 1fr));
+}
+.academic-page #aerospace-highlights .academic-aero-314-course { grid-area: course314; }
+.academic-page #aerospace-highlights .academic-aero-314-project { grid-area: project314; }
+.academic-page #aerospace-highlights .academic-aero-416-course { grid-area: course416; }
+.academic-page #aerospace-highlights .academic-aero-416-project { grid-area: project416; }
+.academic-page #aerospace-highlights .academic-aero-420-course { grid-area: course420; }
+.academic-page #aerospace-highlights .academic-aero-421-course { grid-area: course421; }
+.academic-page #aerospace-highlights .academic-aero-capstone { grid-area: capstone; }
+.academic-page #aerospace-highlights .academic-project-frame {
+  flex: 1;
+  min-width: 0;
+  min-height: 204px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+@media (max-width: 700px) {
+  .academic-page #aerospace-highlights .academic-aero-grid {
+    grid-template-areas: none;
+    grid-template-rows: none;
+  }
+  .academic-page #aerospace-highlights .academic-aero-grid > .academic-pair-cell {
+    grid-area: auto;
+  }
+}
+@media (forced-colors: active), print {
+  .academic-page #aerospace-highlights .academic-project-frame { border-color: CanvasText; }
 }

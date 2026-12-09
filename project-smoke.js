@@ -2,7 +2,7 @@
 (() => {
   'use strict';
   const courseCards = new Set(document.querySelectorAll('.academic-page .academic-highlights .profile-milestone-course'));
-  const cards = [...document.querySelectorAll('.academic-page #project-highlights .profile-project-palette'), ...courseCards];
+  const cards = [...document.querySelectorAll('.academic-page :is(#project-highlights,#aerospace-highlights) .profile-project-palette'), ...courseCards];
   if (!cards.length) return;
 
   const courseWidth = 480;
