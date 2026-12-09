@@ -5566,9 +5566,9 @@ html[data-theme] .calculus-feature-page.course-standard-page .calc-grading-note 
 }
 
 /* Fine-tune only the two masthead text starts; keep the approved header proportions. */
-.academic-page .academic-page-masthead :is(.academic-institution-name,h1) { transform: translateX(-24px); }
+.academic-page .academic-page-masthead :is(.academic-institution-name,h1) { transform: translateX(-36px); }
 @media (max-width: 620px) {
-  .academic-page .academic-page-masthead :is(.academic-institution-name,h1) { transform: translateX(-12px); }
+  .academic-page .academic-page-masthead :is(.academic-institution-name,h1) { transform: translateX(-14px); }
 }
 
 /* Differential Equations uses the full hero width for a large, single-line course title. */
@@ -5576,7 +5576,7 @@ html[data-theme] .calculus-feature-page.course-standard-page .calc-grading-note 
 .math345-course-page .calc-hero-heading { grid-column: 1 / -1; min-width: 0; }
 .math345-course-page .calc-hero-heading .eyebrow { margin: 0 0 20px; font-size: 0.875rem; letter-spacing: 0.08em; }
 html[data-theme] .calculus-feature-page.math345-course-page .calc-hero h1 {
-  font-size: calc(min(1180px, calc(100vw - 48px)) * 0.112);
+  font-size: clamp(1.75rem,7vw,6rem);
   font-weight: 700;
   line-height: 0.98;
   letter-spacing: -0.065em;
@@ -5584,6 +5584,3 @@ html[data-theme] .calculus-feature-page.math345-course-page .calc-hero h1 {
 }
 html[data-theme] .calculus-feature-page.math345-course-page .calc-hero h1 > span { display: inline; }
 .math345-course-page .calc-hero-copy .calc-achievement { margin-top: 0; }
-@media (max-width: 620px) {
-  html[data-theme] .calculus-feature-page.math345-course-page .calc-hero h1 { font-size: calc((100vw - 30px) * 0.112); }
-}
