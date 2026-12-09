@@ -5521,14 +5521,14 @@ html[data-theme] .calculus-feature-page.course-standard-page .calc-result-adapti
   box-shadow: 0 16px 36px rgba(0,0,0,0.16), inset 0 1px 0 rgba(227,220,207,0.06);
 }
 html[data-theme] .calculus-feature-page.course-standard-page .calc-final-score { color: var(--panel-score); }
-html[data-theme] .calculus-feature-page.course-standard-page .math441-score-placeholder {
+html[data-theme] .calculus-feature-page.course-standard-page :is(.math441-score-placeholder,.course-score-placeholder) {
   color: inherit;
   background-image: none;
   -webkit-text-fill-color: currentColor;
   text-shadow: none;
 }
 html[data-theme] .calculus-feature-page.course-standard-page .course-overview-description { color: var(--feature-muted); }
-html[data-theme] .calculus-feature-page.course-standard-page .math441-pending-scores {
+html[data-theme] .calculus-feature-page.course-standard-page :is(.math441-pending-scores,.course-pending-scores) {
   display: grid;
   grid-template-columns: minmax(0,1fr);
   place-items: center;
@@ -5559,8 +5559,19 @@ html[data-theme] .calculus-feature-page.course-standard-page .calc-grading-note 
   html[data-theme] .calculus-feature-page.course-standard-page .calc-result-adaptive { background: Canvas; color: CanvasText; border-color: CanvasText; box-shadow: none; }
   html[data-theme] .calculus-feature-page.course-standard-page .calc-result-adaptive::after { border-color: CanvasText; }
   html[data-theme] .calculus-feature-page.course-standard-page .calc-result-drawing { display: none; }
-  html[data-theme] .calculus-feature-page.course-standard-page :is(.calc-final-score,.calc-result-top > span:first-child,.calc-result-confirmed,.math441-pending-scores) { color: CanvasText; }
-  html[data-theme] .calculus-feature-page.course-standard-page :is(.calc-exam-grid,.math441-pending-scores) { background: Canvas; border-color: CanvasText; box-shadow: none; }
+  html[data-theme] .calculus-feature-page.course-standard-page :is(.calc-final-score,.calc-result-top > span:first-child,.calc-result-confirmed,.math441-pending-scores,.course-pending-scores) { color: CanvasText; }
+  html[data-theme] .calculus-feature-page.course-standard-page :is(.calc-exam-grid,.math441-pending-scores,.course-pending-scores) { background: Canvas; border-color: CanvasText; box-shadow: none; }
   html[data-theme] .calculus-feature-page.course-standard-page .calc-exam-grid > li { border-color: CanvasText; }
   html[data-theme] .calculus-feature-page.course-standard-page :is(.calc-exam-grid h3,.calc-exam-score,.calc-exam-score > span,.calc-exam-score .egr120-project-score) { color: CanvasText; }
 }
+
+/* Fine-tune only the two masthead text starts; keep the approved header proportions. */
+.academic-page .academic-page-masthead :is(.academic-institution-name,h1) { transform: translateX(-8px); }
+
+/* Differential Equations retains the ordinary course template and a two-line title. */
+html[data-theme] .calculus-feature-page.math345-course-page .calc-hero h1 {
+  font-size: clamp(2.5rem,5vw,4rem);
+  line-height: 1.06;
+  letter-spacing: -0.045em;
+}
+html[data-theme] .calculus-feature-page.math345-course-page .calc-hero h1 > span { display: block; }
