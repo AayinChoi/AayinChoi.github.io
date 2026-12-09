@@ -4852,34 +4852,34 @@ html[data-theme] .academic-page .academic-highlights :is(#calculus-record,#calcu
 
 /* Black Crystal: refined platinum ordinary face, original first-place face with gold edges. */
 @media screen and (forced-colors: none) {
-  html[data-theme] .academic-page .academic-highlights .profile-smoke-card.profile-milestone-course {
+  html[data-theme] .academic-page .academic-highlights :is(#project-highlights,#course-highlights) .profile-smoke-card.profile-milestone-course {
     --course-crystal-base: linear-gradient(135deg, #08080a 0%, #08080a 76%, #111114 100%);
     --smoke-surface: var(--course-crystal-art, linear-gradient(transparent, transparent)), var(--course-crystal-base);
   }
-  html[data-theme] .academic-page .academic-highlights .profile-smoke-card.profile-milestone-course::after,
-  html[data-theme] .academic-page .academic-highlights .profile-smoke-card.profile-milestone-course > .profile-smoke-motif {
+  html[data-theme] .academic-page .academic-highlights :is(#project-highlights,#course-highlights) .profile-smoke-card.profile-milestone-course::after,
+  html[data-theme] .academic-page .academic-highlights :is(#project-highlights,#course-highlights) .profile-smoke-card.profile-milestone-course > .profile-smoke-motif {
     display: none;
   }
 
   /* Ordinary: the latest restrained platinum treatment. */
-  html[data-theme] .academic-page .academic-highlights :is(#egr120-course-record,#egr101-course-record) {
+  html[data-theme] .academic-page .academic-highlights :is(#project-highlights,#course-highlights) :is(#egr120-course-record,#egr101-course-record) {
     --smoke-rim: #6f707b;
     --smoke-border-rgb: 185,187,196;
     --smoke-detail-rgb: 185,187,196;
   }
-  html[data-theme] .academic-page .academic-highlights :is(#egr120-course-record,#egr101-course-record)::before {
+  html[data-theme] .academic-page .academic-highlights :is(#project-highlights,#course-highlights) :is(#egr120-course-record,#egr101-course-record)::before {
     border-color: rgba(185,187,196,0.12);
   }
-  html[data-theme] .academic-page .academic-highlights :is(#egr120-course-record,#egr101-course-record) .profile-milestone-score {
+  html[data-theme] .academic-page .academic-highlights :is(#project-highlights,#course-highlights) :is(#egr120-course-record,#egr101-course-record) .profile-milestone-score {
     background-image: none;
     color: #d0d3dc;
     -webkit-text-fill-color: currentColor;
     text-shadow: none;
   }
-  html[data-theme] .academic-page .academic-highlights :is(#egr120-course-record,#egr101-course-record) .profile-milestone-score > span {
+  html[data-theme] .academic-page .academic-highlights :is(#project-highlights,#course-highlights) :is(#egr120-course-record,#egr101-course-record) .profile-milestone-score > span {
     color: #b8bbc6;
   }
-  html[data-theme] .academic-page .academic-highlights :is(#egr120-course-record,#egr101-course-record) :is(.profile-milestone-context,.profile-course-meta) {
+  html[data-theme] .academic-page .academic-highlights :is(#project-highlights,#course-highlights) :is(#egr120-course-record,#egr101-course-record) :is(.profile-milestone-context,.profile-course-meta) {
     color: #c9cbd3;
   }
 
