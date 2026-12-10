@@ -6207,3 +6207,10 @@ html[data-theme="dark"] .academic-page .academic-contact-links .academic-resume-
     text-shadow: var(--score-gold-shadow);
   }
 }
+
+/* Academic pages no longer reserve a mobile column for a theme switch. */
+@media (max-width: 620px) {
+  html[data-theme-lock="dark"] .site-header-with-nav {
+    grid-template-columns: minmax(0,1fr);
+  }
+}

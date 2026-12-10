@@ -3,6 +3,11 @@
   'use strict';
   const storageKey = 'aayin-portfolio-theme';
   const root = document.documentElement;
+  // Academic records use a fixed dark appearance without changing the saved site preference.
+  if (root.dataset.themeLock === 'dark') {
+    root.dataset.theme = 'dark';
+    return;
+  }
   const resolveTheme = value => value === 'light' ? 'light' : 'dark';
   let theme = 'dark';
   try {
