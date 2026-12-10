@@ -6150,7 +6150,7 @@ html[data-theme="dark"] .academic-page .academic-contact-links .academic-resume-
   html[data-theme="light"] body.calculus-page.calculus-feature-page .calculus-record :is(.calc-hero h1,.calc-hero h1 > span,.calc-achievement-title,.calc-section-heading h2,.course-overview h2) {
     color: #343b66;
   }
-  html[data-theme="light"] .academic-page #academic-profile #course-achievements :is(#course-highlights,#project-highlights,#aerospace-highlights) .profile-smoke-card:not(.profile-record-distinction):not(#upcoming-course-record) .profile-milestone-score {
+  html[data-theme="light"] .academic-page #academic-profile #course-achievements :is(#course-highlights,#project-highlights,#aerospace-highlights) .profile-smoke-card:not(.profile-record-distinction):not([id="upcoming-course-record"]) .profile-milestone-score {
     color: #626d91;
     background-image: none;
     -webkit-text-fill-color: currentColor;
@@ -6159,5 +6159,51 @@ html[data-theme="dark"] .academic-page .academic-contact-links .academic-resume-
   html[data-theme="light"] .academic-page #academic-profile #course-achievements :is(#course-highlights,#project-highlights,#aerospace-highlights) .profile-smoke-card .profile-milestone-score > span {
     color: #4c5579;
     -webkit-text-fill-color: currentColor;
+  }
+}
+
+/* Restore the original Calculus numeral accent; ordinary course titles remain unchanged. */
+@media screen and (forced-colors: none) {
+  html[data-theme="light"] .calculus-feature-page:not(.course-standard-page) #calculus-page-title > span {
+    color: var(--feature-gold);
+  }
+
+  /* Light mode uses the original navy course face with the existing crystal geometry. */
+  html[data-theme="light"] .academic-page #academic-profile #course-achievements :is(#course-highlights,#project-highlights,#aerospace-highlights) .profile-smoke-card.profile-milestone-course {
+    --course-crystal-base: linear-gradient(125deg,#191c3e,#35395f);
+    --porcelain-ink: #f1eee8;
+    --porcelain-muted: #c7cbd8;
+    --porcelain-score: #dbe3f3;
+    --porcelain-gold: #c1aa73;
+    --porcelain-rim: #8993b0;
+    --porcelain-inner: rgba(185,187,196,0.18);
+    color: #f1eee8;
+    box-shadow: 0 8px 24px rgba(25,28,62,0.11),inset 0 1px 0 rgba(225,231,247,0.12);
+  }
+  html[data-theme="light"] .academic-page #academic-profile #course-achievements :is(#course-highlights,#project-highlights,#aerospace-highlights) .profile-smoke-card.profile-milestone-course.profile-record-distinction {
+    --porcelain-inner: rgba(213,190,140,0.22);
+  }
+  html[data-theme="light"] .academic-page #academic-profile #course-achievements :is(#course-highlights,#project-highlights,#aerospace-highlights) .profile-smoke-card.profile-milestone-course :is(.profile-milestone-title h3,.profile-milestone-context strong) {
+    color: #f1eee8;
+  }
+  html[data-theme="light"] .academic-page #academic-profile #course-achievements :is(#course-highlights,#project-highlights,#aerospace-highlights) .profile-smoke-card.profile-milestone-course :is(.profile-milestone-context,.profile-course-meta,.profile-milestone-score > span) {
+    color: #c7cbd8;
+    -webkit-text-fill-color: currentColor;
+  }
+  html[data-theme="light"] .academic-page #academic-profile #course-achievements :is(#course-highlights,#project-highlights,#aerospace-highlights) .profile-smoke-card.profile-milestone-course:not(.profile-record-distinction) .profile-milestone-score {
+    color: #dbe3f3;
+    background-image: none;
+    -webkit-text-fill-color: currentColor;
+    text-shadow: none;
+  }
+  html[data-theme="light"] .academic-page #academic-profile #course-achievements :is(#course-highlights,#project-highlights,#aerospace-highlights) .profile-smoke-card.profile-milestone-course.profile-record-distinction .profile-milestone-score {
+    --score-gold-sheen: linear-gradient(115deg,#d6bf87 14%,#fff0c8 43%,#d6bf87 70%);
+    --score-gold-shadow: 0 1px 2px rgba(0,0,0,0.16);
+    background-image: var(--score-gold-sheen);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: #e5d0a0;
+    -webkit-text-fill-color: transparent;
+    text-shadow: var(--score-gold-shadow);
   }
 }
