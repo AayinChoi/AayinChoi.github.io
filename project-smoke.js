@@ -33,17 +33,17 @@
     const ranked = card.classList.contains('profile-record-distinction');
     const signature = ['porcelain', course, ranked, bounds.width, bounds.height, ...masks.flatMap(mask => [mask.left,mask.right,mask.top,mask.bottom])].join(',');
     if (signatures.get(card) === signature) return;
-    const edge = course ? (ranked ? '#75551f' : '#bab4a9') : (ranked ? '#725422' : '#a5afbb');
-    const ink = course ? '#252934' : '#455365';
+    const edge = course ? (ranked ? '#654513' : '#545978') : (ranked ? '#725422' : '#a5afbb');
+    const ink = course ? '#191c3e' : '#455365';
     const clearText = masks.map(mask => `<rect x="${mask.left-1}" y="${mask.top-1}" width="${mask.right-mask.left+2}" height="${mask.bottom-mask.top+2}" fill="#000" opacity="0.92" filter="url(#text-blur)"/>`).join('');
     const art = course ? `
       <defs>
-        <linearGradient id="face-a" gradientUnits="userSpaceOnUse" x1="260" y1="0" x2="480" y2="240"><stop offset="0" stop-color="${ink}" stop-opacity="0.02"/><stop offset="0.6" stop-color="${ink}" stop-opacity="0.14"/><stop offset="1" stop-color="${ink}" stop-opacity="0.06"/></linearGradient>
-        <linearGradient id="face-b" gradientUnits="userSpaceOnUse" x1="250" y1="0" x2="380" y2="280"><stop offset="0" stop-color="${ink}" stop-opacity="0.08"/><stop offset="0.55" stop-color="${edge}" stop-opacity="0.11"/><stop offset="1" stop-color="${ink}" stop-opacity="0.025"/></linearGradient>
-        <linearGradient id="face-c" gradientUnits="userSpaceOnUse" x1="220" y1="40" x2="350" y2="250"><stop offset="0" stop-color="${ink}" stop-opacity="0.025"/><stop offset="1" stop-color="${ink}" stop-opacity="0.07"/></linearGradient>
+        <linearGradient id="face-a" gradientUnits="userSpaceOnUse" x1="260" y1="0" x2="480" y2="240"><stop offset="0" stop-color="${ink}" stop-opacity="0.04"/><stop offset="0.6" stop-color="${ink}" stop-opacity="0.32"/><stop offset="1" stop-color="${ink}" stop-opacity="0.1"/></linearGradient>
+        <linearGradient id="face-b" gradientUnits="userSpaceOnUse" x1="250" y1="0" x2="380" y2="280"><stop offset="0" stop-color="${ink}" stop-opacity="0.13"/><stop offset="0.55" stop-color="${edge}" stop-opacity="0.208"/><stop offset="1" stop-color="${ink}" stop-opacity="0.04"/></linearGradient>
+        <linearGradient id="face-c" gradientUnits="userSpaceOnUse" x1="220" y1="40" x2="350" y2="250"><stop offset="0" stop-color="${ink}" stop-opacity="0.04"/><stop offset="1" stop-color="${ink}" stop-opacity="0.128"/></linearGradient>
       </defs>
       <path d="M252 0 L480 0 L480 280 Z" fill="url(#face-a)"/><path d="M252 0 L480 280 L348 280 Z" fill="url(#face-b)"/><path d="M252 0 L348 280 L195 280 Z" fill="url(#face-c)"/>
-      <path d="M252 0 L348 280" fill="none" stroke="${edge}" stroke-opacity="0.32" stroke-width="0.8"/><path d="M252 0 L480 280" fill="none" stroke="${ink}" stroke-opacity="0.17" stroke-width="0.8"/>` : `
+      <path d="M252 0 L348 280" fill="none" stroke="${edge}" stroke-opacity="0.54" stroke-width="0.8"/><path d="M252 0 L480 280" fill="none" stroke="${ink}" stroke-opacity="0.4" stroke-width="0.8"/>` : `
       <defs><linearGradient id="chrome" gradientUnits="userSpaceOnUse" x1="270" y1="0" x2="500" y2="0"><stop offset="0" stop-color="${ink}" stop-opacity="0.03"/><stop offset="0.35" stop-color="${ink}" stop-opacity="0.025"/><stop offset="0.55" stop-color="${ink}" stop-opacity="0.18"/><stop offset="0.6" stop-color="${ink}" stop-opacity="0.12"/><stop offset="0.75" stop-color="${ink}" stop-opacity="0.16"/><stop offset="1" stop-color="${ink}" stop-opacity="0.03"/></linearGradient></defs>
       <path d="M370 -10 C520 110 260 180 325 300 L480 300 L480 -10 Z" fill="url(#chrome)"/><path d="M370 -10 C520 110 260 180 325 300" fill="none" stroke="${ink}" stroke-opacity="0.32" stroke-width="1.1"/>
       <path d="M428 0 L480 0 L480 280 L354 280 Z" fill="${edge}" fill-opacity="0.075"/><path d="M428 0 L354 280" fill="none" stroke="${edge}" stroke-opacity="0.32" stroke-width="0.9"/>`;
