@@ -6108,3 +6108,49 @@ html[data-theme="dark"] .academic-page .academic-contact-links .academic-resume-
     html[data-theme="light"] body.calculus-page.calculus-feature-page:not(.course-standard-page):not(.calculus-three-page) .calculus-record .calc-exam-grid > .calc-exam-final { box-shadow: inset 0 3px 0 #c1aa73; }
   }
 }
+
+/* Original navy headings, with brighter score colors suited to the approved light faces. */
+@media screen and (forced-colors: none) {
+  html[data-theme="light"] .academic-page #academic-profile #course-achievements :is(#course-highlights,#project-highlights,#aerospace-highlights) .profile-smoke-card .profile-milestone-title h3 {
+    color: #191c3e;
+  }
+  html[data-theme="light"] .academic-page #academic-profile #course-achievements :is(.academic-subject-heading,.academic-card-type) {
+    color: #191c3e;
+  }
+  html[data-theme="light"] body.calculus-page.calculus-feature-page .calculus-record :is(.calc-hero h1,.calc-hero h1 > span,.calc-achievement-title,.calc-section-heading h2,.course-overview h2) {
+    color: #191c3e;
+  }
+
+  html[data-theme="light"] .academic-page #academic-profile #course-achievements :is(#course-highlights,#project-highlights,#aerospace-highlights) .profile-smoke-card.profile-milestone-course:not(.profile-record-distinction) .profile-milestone-score {
+    color: #38547d;
+    background-image: none;
+    -webkit-text-fill-color: currentColor;
+    text-shadow: none;
+  }
+  html[data-theme="light"] .academic-page #academic-profile #course-achievements :is(#course-highlights,#project-highlights,#aerospace-highlights) .profile-smoke-card.profile-project-palette:not(.profile-record-distinction) .profile-milestone-score {
+    color: #3d6485;
+    background-image: none;
+    -webkit-text-fill-color: currentColor;
+    text-shadow: none;
+  }
+  html[data-theme="light"] .academic-page #academic-profile #course-achievements :is(#course-highlights,#project-highlights,#aerospace-highlights) .profile-smoke-card.profile-milestone-course.profile-record-distinction .profile-milestone-score {
+    --score-gold-sheen: linear-gradient(115deg,#825714 14%,#91691f 43%,#825714 70%);
+    background-image: var(--score-gold-sheen);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: #91691f;
+    -webkit-text-fill-color: transparent;
+  }
+  html[data-theme="light"] .academic-page #academic-profile #course-achievements :is(#course-highlights,#project-highlights,#aerospace-highlights) .profile-smoke-card.profile-project-palette.profile-record-distinction .profile-milestone-score {
+    --score-gold-sheen: linear-gradient(115deg,#8e671c 14%,#9e7726 43%,#8e671c 70%);
+    background-image: var(--score-gold-sheen);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: #9e7726;
+    -webkit-text-fill-color: transparent;
+  }
+  html[data-theme="light"] .academic-page #academic-profile #course-achievements :is(#course-highlights,#project-highlights,#aerospace-highlights) .profile-smoke-card .profile-milestone-score > span {
+    color: #35395f;
+    -webkit-text-fill-color: currentColor;
+  }
+}
