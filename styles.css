@@ -6214,3 +6214,11 @@ html[data-theme="dark"] .academic-page .academic-contact-links .academic-resume-
     grid-template-columns: minmax(0,1fr);
   }
 }
+
+/* CATIA and LVP share the course cards' deep black foundation. */
+@media screen and (forced-colors: none) {
+  html[data-theme="dark"] .academic-page #project-highlights :is(#catia-record,#egr101-record) {
+    --project-smoke-base: linear-gradient(135deg, #08080a 0%, #08080a 76%, #111114 100%);
+    --smoke-surface: var(--project-smoke-surface, var(--project-smoke-base));
+  }
+}

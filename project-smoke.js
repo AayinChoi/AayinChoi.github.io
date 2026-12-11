@@ -209,7 +209,7 @@
         <path d="M428 0 L354 280" fill="none" stroke="${prismColor}" stroke-opacity="0.32" stroke-width="0.9"/>
       </g>
     </svg>`;
-    card.style.setProperty('--project-smoke-surface', `url("data:image/svg+xml,${encodeURIComponent(svg)}") center / 100% 100% no-repeat,#141416`);
+    card.style.setProperty('--project-smoke-surface', `url("data:image/svg+xml,${encodeURIComponent(svg)}") center / 100% 100% no-repeat,var(--project-smoke-base,#141416)`);
     signatures.set(card, signature);
   }
 
