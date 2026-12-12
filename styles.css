@@ -6238,9 +6238,9 @@ html[data-theme="dark"] .academic-page .academic-contact-links .academic-resume-
     color: color-mix(in srgb, #c9cbd3 88%, white);
   }
   html[data-theme="dark"] .academic-page #academic-profile #course-achievements :is(.profile-milestone-course,.profile-project-palette).profile-record-distinction .profile-milestone-score {
-    --score-gold-shadow: 0 1px 2px rgba(0,0,0,0.16);
-    --score-gold-sheen: linear-gradient(115deg, color-mix(in srgb, #d6bf87 88%, white) 14%, color-mix(in srgb, #fff0c8 88%, white) 43%, color-mix(in srgb, #d6bf87 88%, white) 70%);
-    color: color-mix(in srgb, #e5d0a0 88%, white);
+    --score-gold-shadow: 0 1px 1px rgba(0,0,0,0.07);
+    --score-gold-sheen: linear-gradient(172deg,#cdb178,#efd5a0 35%,#f7e4bc 50%,#d0b47c 82%,#ead09d);
+    color: #efd5a0;
   }
   html[data-theme="dark"] .academic-page #academic-profile #course-achievements .profile-milestone-course.profile-record-distinction .profile-milestone-title h3 {
     color: color-mix(in srgb, #f5eee1 92%, white);
@@ -6249,7 +6249,7 @@ html[data-theme="dark"] .academic-page .academic-contact-links .academic-resume-
     color: color-mix(in srgb, #c5beaf 88%, white);
   }
   html[data-theme="dark"] .academic-page #academic-profile #course-achievements :is(.profile-milestone-course,.profile-project-palette).profile-record-distinction .profile-milestone-context strong {
-    color: color-mix(in srgb, #e6d4aa 88%, white);
+    color: #efd5a0;
   }
   html[data-theme="dark"] .academic-page #academic-profile #course-achievements .profile-milestone-course.profile-record-distinction .profile-course-meta {
     color: color-mix(in srgb, #bcb6aa 88%, white);
