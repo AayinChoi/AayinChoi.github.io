@@ -5514,7 +5514,7 @@ html[data-theme="dark"] .calculus-feature-page.course-standard-page {
 }
 html[data-theme] .calculus-feature-page.course-standard-page :is(.calc-hero h1,.calc-course-facts dd,.calc-section-heading h2,.course-overview h2) { color: var(--feature-ink); }
 html[data-theme] .calculus-feature-page.math441-course-page .calc-hero h1 {
-  font-size: clamp(2rem, 4vw, 3.25rem);
+  font-size: clamp(2rem, 4.3vw, 3.625rem);
   line-height: 1.04;
   letter-spacing: -0.04em;
 }
