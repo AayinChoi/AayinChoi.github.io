@@ -5513,13 +5513,17 @@ html[data-theme="dark"] .calculus-feature-page.course-standard-page {
   background: radial-gradient(ellipse at 85% 0, rgba(214,216,222,0.025), transparent 36rem), #101114;
 }
 html[data-theme] .calculus-feature-page.course-standard-page :is(.calc-hero h1,.calc-course-facts dd,.calc-section-heading h2,.course-overview h2) { color: var(--feature-ink); }
+.math441-course-page .calc-hero-copy { container-type: inline-size; }
 html[data-theme] .calculus-feature-page.math441-course-page .calc-hero h1 {
-  font-size: clamp(2rem, 4.3vw, 3.625rem);
+  font-size: clamp(1.25rem, 3.5vw, 3.25rem);
+  font-size: clamp(1.25rem, 8.4cqw, 3.25rem);
   line-height: 1.04;
   letter-spacing: -0.04em;
+  white-space: nowrap;
 }
 html[data-theme] .calculus-feature-page.math441-course-page .calc-hero h1 > span {
   display: block;
+  white-space: normal;
   margin-top: 12px;
   color: var(--feature-gold);
   font-size: clamp(1rem, 1.5vw, 1.3125rem);

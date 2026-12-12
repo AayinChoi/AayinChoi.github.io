@@ -4252,62 +4252,45 @@ html[data-theme="light"] .course-grades-page .course-grade-card {
 }
 
 
-/* Course-record navigation is separate from the restored project layout. */
-.lvp-page .lvp-hero-topline { flex-wrap: wrap; }
-.lvp-page .lvp-course-entry {
+/* Course navigation matches the CATIA course button, inside the project introduction. */
+.lvp-page .project-course-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px;
+  min-height: 54px;
+  max-width: 100%;
+  padding: 12px 18px;
+  border: 1px solid color-mix(in srgb, var(--ink) 28%, transparent);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--ink) 3%, var(--paper));
+  color: var(--ink);
+  font-size: 0.9375rem;
+  font-weight: 650;
+  line-height: 1.35;
+  text-decoration: none;
+  transition: border-color 160ms ease, background-color 160ms ease;
+}
+.lvp-page .project-course-link:hover {
+  border-color: color-mix(in srgb, var(--ink) 60%, transparent);
+  background: color-mix(in srgb, var(--ink) 7%, var(--paper));
+}
+.lvp-page .project-course-link svg {
+  flex: 0 0 18px;
+  width: 18px;
+  height: 18px;
+}
+
+.lvp-page .project-course-actions {
   display: flex;
   align-items: center;
-  justify-content: flex-end;
   flex-wrap: wrap;
-  gap: 12px 18px;
-  min-width: 0;
-  max-width: 100%;
+  gap: 12px 22px;
+  margin-top: 24px;
 }
-.lvp-page .lvp-course-link {
-  display: inline-grid;
-  grid-template-columns: auto minmax(0,1fr) 26px;
-  align-items: center;
-  gap: 12px;
-  min-height: 48px;
-  max-width: 100%;
-  padding: 8px 12px 8px 14px;
-  border: 1px solid color-mix(in srgb,var(--ink) 28%,transparent);
-  border-radius: 8px;
-  background: linear-gradient(135deg,color-mix(in srgb,var(--paper) 95%,var(--ink)),var(--paper));
-  color: var(--ink);
-  text-align: left;
-  text-decoration: none;
-  transition: border-color 160ms ease,background-color 160ms ease;
-}
-.lvp-page .lvp-course-code {
-  padding-right: 12px;
-  border-right: 1px solid var(--line);
-  font-size: .6875rem;
-  font-weight: 650;
-  line-height: 1.5;
-  letter-spacing: .06em;
-  white-space: nowrap;
-}
-.lvp-page .lvp-course-label { font-size: .875rem; font-weight: 650; line-height: 1.35; white-space: nowrap; }
-.lvp-page .lvp-course-arrow {
-  display: grid;
-  place-items: center;
-  width: 26px;
-  height: 26px;
-  border: 1px solid var(--line);
-  border-radius: 50%;
-  background: color-mix(in srgb,var(--ink) 4%,transparent);
-}
-.lvp-page .lvp-course-arrow svg { display: block; width: 15px; height: 15px; }
-.lvp-page .lvp-course-link:hover { border-color: color-mix(in srgb,var(--ink) 65%,transparent); }
-.lvp-page .lvp-course-link:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
-@media (max-width: 700px) {
-  .lvp-page .lvp-hero-topline { align-items: flex-start; gap: 16px 24px; }
-  .lvp-page .lvp-course-entry { margin-left: auto; }
-}
-@media (prefers-reduced-motion: reduce) { .lvp-page .lvp-course-link { transition: none; } }
+.lvp-page .project-course-actions + .lvp-hero-context { margin-top: 24px; }
+.lvp-page .project-course-link:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) { .lvp-page .project-course-link { transition: none; } }
 @media (forced-colors: active), print {
-  .lvp-page .lvp-course-link { border-color: CanvasText; background: Canvas; color: CanvasText; }
-  .lvp-page .lvp-course-code,.lvp-page .lvp-course-arrow { border-color: CanvasText; }
-  .lvp-page .lvp-course-arrow { background: Canvas; }
+  .lvp-page .project-course-link { border-color: CanvasText; background: Canvas; color: CanvasText; }
 }
