@@ -5179,15 +5179,12 @@ html[data-theme] .academic-page :is(#upcoming-course-record,#upcoming-course-rec
 }
 .academic-page #aerospace-highlights .academic-aero-grid {
   grid-template-areas:
-    "course314 project314"
-    "course416 project416"
+    "project314 project416"
     "course420 capstone"
     "course421 capstone";
-  grid-template-rows: repeat(4, minmax(0, 1fr));
+  grid-template-rows: repeat(3, minmax(0, 1fr));
 }
-.academic-page #aerospace-highlights .academic-aero-314-course { grid-area: course314; }
 .academic-page #aerospace-highlights .academic-aero-314-project { grid-area: project314; }
-.academic-page #aerospace-highlights .academic-aero-416-course { grid-area: course416; }
 .academic-page #aerospace-highlights .academic-aero-416-project { grid-area: project416; }
 .academic-page #aerospace-highlights .academic-aero-420-course { grid-area: course420; }
 .academic-page #aerospace-highlights .academic-aero-421-course { grid-area: course421; }
@@ -6262,4 +6259,75 @@ html[data-theme="dark"] .academic-page .academic-contact-links .academic-resume-
   html[data-theme="dark"] .academic-page #aerospace-highlights .capstone-open-face {
     background: linear-gradient(135deg, #08080a 0%, #08080a 76%, #111114 100%);
   }
+}
+
+
+/* Project-first navigation: supporting course records live behind the project. */
+:is(.project-detail-page,.lvp-page) .project-course-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px;
+  min-height: 54px;
+  max-width: 100%;
+  padding: 12px 18px;
+  border: 1px solid color-mix(in srgb, var(--ink) 28%, transparent);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--ink) 3%, var(--paper));
+  color: var(--ink);
+  font-size: 0.9375rem;
+  font-weight: 650;
+  line-height: 1.35;
+  text-decoration: none;
+  transition: border-color 160ms ease, background-color 160ms ease;
+}
+:is(.project-detail-page,.lvp-page) .project-course-link:hover {
+  border-color: color-mix(in srgb, var(--ink) 60%, transparent);
+  background: color-mix(in srgb, var(--ink) 7%, var(--paper));
+}
+:is(.project-detail-page,.lvp-page) .project-course-link svg {
+  flex: 0 0 18px;
+  width: 18px;
+  height: 18px;
+}
+.lvp-page .project-course-actions { margin-top: 24px; }
+:is(.egr120-course-page,.egr101-course-page) .course-project-return {
+  display: flex;
+  margin: 0 0 24px;
+}
+:is(.egr120-course-page,.egr101-course-page) .course-project-return a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  max-width: 100%;
+  color: var(--egr-muted, var(--muted));
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.4;
+  text-decoration: none;
+}
+:is(.egr120-course-page,.egr101-course-page) .course-project-return a:hover {
+  color: var(--egr-ink, var(--ink));
+}
+:is(.egr120-course-page,.egr101-course-page) .course-project-return svg {
+  flex: 0 0 18px;
+  width: 18px;
+  height: 18px;
+}
+:is(.project-detail-page,.lvp-page) .project-course-link:focus-visible,
+:is(.egr120-course-page,.egr101-course-page) .course-project-return a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(.project-detail-page,.lvp-page) .project-course-link { transition: none; }
+}
+@media (forced-colors: active), print {
+  :is(.project-detail-page,.lvp-page) .project-course-link {
+    border-color: CanvasText;
+    background: Canvas;
+    color: CanvasText;
+  }
+  :is(.egr120-course-page,.egr101-course-page) .course-project-return a { color: CanvasText; }
 }
