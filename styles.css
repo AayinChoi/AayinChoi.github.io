@@ -6215,9 +6215,9 @@ html[data-theme="dark"] .academic-page .academic-contact-links .academic-resume-
   }
 }
 
-/* CATIA and LVP share the course cards' deep black foundation. */
+/* All academic project cards share the course cards' deep black foundation. */
 @media screen and (forced-colors: none) {
-  html[data-theme="dark"] .academic-page #project-highlights :is(#catia-record,#egr101-record) {
+  html[data-theme="dark"] .academic-page #academic-profile #course-achievements .profile-smoke-card.profile-project-palette {
     --project-smoke-base: linear-gradient(135deg, #08080a 0%, #08080a 76%, #111114 100%);
     --smoke-surface: var(--project-smoke-surface, var(--project-smoke-base));
   }
@@ -6237,7 +6237,8 @@ html[data-theme="dark"] .academic-page .academic-contact-links .academic-resume-
   html[data-theme="dark"] .academic-page #academic-profile #course-achievements .profile-milestone-course:not(.profile-record-distinction) :is(.profile-milestone-context,.profile-course-meta) {
     color: color-mix(in srgb, #c9cbd3 88%, white);
   }
-  html[data-theme="dark"] .academic-page #academic-profile #course-achievements .profile-milestone-course.profile-record-distinction .profile-milestone-score {
+  html[data-theme="dark"] .academic-page #academic-profile #course-achievements :is(.profile-milestone-course,.profile-project-palette).profile-record-distinction .profile-milestone-score {
+    --score-gold-shadow: 0 1px 2px rgba(0,0,0,0.16);
     --score-gold-sheen: linear-gradient(115deg, color-mix(in srgb, #d6bf87 88%, white) 14%, color-mix(in srgb, #fff0c8 88%, white) 43%, color-mix(in srgb, #d6bf87 88%, white) 70%);
     color: color-mix(in srgb, #e5d0a0 88%, white);
   }
@@ -6247,10 +6248,17 @@ html[data-theme="dark"] .academic-page .academic-contact-links .academic-resume-
   html[data-theme="dark"] .academic-page #academic-profile #course-achievements .profile-milestone-course.profile-record-distinction :is(.profile-milestone-score > span,.profile-milestone-context) {
     color: color-mix(in srgb, #c5beaf 88%, white);
   }
-  html[data-theme="dark"] .academic-page #academic-profile #course-achievements .profile-milestone-course.profile-record-distinction .profile-milestone-context strong {
+  html[data-theme="dark"] .academic-page #academic-profile #course-achievements :is(.profile-milestone-course,.profile-project-palette).profile-record-distinction .profile-milestone-context strong {
     color: color-mix(in srgb, #e6d4aa 88%, white);
   }
   html[data-theme="dark"] .academic-page #academic-profile #course-achievements .profile-milestone-course.profile-record-distinction .profile-course-meta {
     color: color-mix(in srgb, #bcb6aa 88%, white);
+  }
+}
+
+/* Keep the shared AE capstone face on the same deep black foundation. */
+@media screen and (forced-colors: none) {
+  html[data-theme="dark"] .academic-page #aerospace-highlights .capstone-open-face {
+    background: linear-gradient(135deg, #08080a 0%, #08080a 76%, #111114 100%);
   }
 }
