@@ -6336,46 +6336,7 @@ html[data-theme="dark"] .academic-page .academic-contact-links .academic-resume-
 }
 
 
-/* Shared evidence note stays secondary to the project and course cards. */
+/* Shared supporting records retain the original gold panel decoration. */
 .academic-page #course-achievements > .academic-supporting-records-compact {
-  display: grid;
-  grid-template-columns: max-content minmax(0, 1fr);
-  align-items: baseline;
-  gap: 4px 16px;
   margin: 24px 0 0;
-  padding: 12px 0 0;
-  border: 0;
-  border-top: 1px solid var(--line);
-  background: none;
-}
-.academic-page #course-achievements > .academic-supporting-records-compact > strong {
-  display: block;
-  margin: 0;
-  color: var(--muted);
-  font-size: 0.8125rem;
-  font-weight: 600;
-  line-height: 1.6;
-}
-.academic-page #course-achievements > .academic-supporting-records-compact > p {
-  margin: 0;
-  color: var(--muted);
-  font-size: 0.8125rem;
-  line-height: 1.6;
-}
-.academic-page #course-achievements > .academic-supporting-records-compact + .academic-highlight-group {
-  margin-top: 32px;
-}
-@media (max-width: 700px) {
-  .academic-page #course-achievements > .academic-supporting-records-compact {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-@media (forced-colors: active), print {
-  .academic-page #course-achievements > .academic-supporting-records-compact {
-    border-color: CanvasText;
-    background: Canvas;
-  }
-  .academic-page #course-achievements > .academic-supporting-records-compact > :is(strong, p) {
-    color: CanvasText;
-  }
 }
