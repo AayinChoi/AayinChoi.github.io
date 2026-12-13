@@ -5179,10 +5179,9 @@ html[data-theme] .academic-page :is(#upcoming-course-record,#upcoming-course-rec
 }
 .academic-page #aerospace-highlights .academic-aero-grid {
   grid-template-areas:
-    "project314 project416"
     "course420 capstone"
     "course421 capstone";
-  grid-template-rows: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
 }
 .academic-page #aerospace-highlights .academic-aero-314-project { grid-area: project314; }
 .academic-page #aerospace-highlights .academic-aero-416-project { grid-area: project416; }
@@ -6334,4 +6333,49 @@ html[data-theme="dark"] .academic-page .academic-contact-links .academic-resume-
     color: CanvasText;
   }
   :is(.egr120-course-page,.egr101-course-page) .course-project-return a { color: CanvasText; }
+}
+
+
+/* Shared evidence note stays secondary to the project and course cards. */
+.academic-page #course-achievements > .academic-supporting-records-compact {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  align-items: baseline;
+  gap: 4px 16px;
+  margin: 24px 0 0;
+  padding: 12px 0 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+  background: none;
+}
+.academic-page #course-achievements > .academic-supporting-records-compact > strong {
+  display: block;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.6;
+}
+.academic-page #course-achievements > .academic-supporting-records-compact > p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  line-height: 1.6;
+}
+.academic-page #course-achievements > .academic-supporting-records-compact + .academic-highlight-group {
+  margin-top: 32px;
+}
+@media (max-width: 700px) {
+  .academic-page #course-achievements > .academic-supporting-records-compact {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (forced-colors: active), print {
+  .academic-page #course-achievements > .academic-supporting-records-compact {
+    border-color: CanvasText;
+    background: Canvas;
+  }
+  .academic-page #course-achievements > .academic-supporting-records-compact > :is(strong, p) {
+    color: CanvasText;
+  }
 }
