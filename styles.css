@@ -6342,14 +6342,20 @@ html[data-theme="dark"] .academic-page .academic-contact-links .academic-resume-
 }
 
 
-/* Distant-future records use a quiet platinum status, while the next course stays Coming Soon. */
-.academic-page #course-achievements .profile-planned-label {
+/* Future course names use the original Coming Soon typography. */
+html[data-theme] .academic-page #academic-profile #course-achievements :is(#project-highlights,#course-highlights) .profile-smoke-card .profile-future-course-name {
+  display: block;
   margin: 0;
-  color: #b8bbc6;
-  font-size: clamp(1rem, 2.2vw, 1.25rem);
-  font-weight: 600;
-  line-height: 1.4;
-  letter-spacing: 0.1em;
+  color: #d0d3dc;
+  background-image: none;
+  -webkit-text-fill-color: currentColor;
+  text-shadow: none;
+  font-size: clamp(1.375rem, 3.5vw, 2rem);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.025em;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 .academic-page #aerospace-highlights .academic-aero-disclosure > summary {
   min-height: 44px;
@@ -6357,17 +6363,8 @@ html[data-theme="dark"] .academic-page .academic-contact-links .academic-resume-
 .academic-page #aerospace-highlights .academic-aero-disclosure > .academic-aero-grid {
   margin-top: 18px;
 }
-.academic-page #aerospace-highlights .academic-project-frame > .capstone-planned-label {
-  position: absolute;
-  z-index: 1;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  padding: 24px;
-  pointer-events: none;
-}
 @media (forced-colors: active), print {
-  .academic-page #course-achievements .profile-planned-label {
+  html[data-theme] .academic-page #academic-profile #course-achievements :is(#project-highlights,#course-highlights) .profile-smoke-card .profile-future-course-name {
     color: CanvasText;
   }
 }
