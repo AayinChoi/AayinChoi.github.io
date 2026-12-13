@@ -6410,3 +6410,181 @@ html[data-theme] .academic-page #academic-profile #course-achievements :is(#proj
     color: CanvasText;
   }
 }
+
+
+/* A prominent final route from the project portfolio to its academic record. */
+.portfolio-page .project-index {
+  padding-bottom: 40px;
+}
+.portfolio-page .portfolio-academic-link {
+  padding-bottom: 84px;
+}
+.portfolio-page .academic-profile-cta {
+  --academic-cta-ink: #eeede7;
+  --academic-cta-muted: #bdc3d0;
+  --academic-cta-gold: #efd5a0;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 32px;
+  min-height: 236px;
+  padding: clamp(28px, 4vw, 48px);
+  overflow: hidden;
+  border: 1px solid rgba(213,189,128,0.42);
+  border-radius: 22px;
+  background: radial-gradient(ellipse at 100% 0, rgba(127,142,185,0.09), transparent 64%), linear-gradient(125deg,#0b0c10,#151722);
+  color: var(--academic-cta-ink);
+  text-decoration: none;
+  box-shadow: 0 16px 44px rgba(0,0,0,0.12);
+  transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+}
+.portfolio-page .academic-profile-cta::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0 auto 0 0;
+  width: 3px;
+  background: linear-gradient(180deg,rgba(239,213,160,0.16),#efd5a0 50%,rgba(239,213,160,0.16));
+  pointer-events: none;
+}
+.portfolio-page .academic-cta-art {
+  position: absolute;
+  z-index: -1;
+  inset: 0 -1px 0 auto;
+  width: 58%;
+  overflow: hidden;
+  pointer-events: none;
+}
+.portfolio-page .academic-cta-art > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.portfolio-page .academic-cta-copy {
+  min-width: 0;
+}
+.portfolio-page .academic-cta-kicker {
+  margin: 0 0 12px;
+  color: var(--academic-cta-muted);
+  font-size: 0.75rem;
+  font-weight: 650;
+  line-height: 1.5;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.portfolio-page .academic-profile-cta h2 {
+  margin: 0;
+  color: var(--academic-cta-ink);
+  font-size: clamp(2rem, 5vw, 4rem);
+  font-weight: 750;
+  line-height: 1.04;
+  letter-spacing: -0.045em;
+}
+.portfolio-page .academic-profile-cta h2 > span {
+  color: var(--academic-cta-gold);
+}
+.portfolio-page .academic-cta-description {
+  max-width: 36rem;
+  margin: 16px 0 0;
+  color: var(--academic-cta-muted);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+.portfolio-page .academic-cta-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  color: var(--academic-cta-gold);
+  font-size: 0.9375rem;
+  font-weight: 650;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+.portfolio-page .academic-cta-arrow {
+  flex: 0 0 72px;
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  border: 1px solid rgba(239,213,160,0.5);
+  border-radius: 18px;
+  background: linear-gradient(140deg,rgba(239,213,160,0.14),rgba(239,213,160,0.035));
+  transition: background 180ms ease, transform 180ms ease;
+}
+.portfolio-page .academic-cta-arrow > svg {
+  width: 30px;
+  height: 30px;
+}
+.portfolio-page .academic-profile-cta:hover {
+  border-color: rgba(239,213,160,0.8);
+  box-shadow: 0 20px 52px rgba(0,0,0,0.2);
+  transform: translateY(-2px);
+}
+.portfolio-page .academic-profile-cta:hover .academic-cta-arrow {
+  background: rgba(239,213,160,0.16);
+  transform: translateX(4px);
+}
+.portfolio-page .academic-profile-cta:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 5px;
+}
+@media (max-width: 620px) {
+  .portfolio-page .project-index {
+    padding-bottom: 28px;
+  }
+  .portfolio-page .portfolio-academic-link {
+    padding-bottom: 56px;
+  }
+  .portfolio-page .academic-profile-cta {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    min-height: 0;
+    padding: 26px;
+    border-radius: 20px;
+  }
+  .portfolio-page .academic-cta-art {
+    width: 100%;
+    opacity: 0.65;
+  }
+  .portfolio-page .academic-cta-action {
+    justify-content: space-between;
+    width: 100%;
+  }
+  .portfolio-page .academic-cta-arrow {
+    flex-basis: 56px;
+    width: 56px;
+    height: 56px;
+    border-radius: 14px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-page .academic-profile-cta,
+  .portfolio-page .academic-cta-arrow {
+    transition: none;
+  }
+  .portfolio-page .academic-profile-cta:hover,
+  .portfolio-page .academic-profile-cta:hover .academic-cta-arrow {
+    transform: none;
+  }
+}
+@media (forced-colors: active), print {
+  .portfolio-page .academic-profile-cta {
+    --academic-cta-ink: CanvasText;
+    --academic-cta-muted: CanvasText;
+    --academic-cta-gold: CanvasText;
+    border-color: CanvasText;
+    background: Canvas;
+    box-shadow: none;
+    transform: none;
+  }
+  .portfolio-page .academic-profile-cta::before,
+  .portfolio-page .academic-cta-art {
+    display: none;
+  }
+  .portfolio-page .academic-cta-arrow {
+    border-color: CanvasText;
+    background: Canvas;
+  }
+}
