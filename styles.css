@@ -6340,3 +6340,34 @@ html[data-theme="dark"] .academic-page .academic-contact-links .academic-resume-
 .academic-page #course-achievements > .academic-supporting-records-compact {
   margin: 24px 0 0;
 }
+
+
+/* Distant-future records use a quiet platinum status, while the next course stays Coming Soon. */
+.academic-page #course-achievements .profile-planned-label {
+  margin: 0;
+  color: #b8bbc6;
+  font-size: clamp(1rem, 2.2vw, 1.25rem);
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.1em;
+}
+.academic-page #aerospace-highlights .academic-aero-disclosure > summary {
+  min-height: 44px;
+}
+.academic-page #aerospace-highlights .academic-aero-disclosure > .academic-aero-grid {
+  margin-top: 18px;
+}
+.academic-page #aerospace-highlights .academic-project-frame > .capstone-planned-label {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  pointer-events: none;
+}
+@media (forced-colors: active), print {
+  .academic-page #course-achievements .profile-planned-label {
+    color: CanvasText;
+  }
+}
