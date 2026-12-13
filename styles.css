@@ -6371,3 +6371,45 @@ html[data-theme="dark"] .academic-page .academic-contact-links .academic-resume-
     color: CanvasText;
   }
 }
+
+
+/* Planned records collapse in place, preserving their approved order when expanded. */
+.academic-page #course-achievements .academic-pair-cell[hidden] {
+  display: none;
+}
+.academic-page #course-achievements .academic-planned-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  margin: 12px 0 0;
+  padding: 6px 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.4;
+  cursor: pointer;
+}
+.academic-page #course-achievements .academic-planned-toggle:hover {
+  color: var(--ink);
+}
+.academic-page #course-achievements .academic-planned-indicator {
+  width: 7px;
+  height: 7px;
+  margin: -3px 3px 0;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg);
+}
+.academic-page #course-achievements .academic-planned-toggle[aria-expanded="true"] .academic-planned-indicator {
+  margin-top: 3px;
+  transform: rotate(225deg);
+}
+@media (forced-colors: active), print {
+  .academic-page #course-achievements .academic-planned-toggle {
+    color: CanvasText;
+  }
+}

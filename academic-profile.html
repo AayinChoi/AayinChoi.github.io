@@ -7,7 +7,7 @@
   <title>Academic Profile | Aayin Choi</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <script src="theme.js?v=7b1d533ff0"></script>
-  <link rel="stylesheet" href="styles.css?v=9e636fd309">
+  <link rel="stylesheet" href="styles.css?v=8fdfd8eac8">
   <script src="project-smoke.js?v=592c234128" defer></script>
 </head>
 <body id="top" class="academic-page">
@@ -82,7 +82,7 @@
         </li>
               </ol>
             </div>
-            <div class="academic-pair-cell academic-aero-314-project">
+            <div class="academic-pair-cell academic-aero-314-project" id="aero314-planned-cell" hidden>
               <p class="academic-card-type">Project</p>
               <ol class="profile-records" aria-label="Planned AERO 314 project">
                 <li class="profile-milestone profile-milestone-project profile-milestone-unranked profile-project-palette profile-smoke-card profile-planned-card" id="aero314-project-record" data-record-status="planned">
@@ -96,7 +96,7 @@
                 </li>
               </ol>
             </div>
-            <div class="academic-pair-cell academic-aero-416-project">
+            <div class="academic-pair-cell academic-aero-416-project" id="aero416-planned-cell" hidden>
               <p class="academic-card-type">Project</p>
               <ol class="profile-records" aria-label="Planned AERO 416 project">
                 <li class="profile-milestone profile-milestone-project profile-milestone-unranked profile-project-palette profile-smoke-card profile-planned-card" id="aero416-project-record" data-record-status="planned">
@@ -132,6 +132,9 @@
               </ol>
             </div>
           </div>
+          <button class="academic-planned-toggle" id="planned-projects-toggle" type="button" aria-expanded="false" aria-controls="aero314-planned-cell aero416-planned-cell">
+            <span>Planned projects</span><span class="academic-planned-indicator" aria-hidden="true"></span>
+          </button>
         </section>
         <section class="academic-highlight-group academic-course-pair academic-kind-group" id="course-highlights" aria-labelledby="course-highlights-title">
           <h2 class="academic-subject-heading" id="course-highlights-title">Mathematics Course Highlights</h2>
@@ -188,7 +191,7 @@
                 </li>
               </ol>
             </div>
-            <div class="academic-pair-cell">
+            <div class="academic-pair-cell" id="math345-planned-cell" hidden>
               <p class="academic-card-type">Course</p>
               <ol class="profile-records" aria-label="Upcoming course highlight">
                 <li class="profile-milestone profile-planned-card profile-milestone-course profile-milestone-math profile-course-standard profile-smoke-card" id="upcoming-course-record-2" data-record-status="planned">
@@ -203,6 +206,9 @@
               </ol>
             </div>
           </div>
+          <button class="academic-planned-toggle" id="planned-courses-toggle" type="button" aria-expanded="false" aria-controls="math345-planned-cell">
+            <span>Planned course</span><span class="academic-planned-indicator" aria-hidden="true"></span>
+          </button>
         </section>
         <section class="academic-highlight-group academic-course-pair academic-kind-group academic-senior-group" id="aerospace-highlights" aria-labelledby="aerospace-highlights-title">
           <details class="academic-aero-disclosure" id="senior-capstone-disclosure">
@@ -324,6 +330,19 @@
           address.setSelectionRange(0, address.value.length);
           status.textContent = 'Address selected. Press Ctrl+C or Command+C to copy.';
         }
+      });
+    })();
+  </script>
+  <script>
+    (() => {
+      document.querySelectorAll('.academic-planned-toggle').forEach(button => {
+        const cells = button.getAttribute('aria-controls').split(/\s+/)
+          .map(id => document.getElementById(id));
+        button.addEventListener('click', () => {
+          const expanded = button.getAttribute('aria-expanded') !== 'true';
+          cells.forEach(cell => { cell.hidden = !expanded; });
+          button.setAttribute('aria-expanded', String(expanded));
+        });
       });
     })();
   </script>
