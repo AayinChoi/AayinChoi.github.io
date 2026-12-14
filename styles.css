@@ -6343,7 +6343,8 @@ html[data-theme="dark"] .academic-page .academic-contact-links .academic-resume-
 
 
 /* Future course names use the original Coming Soon typography. */
-html[data-theme] .academic-page #academic-profile #course-achievements :is(#project-highlights,#course-highlights) .profile-smoke-card .profile-future-course-name {
+html[data-theme] .academic-page #academic-profile #course-achievements :is(#project-highlights,#course-highlights,#aerospace-highlights) .profile-smoke-card .profile-future-course-name,
+html[data-theme] .academic-page #academic-profile #course-achievements .academic-project-frame > .capstone-course-code {
   display: block;
   margin: 0;
   color: #d0d3dc;
@@ -6364,7 +6365,8 @@ html[data-theme] .academic-page #academic-profile #course-achievements :is(#proj
   margin-top: 18px;
 }
 @media (forced-colors: active), print {
-  html[data-theme] .academic-page #academic-profile #course-achievements :is(#project-highlights,#course-highlights) .profile-smoke-card .profile-future-course-name {
+  html[data-theme] .academic-page #academic-profile #course-achievements :is(#project-highlights,#course-highlights,#aerospace-highlights) .profile-smoke-card .profile-future-course-name,
+html[data-theme] .academic-page #academic-profile #course-achievements .academic-project-frame > .capstone-course-code {
     color: CanvasText;
   }
 }
@@ -6587,4 +6589,25 @@ html[data-theme] .academic-page #academic-profile #course-achievements :is(#proj
     border-color: CanvasText;
     background: Canvas;
   }
+}
+
+
+/* Frame the upper assembled/exploded hand drawing without modifying the original photograph. */
+.portfolio-page .index-visual-lvp img {
+  position: absolute;
+  inset: 0;
+  object-fit: cover;
+  object-position: 50% 17%;
+  filter: none;
+  mix-blend-mode: normal;
+}
+html[data-theme] .academic-page #academic-profile #course-achievements .academic-project-frame > .capstone-course-code {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  text-align: center;
+  pointer-events: none;
 }

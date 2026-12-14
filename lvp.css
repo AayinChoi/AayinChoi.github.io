@@ -4294,3 +4294,12 @@ html[data-theme="light"] .course-grades-page .course-grade-card {
 @media (forced-colors: active), print {
   .lvp-page .project-course-link { border-color: CanvasText; background: Canvas; color: CanvasText; }
 }
+
+
+/* The representative hand drawing remains fully visible and uses its original photo tones. */
+.lvp-page .lvp-hand-layout-hero img {
+  object-fit: contain;
+  object-position: center;
+  filter: none;
+  mix-blend-mode: normal;
+}
