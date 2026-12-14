@@ -6592,12 +6592,12 @@ html[data-theme] .academic-page #academic-profile #course-achievements .academic
 }
 
 
-/* Frame the upper assembled/exploded hand drawing without modifying the original photograph. */
+/* Show the full original hand drawing and align the shared project code with the course-card inset. */
 .portfolio-page .index-visual-lvp img {
   position: absolute;
   inset: 0;
-  object-fit: cover;
-  object-position: 50% 17%;
+  object-fit: contain;
+  object-position: center;
   filter: none;
   mix-blend-mode: normal;
 }
@@ -6606,8 +6606,13 @@ html[data-theme] .academic-page #academic-profile #course-achievements .academic
   z-index: 1;
   inset: 0;
   display: grid;
-  place-items: center;
-  padding: 24px;
-  text-align: center;
+  place-items: center start;
+  padding: 24px clamp(32px, 4.5vw, 54px);
+  text-align: left;
   pointer-events: none;
+}
+@media (max-width: 620px) {
+  html[data-theme] .academic-page #academic-profile #course-achievements .academic-project-frame > .capstone-course-code {
+    padding-inline: 24px;
+  }
 }
