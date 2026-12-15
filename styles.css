@@ -6904,7 +6904,7 @@ html[data-theme] .academic-page #academic-profile #course-achievements .academic
 }
 /* Date typography and restrained, distinct frame metals. */
 #academic-honors :is(.profile-record-term-date, .profile-record-year) {
-  font-family: "Courgette", "Segoe Print", "Bradley Hand", cursive;
+  font-family: "Kalam", "Segoe Print", "Bradley Hand", cursive;
   font-weight: 400;
   font-style: normal;
 }
@@ -6931,6 +6931,10 @@ html[data-theme] .academic-page #academic-profile #course-achievements .academic
 }
 #academic-honors #honor-societies-record > .profile-record-emblem svg {
   color: #e0c4ce;
+}
+/* Match only the two non-Dean award names to their existing frame accents. */
+#academic-honors :is(#scholarships-record, #honor-societies-record) .profile-record-entry-name {
+  color: var(--record-accent);
 }
 /* Dean's List alone retains the green certificate frame. */
 #academic-honors #deans-list-record {
@@ -7025,6 +7029,10 @@ html[data-theme] .academic-page #academic-profile #course-achievements .academic
   }
 }
 @media (forced-colors: active) {
+  #academic-honors :is(#scholarships-record, #honor-societies-record) .profile-record-entry-name {
+    color: CanvasText;
+  }
+
   #academic-honors #scholarships-record,
   #academic-honors #honor-societies-record,
   #academic-honors #scholarships-record > .profile-record-emblem,
