@@ -6906,18 +6906,20 @@ html[data-theme] .academic-page #academic-profile #course-achievements .academic
 #academic-honors :is(.profile-record-term-date, .profile-record-entry-meta) {
   font-family: "Space Grotesk", "Avenir Next", "Segoe UI", sans-serif;
   font-weight: 500;
+  font-style: italic;
+  font-style: oblique 8deg;
 }
 #academic-honors #scholarships-record {
-  border-color: #9a886b;
-  --record-accent: #d8c7a8;
-  --record-line: #6b6252;
+  border-color: #85818e;
+  --record-accent: #cbc7d2;
+  --record-line: #625e6b;
 }
 #academic-honors #scholarships-record > .profile-record-emblem {
-  border-color: #9a886b;
-  color: #d8c7a8;
+  border-color: #85818e;
+  color: #cbc7d2;
 }
 #academic-honors #scholarships-record > .profile-record-emblem svg {
-  color: #d8c7a8;
+  color: #cbc7d2;
 }
 #academic-honors #honor-societies-record {
   border-color: #828a98;
