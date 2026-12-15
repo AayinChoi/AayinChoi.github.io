@@ -6728,19 +6728,13 @@ html[data-theme] .academic-page #academic-profile #course-achievements .academic
   min-height: 0;
   height: var(--recognition-card-height);
   margin: 0;
-  padding: 36px 18px 16px;
-  border: 1px solid #585a66;
+  padding: 34px 16px 14px;
+  border: 3px double #808275;
   border-radius: 12px;
   background: linear-gradient(135deg, #08080a 0%, #08080a 76%, #111114 100%);
   box-shadow: 0 12px 28px rgba(0,0,0,0.16), inset 0 1px 0 rgba(255,255,255,0.035);
   --record-accent: #d0d3dd;
-  --record-line: #4d4b50;
-}
-#academic-honors .profile-record-library > .profile-record-honor {
-  padding: 34px 16px 14px;
-  border: 3px double #94805a;
-  --record-accent: #dfc58d;
-  --record-line: #756444;
+  --record-line: #555a68;
 }
 #academic-honors .profile-record-library > .profile-record-scholarship {
   border-radius: 4px;
@@ -6765,28 +6759,19 @@ html[data-theme] .academic-page #academic-profile #course-achievements .academic
 #academic-honors .profile-record-emblem {
   position: absolute;
   z-index: 2;
-  top: -24px;
-  left: 18px;
-  width: 48px;
-  height: 48px;
-  border-color: #77716b;
-  background: #0c0d11;
-  color: #c9cdd9;
-  box-shadow: 0 0 0 5px #20232c;
-}
-#academic-honors .profile-record-honor .profile-record-emblem {
   top: -26px;
   left: 16px;
-  border-color: #9e875b;
-  box-shadow: 0 0 0 5px #20232c, inset 0 0 0 3px #0c0d11, inset 0 0 0 4px #766443;
+  width: 48px;
+  height: 48px;
+  border-color: #808275;
+  background: #0c0d11;
+  color: #a8c5aa;
+  box-shadow: 0 0 0 5px #20232c, inset 0 0 0 3px #0c0d11, inset 0 0 0 4px #656d64;
 }
 #academic-honors .profile-record-emblem svg {
   width: 35px;
   height: 35px;
-  color: #c9cdd9;
-}
-#academic-honors .profile-record-honor .profile-record-emblem svg {
-  color: #dfc58d;
+  color: #a8c5aa;
 }
 #academic-honors .profile-record-heading {
   display: grid;
@@ -6811,9 +6796,6 @@ html[data-theme] .academic-page #academic-profile #course-achievements .academic
   line-height: 1.25;
   letter-spacing: -0.02em;
 }
-#academic-honors .profile-record-honor .profile-record-heading h5 {
-  color: #efd5a0;
-}
 #academic-honors .profile-record-register {
   display: flex;
   flex: 1;
@@ -6821,11 +6803,6 @@ html[data-theme] .academic-page #academic-profile #course-achievements .academic
   min-width: 0;
   padding-top: 12px;
   border-top: 1px solid var(--record-line);
-}
-#academic-honors .profile-record-honor .profile-record-register {
-  border-top-style: double;
-  border-top-width: 3px;
-  padding-top: 10px;
 }
 #academic-honors .profile-record-items {
   display: grid;
@@ -6844,11 +6821,11 @@ html[data-theme] .academic-page #academic-profile #course-achievements .academic
   min-width: 0;
   height: var(--recognition-entry-height);
   padding: 8px 12px;
-  border: 1px solid #605b54;
+  border: 1px solid #5d6468;
   border-radius: 5px;
   background:
-    linear-gradient(139deg, transparent 0 70%, rgba(216,195,153,0.055) 70% 82%, transparent 82%),
-    linear-gradient(135deg, #1c1c20, #111216 80%);
+    linear-gradient(139deg, transparent 0 70%, rgba(195,204,224,0.045) 70% 82%, transparent 82%),
+    linear-gradient(135deg, #1b1c20, #111216 80%);
   box-shadow: inset 0 1px 0 rgba(255,255,255,0.08);
 }
 #academic-honors .profile-record-unit::after {
@@ -6859,28 +6836,22 @@ html[data-theme] .academic-page #academic-profile #course-achievements .academic
   width: 15px;
   height: 15px;
   border-top-right-radius: 4px;
-  background: linear-gradient(135deg, #35312a, #bba375);
+  background: linear-gradient(135deg, #303641, #aeb6c9);
   clip-path: polygon(0 0, 100% 0, 100% 100%);
   pointer-events: none;
 }
-/* Wide semester strips read as a single date, alongside the other records. */
-#academic-honors .profile-record-term {
-  flex-direction: row;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  border-color: #596173;
-  background:
-    linear-gradient(139deg, transparent 0 70%, rgba(195,204,224,0.045) 70% 82%, transparent 82%),
-    linear-gradient(135deg, #191c22, #101216 80%);
-}
-#academic-honors .profile-record-term::after {
-  background: linear-gradient(135deg, #303641, #aeb6c9);
+/* Award titles lead every strip; semester dates remain on one neutral line. */
+#academic-honors .profile-record-term-date {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+  margin-top: auto;
 }
 #academic-honors .profile-record-term-season {
-  color: #f1eee6;
+  color: #dde1e8;
   font-size: 1.1875rem;
-  font-weight: 650;
+  font-weight: 550;
   line-height: 1.3;
   letter-spacing: 0.035em;
   text-transform: uppercase;
@@ -6888,13 +6859,12 @@ html[data-theme] .academic-page #academic-profile #course-achievements .academic
 #academic-honors .profile-record-term-year {
   display: block;
   margin-top: 0;
-  padding: 0 0 0 12px;
-  border-top: 0;
-  border-left: 1px solid #545d6e;
+  padding: 0;
+  border: 0;
   color: #cdd3df;
   font-size: 1.1875rem;
-  font-weight: 550;
-  line-height: 1.15;
+  font-weight: 500;
+  line-height: 1.3;
   letter-spacing: -0.025em;
   font-variant-numeric: tabular-nums;
 }
@@ -6976,7 +6946,7 @@ html[data-theme] .academic-page #academic-profile #course-achievements .academic
   #academic-honors .recognition-institution-code {
     display: none;
   }
-  #academic-honors :is(.recognition-institution-heading h4, .recognition-institution-heading h4 span, .profile-record-kind, .profile-record-heading h5, .profile-record-term-season, .profile-record-term-year, .profile-record-entry-name, .profile-record-entry-description, .profile-record-entry-meta, .profile-record-year, .profile-record-emblem svg) {
+  #academic-honors :is(.recognition-institution-heading h4, .recognition-institution-heading h4 span, .profile-record-kind, .profile-record-heading h5, .profile-record-term-date, .profile-record-term-season, .profile-record-term-year, .profile-record-entry-name, .profile-record-entry-description, .profile-record-entry-meta, .profile-record-year, .profile-record-emblem svg) {
     color: CanvasText;
   }
 }
