@@ -6728,8 +6728,8 @@ html[data-theme] .academic-page #academic-profile #course-achievements .academic
   min-height: 0;
   height: var(--recognition-card-height);
   margin: 0;
-  padding: 34px 16px 14px;
-  border: 3px double #808275;
+  padding: 36px 18px 16px;
+  border: 1px solid #585a66;
   border-radius: 12px;
   background: linear-gradient(135deg, #08080a 0%, #08080a 76%, #111114 100%);
   box-shadow: 0 12px 28px rgba(0,0,0,0.16), inset 0 1px 0 rgba(255,255,255,0.035);
@@ -6759,19 +6759,19 @@ html[data-theme] .academic-page #academic-profile #course-achievements .academic
 #academic-honors .profile-record-emblem {
   position: absolute;
   z-index: 2;
-  top: -26px;
-  left: 16px;
+  top: -24px;
+  left: 18px;
   width: 48px;
   height: 48px;
-  border-color: #808275;
+  border-color: #77716b;
   background: #0c0d11;
-  color: #a8c5aa;
-  box-shadow: 0 0 0 5px #20232c, inset 0 0 0 3px #0c0d11, inset 0 0 0 4px #656d64;
+  color: #c9cdd9;
+  box-shadow: 0 0 0 5px #20232c;
 }
 #academic-honors .profile-record-emblem svg {
   width: 35px;
   height: 35px;
-  color: #a8c5aa;
+  color: #c9cdd9;
 }
 #academic-honors .profile-record-heading {
   display: grid;
@@ -6902,6 +6902,64 @@ html[data-theme] .academic-page #academic-profile #course-achievements .academic
   font-weight: 500;
   font-variant-numeric: tabular-nums;
 }
+/* Dean's List alone retains the green certificate frame. */
+#academic-honors #deans-list-record {
+  padding: 34px 16px 14px;
+  border: 3px double #808275;
+}
+#academic-honors #deans-list-record > .profile-record-emblem {
+  top: -26px;
+  left: 16px;
+  border-color: #808275;
+  color: #a8c5aa;
+  box-shadow: 0 0 0 5px #20232c, inset 0 0 0 3px #0c0d11, inset 0 0 0 4px #656d64;
+}
+#academic-honors #deans-list-record > .profile-record-emblem svg {
+  color: #a8c5aa;
+}
+/* Static, vector award plaques keep dates plain and readable. */
+#academic-honors #deans-list-record .profile-record-unit {
+  isolation: isolate;
+  padding: 12px 14px;
+  border-color: #776a50;
+  background:
+    linear-gradient(125deg, transparent 0 66%, rgba(232,212,175,0.04) 66% 79%, transparent 79%),
+    linear-gradient(135deg, #171719, #0c0d10 82%);
+  box-shadow: inset 3px 0 0 #b89c65, inset 0 1px 0 rgba(255,243,213,0.08);
+}
+#academic-honors #deans-list-record .profile-record-unit::after {
+  background: linear-gradient(135deg, #3f392d, #c3aa78);
+}
+#academic-honors #deans-list-record .profile-record-unit > :not(.profile-record-award-laurel) {
+  position: relative;
+  z-index: 1;
+}
+#academic-honors #deans-list-record .profile-record-entry-name {
+  width: fit-content;
+  max-width: 100%;
+  color: #efd5a0;
+  font-size: 1.375rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  background: linear-gradient(172deg, #cdb178, #efd5a0 35%, #f7e4bc 50%, #d0b47c 82%, #ead09d);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: none;
+}
+#academic-honors #deans-list-record .profile-record-award-laurel {
+  position: absolute;
+  z-index: 0;
+  top: 50%;
+  right: 10px;
+  width: clamp(64px, 6vw, 88px);
+  height: auto;
+  color: #d5bd88;
+  opacity: 0.13;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
 @media (max-width: 1000px) {
   #academic-honors.profile-recognition-institutions {
     --recognition-columns: 2;
@@ -6931,8 +6989,29 @@ html[data-theme] .academic-page #academic-profile #course-achievements .academic
   #academic-honors .profile-record-unit {
     padding-inline: 8px;
   }
+  #academic-honors #deans-list-record .profile-record-award-laurel {
+    width: 52px;
+    opacity: 0.1;
+  }
 }
 @media (forced-colors: active) {
+  #academic-honors #deans-list-record,
+  #academic-honors #deans-list-record > .profile-record-emblem,
+  #academic-honors #deans-list-record .profile-record-unit {
+    border-color: CanvasText;
+    background: Canvas;
+    box-shadow: none;
+  }
+  #academic-honors #deans-list-record > .profile-record-emblem svg,
+  #academic-honors #deans-list-record .profile-record-entry-name {
+    color: CanvasText;
+    background: none;
+    -webkit-text-fill-color: CanvasText;
+  }
+  #academic-honors #deans-list-record .profile-record-award-laurel,
+  #academic-honors #deans-list-record .profile-record-unit::after {
+    display: none;
+  }
   #academic-honors .recognition-institution::before,
   #academic-honors .profile-record-library > .profile-record,
   #academic-honors .profile-record-unit,
