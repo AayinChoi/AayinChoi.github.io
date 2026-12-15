@@ -6851,8 +6851,8 @@ html[data-theme] .academic-page #academic-profile #course-achievements .academic
 #academic-honors .profile-record-term-season {
   color: #dde1e8;
   font-size: 1.3125rem;
-  font-weight: 400;
-  line-height: 1.35;
+  font-weight: 500;
+  line-height: 1.4;
   letter-spacing: 0;
   text-transform: none;
 }
@@ -6863,8 +6863,8 @@ html[data-theme] .academic-page #academic-profile #course-achievements .academic
   border: 0;
   color: #cdd3df;
   font-size: 1.3125rem;
-  font-weight: 400;
-  line-height: 1.35;
+  font-weight: 500;
+  line-height: 1.4;
   letter-spacing: 0;
   font-variant-numeric: tabular-nums;
 }
@@ -6899,14 +6899,16 @@ html[data-theme] .academic-page #academic-profile #course-achievements .academic
 #academic-honors .profile-record-year {
   color: #cdd3df;
   font-size: 1rem;
-  font-weight: 400;
+  font-weight: 500;
   font-variant-numeric: tabular-nums;
 }
 /* Date typography and restrained, distinct frame metals. */
 #academic-honors :is(.profile-record-term-date, .profile-record-year) {
-  font-family: "Kalam", "Segoe Print", "Bradley Hand", cursive;
-  font-weight: 400;
-  font-style: normal;
+  font-family: "Newsreader", Georgia, "Times New Roman", serif;
+  font-weight: 500;
+  font-style: italic;
+  font-synthesis: none;
+  font-optical-sizing: auto;
 }
 #academic-honors #scholarships-record {
   border-color: #7088a8;
