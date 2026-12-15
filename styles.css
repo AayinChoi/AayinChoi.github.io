@@ -6616,3 +6616,49 @@ html[data-theme] .academic-page #academic-profile #course-achievements .academic
     padding-inline: 24px;
   }
 }
+
+
+/* The fifth recognition continues the existing map onto a second row. */
+@media (min-width: 621px) {
+  .profile-roadmap .profile-roadmap-list-continued {
+    row-gap: 56px;
+  }
+  .profile-roadmap-list-continued > .profile-record:nth-child(4)::after {
+    display: block;
+    top: 100%;
+    left: 48px;
+    right: auto;
+    width: 1px;
+    height: 56px;
+  }
+}
+@media (min-width: 901px) {
+  .profile-roadmap-list-continued > .profile-record:nth-child(5) {
+    grid-column: 4;
+  }
+}
+@media (min-width: 621px) and (max-width: 900px) {
+  .profile-roadmap-list-continued > .profile-record:nth-child(3) {
+    grid-column: 2;
+    grid-row: 2;
+  }
+  .profile-roadmap-list-continued > .profile-record:nth-child(4) {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  .profile-roadmap-list-continued > .profile-record:nth-child(5) {
+    grid-column: 1;
+    grid-row: 3;
+  }
+  .profile-roadmap-list-continued > .profile-record:nth-child(2)::after {
+    display: block;
+    top: 100%;
+    left: 48px;
+    right: auto;
+    width: 1px;
+    height: 56px;
+  }
+  .profile-roadmap-list-continued > .profile-record:nth-child(3)::after {
+    left: calc(-100% - 24px + 48px);
+  }
+}
