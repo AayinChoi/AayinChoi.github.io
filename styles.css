@@ -6619,9 +6619,9 @@ html[data-theme] .academic-page #academic-profile #course-achievements .academic
 
 /* School groups share one card scale and one record-tile scale. */
 #academic-honors.profile-recognition-institutions {
-  --recognition-card-height: 328px;
-  --recognition-entry-height: 88px;
-  --recognition-columns: 4;
+  --recognition-card-height: 376px;
+  --recognition-entry-height: 116px;
+  --recognition-columns: 3;
   padding: 30px clamp(24px, 4.5vw, 54px) 36px;
 }
 #academic-honors .roadmap-records {
@@ -6647,7 +6647,10 @@ html[data-theme] .academic-page #academic-profile #course-achievements .academic
   pointer-events: none;
 }
 #academic-honors .recognition-institution-erau {
-  grid-column: span 3;
+  grid-column: 1 / -1;
+}
+#academic-honors .recognition-institution[hidden] {
+  display: none;
 }
 #academic-honors .recognition-institution-dsc {
   grid-column: span 1;
@@ -6687,10 +6690,10 @@ html[data-theme] .academic-page #academic-profile #course-achievements .academic
   display: block;
   margin-top: 7px;
   color: #bdc3d1;
-  font-size: 0.6875rem;
+  font-size: 0.8125rem;
   font-weight: 550;
   line-height: 1.4;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.09em;
   text-transform: uppercase;
 }
 #academic-honors .recognition-institution-code {
@@ -6725,7 +6728,7 @@ html[data-theme] .academic-page #academic-profile #course-achievements .academic
   min-height: 0;
   height: var(--recognition-card-height);
   margin: 0;
-  padding: 40px 18px 18px;
+  padding: 36px 18px 16px;
   border: 1px solid #585a66;
   border-radius: 12px;
   background: linear-gradient(135deg, #08080a 0%, #08080a 76%, #111114 100%);
@@ -6734,7 +6737,7 @@ html[data-theme] .academic-page #academic-profile #course-achievements .academic
   --record-line: #4d4b50;
 }
 #academic-honors .profile-record-library > .profile-record-honor {
-  padding: 38px 16px 16px;
+  padding: 34px 16px 14px;
   border: 3px double #94805a;
   --record-accent: #dfc58d;
   --record-line: #756444;
@@ -6793,8 +6796,8 @@ html[data-theme] .academic-page #academic-profile #course-achievements .academic
   min-width: 0;
 }
 #academic-honors .profile-record .profile-record-kind {
-  color: #aeb5c5;
-  font-size: 0.65625rem;
+  color: #c1c7d3;
+  font-size: 0.75rem;
   font-weight: 600;
   line-height: 1.35;
   letter-spacing: 0.06em;
@@ -6803,7 +6806,7 @@ html[data-theme] .academic-page #academic-profile #course-achievements .academic
 #academic-honors .profile-record-heading h5 {
   margin: 0;
   color: #e2e3e9;
-  font-size: 1.0625rem;
+  font-size: 1.25rem;
   font-weight: 650;
   line-height: 1.25;
   letter-spacing: -0.02em;
@@ -6837,10 +6840,10 @@ html[data-theme] .academic-page #academic-profile #course-achievements .academic
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 5px;
   min-width: 0;
   height: var(--recognition-entry-height);
-  padding: 6px 10px;
+  padding: 8px 12px;
   border: 1px solid #605b54;
   border-radius: 5px;
   background:
@@ -6866,23 +6869,31 @@ html[data-theme] .academic-page #academic-profile #course-achievements .academic
   align-items: center;
   justify-content: space-between;
   gap: 12px;
+  border-color: #596173;
+  background:
+    linear-gradient(139deg, transparent 0 70%, rgba(195,204,224,0.045) 70% 82%, transparent 82%),
+    linear-gradient(135deg, #191c22, #101216 80%);
+}
+#academic-honors .profile-record-term::after {
+  background: linear-gradient(135deg, #303641, #aeb6c9);
 }
 #academic-honors .profile-record-term-season {
-  color: #d1d3de;
-  font-size: 0.8125rem;
-  font-weight: 550;
+  color: #f1eee6;
+  font-size: 1.1875rem;
+  font-weight: 650;
   line-height: 1.3;
-  letter-spacing: 0.045em;
+  letter-spacing: 0.035em;
+  text-transform: uppercase;
 }
 #academic-honors .profile-record-term-year {
   display: block;
   margin-top: 0;
   padding: 0 0 0 12px;
   border-top: 0;
-  border-left: 1px solid #61543d;
-  color: #efd5a0;
-  font-size: 1.375rem;
-  font-weight: 650;
+  border-left: 1px solid #545d6e;
+  color: #cdd3df;
+  font-size: 1.1875rem;
+  font-weight: 550;
   line-height: 1.15;
   letter-spacing: -0.025em;
   font-variant-numeric: tabular-nums;
@@ -6890,17 +6901,17 @@ html[data-theme] .academic-page #academic-profile #course-achievements .academic
 #academic-honors .profile-record-entry-name {
   display: block;
   margin: 0;
-  color: #e6e4dd;
-  font-size: 0.8125rem;
+  color: #efd5a0;
+  font-size: 1.1875rem;
   font-weight: 650;
-  line-height: 1.3;
+  line-height: 1.25;
   overflow-wrap: anywhere;
 }
 #academic-honors .profile-record-entry-description {
   margin: 0;
-  color: #c0c6d4;
-  font-size: 0.75rem;
-  line-height: 1.35;
+  color: #d0d5df;
+  font-size: 0.875rem;
+  line-height: 1.4;
   overflow-wrap: anywhere;
 }
 #academic-honors .profile-record-entry-meta {
@@ -6911,31 +6922,17 @@ html[data-theme] .academic-page #academic-profile #course-achievements .academic
   margin-top: auto;
   padding-top: 0;
   border-top: 0;
-  color: #bfc6d5;
-  font-size: 0.6875rem;
-  line-height: 1.3;
+  color: #c5ccd9;
+  font-size: 0.8125rem;
+  line-height: 1.4;
 }
 #academic-honors .profile-record-year {
-  color: #efd5a0;
-  font-size: 0.75rem;
-  font-weight: 600;
+  color: #cdd3df;
+  font-size: 0.875rem;
+  font-weight: 500;
   font-variant-numeric: tabular-nums;
 }
-@media (max-width: 1120px) {
-  #academic-honors.profile-recognition-institutions {
-    --recognition-columns: 3;
-  }
-  #academic-honors .recognition-institution {
-    grid-column: 1 / -1;
-  }
-  #academic-honors .recognition-institution-dsc .profile-record-library {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-  #academic-honors .roadmap-records {
-    row-gap: 40px;
-  }
-}
-@media (max-width: 900px) {
+@media (max-width: 1000px) {
   #academic-honors.profile-recognition-institutions {
     --recognition-columns: 2;
   }
@@ -6944,7 +6941,7 @@ html[data-theme] .academic-page #academic-profile #course-achievements .academic
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
-@media (max-width: 620px) {
+@media (max-width: 680px) {
   #academic-honors.profile-recognition-institutions {
     --recognition-columns: 1;
     padding: 24px 20px 28px;
