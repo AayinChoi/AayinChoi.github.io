@@ -6850,10 +6850,10 @@ html[data-theme] .academic-page #academic-profile #course-achievements .academic
 }
 #academic-honors .profile-record-term-season {
   color: #dde1e8;
-  font-size: 1.1875rem;
-  font-weight: 500;
-  line-height: 1.3;
-  letter-spacing: 0.01em;
+  font-size: 1.3125rem;
+  font-weight: 400;
+  line-height: 1.35;
+  letter-spacing: 0;
   text-transform: none;
 }
 #academic-honors .profile-record-term-year {
@@ -6862,10 +6862,10 @@ html[data-theme] .academic-page #academic-profile #course-achievements .academic
   padding: 0;
   border: 0;
   color: #cdd3df;
-  font-size: 1.1875rem;
-  font-weight: 500;
-  line-height: 1.3;
-  letter-spacing: 0.005em;
+  font-size: 1.3125rem;
+  font-weight: 400;
+  line-height: 1.35;
+  letter-spacing: 0;
   font-variant-numeric: tabular-nums;
 }
 #academic-honors .profile-record-entry-name {
@@ -6898,40 +6898,39 @@ html[data-theme] .academic-page #academic-profile #course-achievements .academic
 }
 #academic-honors .profile-record-year {
   color: #cdd3df;
-  font-size: 0.875rem;
-  font-weight: 500;
+  font-size: 1rem;
+  font-weight: 400;
   font-variant-numeric: tabular-nums;
 }
 /* Date typography and restrained, distinct frame metals. */
-#academic-honors :is(.profile-record-term-date, .profile-record-entry-meta) {
-  font-family: "Space Grotesk", "Avenir Next", "Segoe UI", sans-serif;
-  font-weight: 500;
-  font-style: italic;
-  font-style: oblique 8deg;
+#academic-honors :is(.profile-record-term-date, .profile-record-year) {
+  font-family: "Courgette", "Segoe Print", "Bradley Hand", cursive;
+  font-weight: 400;
+  font-style: normal;
 }
 #academic-honors #scholarships-record {
-  border-color: #85818e;
-  --record-accent: #cbc7d2;
-  --record-line: #625e6b;
+  border-color: #7088a8;
+  --record-accent: #bfd0e6;
+  --record-line: #52647f;
 }
 #academic-honors #scholarships-record > .profile-record-emblem {
-  border-color: #85818e;
-  color: #cbc7d2;
+  border-color: #7088a8;
+  color: #bfd0e6;
 }
 #academic-honors #scholarships-record > .profile-record-emblem svg {
-  color: #cbc7d2;
+  color: #bfd0e6;
 }
 #academic-honors #honor-societies-record {
-  border-color: #828a98;
-  --record-accent: #c9d0df;
-  --record-line: #606878;
+  border-color: #a17c88;
+  --record-accent: #e0c4ce;
+  --record-line: #735964;
 }
 #academic-honors #honor-societies-record > .profile-record-emblem {
-  border-color: #828a98;
-  color: #c9d0df;
+  border-color: #a17c88;
+  color: #e0c4ce;
 }
 #academic-honors #honor-societies-record > .profile-record-emblem svg {
-  color: #c9d0df;
+  color: #e0c4ce;
 }
 /* Dean's List alone retains the green certificate frame. */
 #academic-honors #deans-list-record {
