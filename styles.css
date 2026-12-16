@@ -7647,8 +7647,7 @@ html[data-theme] .academic-page #academic-profile #course-achievements .academic
 
   /* EGR 120's neutral supporting copy, with small, deliberate gold accents. */
   html[data-theme="dark"] .academic-page #academic-profile #course-highlights :is(#calculus-record, #calculus-iii-record) :is(.profile-milestone-context, .profile-course-meta) { color: #c3c6c9; }
-  html[data-theme="dark"] .academic-page #academic-profile #course-highlights :is(#calculus-record, #calculus-iii-record) .profile-milestone-context strong,
-  html[data-theme="dark"] .academic-page #academic-profile #course-highlights :is(#calculus-record, #calculus-iii-record) .profile-course-accent { color: #efd5a0; }
+  html[data-theme="dark"] .academic-page #academic-profile #course-highlights :is(#calculus-record, #calculus-iii-record) .profile-milestone-context strong { color: #efd5a0; }
 }
 @media (max-width: 480px) {
   .portfolio-highlights .portfolio-gallery .dsc-sequence-viewport[data-compact="true"] .dsc-sequence-card { padding: 17px 18px; }
@@ -7656,4 +7655,18 @@ html[data-theme] .academic-page #academic-profile #course-achievements .academic
 @media (forced-colors: active), print {
   .portfolio-highlights .portfolio-gallery .dsc-sequence-card,
   .portfolio-highlights .portfolio-gallery .dsc-sequence-viewport[data-compact] > .dsc-sequence-card { grid-template-columns: minmax(0, 1fr); grid-template-areas: "school" "title" "result" "context" "meta"; grid-template-rows: auto; height: auto; }
+}
+
+/* Academic distinctions: platinum facets with restrained champagne edges. */
+@media screen and (forced-colors: none) {
+  html[data-theme="dark"] .academic-page #academic-profile #course-achievements :is(#calculus-record, #calculus-iii-record, #catia-record) {
+    --smoke-rim: #bfa66f;
+    --smoke-border-rgb: 191,166,111;
+    border-color: #bfa66f;
+  }
+  html[data-theme="dark"] .academic-page #academic-profile #course-achievements :is(#calculus-record, #calculus-iii-record, #catia-record)::before { border-color: rgba(213,190,140,.18); }
+  html[data-theme="dark"] .academic-page #academic-profile #course-achievements :is(#calculus-record, #calculus-iii-record) .profile-milestone-title h3 { color: #e9ebef; }
+  html[data-theme="dark"] .academic-page #academic-profile #course-achievements :is(#calculus-record, #calculus-iii-record, #catia-record) :is(.profile-milestone-context, .profile-course-meta, .profile-project-output) { color: #c3c6c9; }
+  html[data-theme="dark"] .academic-page #academic-profile #course-achievements :is(#calculus-record, #calculus-iii-record, #catia-record) .profile-milestone-score > span { color: #bfc5ce; }
+  html[data-theme="dark"] .academic-page #academic-profile #course-achievements :is(#calculus-record, #calculus-iii-record, #catia-record) .profile-milestone-context strong { color: #e6d4aa; }
 }
