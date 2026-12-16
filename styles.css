@@ -7239,45 +7239,85 @@ html[data-theme] .academic-page #academic-profile #course-achievements .academic
 }
 
 
-/* A quiet footer link belongs to the recognition group, without a fourth card. */
+/* A compact introduction connects the ERAU profile to its separate summer record. */
 .academic-page #academic-honors .academic-related-record {
-  display: flex;
-  justify-content: flex-end;
-  margin-top: 14px;
-  padding-top: 8px;
-  border-top: 1px solid rgba(174, 187, 206, 0.12);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 20px 28px;
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid #414956;
+}
+.academic-page #academic-honors .academic-dsc-record-copy {
+  min-width: 0;
+}
+.academic-page #academic-honors .academic-dsc-record-copy h4 {
+  margin: 0 0 5px;
+  color: #dde4ee;
+  font-size: 1.1875rem;
+  font-weight: 650;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+}
+.academic-page #academic-honors .academic-dsc-record-term {
+  margin: 0 0 6px;
+  color: #9fb5cb;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.academic-page #academic-honors .academic-dsc-record-summary {
+  margin: 0;
+  color: #c1cad7;
+  font-size: 0.875rem;
+  line-height: 1.55;
 }
 .academic-page #academic-honors .academic-dsc-record-link {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  justify-content: space-between;
+  gap: 16px;
   max-width: 100%;
-  min-height: 32px;
-  padding: 4px 0 4px 8px;
-  border: 0;
-  border-radius: 2px;
-  background: transparent;
-  color: #a7b3c2;
-  font-size: 0.8125rem;
-  font-weight: 500;
+  min-height: 44px;
+  padding: 10px 16px;
+  border: 1px solid #657d95;
+  border-radius: 6px;
+  background: linear-gradient(135deg, #14202a, #0c151e);
+  box-shadow: inset 0 1px 0 rgba(202,219,235,0.08);
+  color: #d1dfed;
+  font-size: 0.875rem;
+  font-weight: 650;
   line-height: 1.4;
   text-decoration: none;
-  text-underline-offset: 4px;
 }
 .academic-page #academic-honors .academic-dsc-record-link > span:first-child {
   min-width: 0;
 }
 .academic-page #academic-honors .academic-dsc-record-link > span[aria-hidden] {
   flex: 0 0 auto;
-  font-size: 0.9375rem;
+  color: #a9c6df;
+  font-size: 1.125rem;
 }
 .academic-page #academic-honors .academic-dsc-record-link:hover {
-  color: #d0dbe8;
-  text-decoration: underline;
+  border-color: #8cabc6;
+  background: #1b2b39;
+  color: #edf4fa;
 }
 .academic-page #academic-honors .academic-dsc-record-link:focus-visible {
   outline: 2px solid #b4d4e8;
   outline-offset: 4px;
+}
+@media (max-width: 640px) {
+  .academic-page #academic-honors .academic-related-record {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+  .academic-page #academic-honors .academic-dsc-record-link {
+    justify-self: start;
+  }
 }
 /* Basic reading layout only; the DSC page design will be developed separately. */
 .dsc-record-page .dsc-record-content {
@@ -7289,6 +7329,13 @@ html[data-theme] .academic-page #academic-profile #course-achievements .academic
   font-weight: 650;
   line-height: 1.2;
   letter-spacing: -0.025em;
+}
+.dsc-record-page .dsc-record-summary {
+  max-width: 68ch;
+  margin: 0 0 24px;
+  color: #c1cad7;
+  font-size: 1rem;
+  line-height: 1.6;
 }
 .dsc-record-page .dsc-awards-list {
   margin: 0 0 28px;
@@ -7304,7 +7351,20 @@ html[data-theme] .academic-page #academic-profile #course-achievements .academic
   text-underline-offset: 4px;
 }
 @media (forced-colors: active) {
+  .academic-page #academic-honors .academic-related-record {
+    border-color: CanvasText;
+  }
+  .academic-page #academic-honors :is(.academic-dsc-record-copy h4, .academic-dsc-record-term, .academic-dsc-record-summary),
+  .dsc-record-page .dsc-record-summary {
+    color: CanvasText;
+  }
   .academic-page #academic-honors .academic-dsc-record-link {
+    border-color: LinkText;
+    background: Canvas;
+    box-shadow: none;
+    color: LinkText;
+  }
+  .academic-page #academic-honors .academic-dsc-record-link > span[aria-hidden] {
     color: LinkText;
   }
   .dsc-record-page .dsc-record-back {
