@@ -7,7 +7,9 @@
   <title>Aayin Choi | Aerospace Engineering Portfolio</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <script src="theme.js?v=cf769fe38f"></script>
-  <link rel="stylesheet" href="styles.css?v=bd911be3d0">
+  <link rel="stylesheet" href="styles.css?v=1723121dd1">
+  <script src="project-smoke.js?v=e76c37e8cf" defer></script>
+  <script src="achievement-carousel.js?v=3f244a9c84" defer></script>
 </head>
 <body id="top" class="portfolio-page">
   <header class="site-header site-header-with-nav">
@@ -158,6 +160,49 @@
         </article>
       </div>
     </section>
+
+    <section class="portfolio-highlights shell" aria-labelledby="portfolio-gallery-title">
+      <div class="dsc-calculus-series achievement-carousel portfolio-gallery" data-initial-index="1" role="region" aria-labelledby="portfolio-gallery-title" aria-roledescription="carousel">
+        <header class="dsc-series-heading">
+          <div><p class="dsc-section-kicker">Embry-Riddle Aeronautical University</p><h2 id="portfolio-gallery-title">Selected Highlights</h2></div>
+          <div class="dsc-sequence-controls" aria-label="Browse selected highlights" hidden>
+            <button type="button" data-sequence-step="-1" aria-label="Previous highlight" aria-controls="portfolio-gallery-stage">←</button>
+            <button type="button" data-sequence-step="1" aria-label="Next highlight" aria-controls="portfolio-gallery-stage">→</button>
+          </div>
+        </header>
+        <p class="dsc-sequence-help" id="portfolio-gallery-help">Drag to explore.</p>
+        <div class="dsc-sequence-viewport" id="portfolio-gallery-stage" aria-describedby="portfolio-gallery-help">
+          <a class="dsc-sequence-card profile-milestone-course profile-record-distinction" id="gallery-calculus-i" href="calculus-i.html" draggable="false" aria-label="Calculus I: 108.19 out of 100, highest overall grade across all MA 241 sections taught by Dr. Wells. View record." data-selection-label="Calculus I · MA 241">
+            <header class="dsc-card-school"><div><strong>Course</strong></div><span class="dsc-card-school-code">MA 241</span></header>
+            <div class="profile-milestone-title"><div><h3>Calculus I</h3></div><span class="dsc-card-badge profile-course-rank-square" aria-label="Rank number one"><span aria-hidden="true">1</span></span></div>
+            <p class="profile-milestone-score" data-final-score="108.19"><strong>108.19</strong><span>/ 100</span></p>
+            <p class="profile-milestone-context">Highest course grade · All Dr. Wells’ sections</p>
+            <p class="profile-course-meta"><span>Embry-Riddle</span><span>Spring 2026</span></p>
+          </a>
+          <a class="dsc-sequence-card profile-milestone-course profile-record-distinction is-selected" id="gallery-calculus-iii" href="calculus-iii.html" draggable="false" aria-label="Calculus III: 101.03 out of 100, highest overall grade across all MATH 243 sections taught by Dr. Wells. View record." aria-current="true" data-selection-label="Calculus III · MATH 243">
+            <header class="dsc-card-school"><div><strong>Course</strong></div><span class="dsc-card-school-code">MATH 243</span></header>
+            <div class="profile-milestone-title"><div><h3>Calculus III</h3></div><span class="dsc-card-badge profile-course-rank-square" aria-label="Rank number one"><span aria-hidden="true">1</span></span></div>
+            <p class="profile-milestone-score" data-final-score="101.03"><strong>101.03</strong><span>/ 100</span></p>
+            <p class="profile-milestone-context">Highest course grade · All Dr. Wells’ sections</p>
+            <p class="profile-course-meta"><span>Embry-Riddle</span><span>Fall 2026</span></p>
+          </a>
+          <a class="dsc-sequence-card profile-milestone-course profile-record-distinction" id="gallery-catia" href="catia-v5.html" draggable="false" aria-label="CATIA V5 EGR 120: 198 out of 200, highest final project score across all EGR 120 sections taught by the instructor. View project." data-selection-label="CATIA V5 · EGR 120">
+            <header class="dsc-card-school"><div><strong>Project</strong></div><span class="dsc-card-school-code">EGR 120</span></header>
+            <div class="profile-milestone-title"><div><h3>CATIA V5</h3></div><span class="dsc-card-badge profile-course-rank-square" aria-label="Rank number one"><span aria-hidden="true">1</span></span></div>
+            <p class="profile-milestone-score" data-final-score="198"><strong>198</strong><span>/ 200</span></p>
+            <p class="profile-milestone-context">Highest project score · All instructor sections</p>
+            <p class="profile-course-meta"><span>Embry-Riddle</span><span>Individual project</span></p>
+          </a>
+        </div>
+        <div class="dsc-sequence-choices" aria-label="Select a highlight" hidden>
+          <button type="button" data-sequence-index="0" aria-label="Show Calculus I" aria-controls="gallery-calculus-i" aria-pressed="false">Calculus I</button>
+          <button type="button" data-sequence-index="1" aria-label="Show Calculus III" aria-controls="gallery-calculus-iii" aria-pressed="true">Calculus III</button>
+          <button type="button" data-sequence-index="2" aria-label="Show CATIA V5" aria-controls="gallery-catia" aria-pressed="false">CATIA V5</button>
+        </div>
+        <p class="dsc-sequence-status" role="status" aria-live="polite" aria-atomic="true">Calculus III · MATH 243</p>
+      </div>
+    </section>
+
 
     <section class="portfolio-academic-link shell" aria-labelledby="academic-cta-title">
       <a class="academic-profile-cta" href="academic-profile.html" aria-labelledby="academic-cta-title" aria-describedby="academic-cta-description">
