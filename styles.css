@@ -7385,10 +7385,10 @@ html[data-theme] .academic-page #academic-profile #course-achievements .academic
   gap: 20px;
   min-width: 0;
   padding: 25px 28px;
-  border: 1px solid #9d8a63;
+  border: 1px solid #6c9fb8;
   border-radius: 12px;
   background: var(--calc-crystal-art), var(--calc-crystal-base);
-  box-shadow: inset 3px 0 0 #bea16a, inset 0 1px 0 rgba(239,217,173,0.08);
+  box-shadow: inset 3px 0 0 #88b9d1, inset 0 1px 0 rgba(186,219,239,0.08);
 }
 .dsc-record-page .dsc-honor-seal {
   display: grid;
@@ -7396,16 +7396,16 @@ html[data-theme] .academic-page #academic-profile #course-achievements .academic
   width: 60px;
   height: 60px;
   padding: 8px;
-  border: 1px solid #8d7c59;
+  border: 1px solid #6d96ab;
   border-radius: 50%;
   background: #101013;
-  color: #d5bd88;
+  color: #b6dff4;
 }
 .dsc-record-page .dsc-honor-laurel { width: 100%; height: 100%; }
 .dsc-record-page .dsc-honor-copy { min-width: 0; }
 .dsc-record-page .dsc-honor-kicker {
   margin: 0 0 7px;
-  color: #c8c2b6;
+  color: #b4c8d6;
   font-size: 0.6875rem;
   font-weight: 550;
   line-height: 1.4;
@@ -7414,7 +7414,7 @@ html[data-theme] .academic-page #academic-profile #course-achievements .academic
 }
 .dsc-record-page .dsc-primary-honor h2 {
   margin: 0;
-  color: #efd5a0;
+  color: #c7e9f8;
   font-size: clamp(1.75rem, 3vw, 2.125rem);
   font-weight: 650;
   line-height: 1.2;
@@ -7422,7 +7422,7 @@ html[data-theme] .academic-page #academic-profile #course-achievements .academic
 }
 .dsc-record-page .dsc-honor-term {
   margin: 0;
-  color: #d8d3ca;
+  color: #cedde8;
   font-size: 1.125rem;
   line-height: 1.4;
 }
