@@ -7670,7 +7670,7 @@ html[data-theme] .academic-page #academic-profile #course-achievements .academic
   html[data-theme="dark"] .academic-page #academic-profile #course-achievements :is(#calculus-record, #calculus-iii-record) .profile-milestone-title h3 { color: #e9ebef; }
   html[data-theme="dark"] .academic-page #academic-profile #course-achievements :is(#calculus-record, #calculus-iii-record, #catia-record) :is(.profile-milestone-context, .profile-course-meta, .profile-project-output) { color: #c3c6c9; }
   html[data-theme="dark"] .academic-page #academic-profile #course-achievements :is(#calculus-record, #calculus-iii-record, #catia-record) .profile-milestone-score > span { color: #bfc5ce; }
-  html[data-theme="dark"] .academic-page #academic-profile #course-achievements :is(#calculus-record, #calculus-iii-record, #catia-record) .profile-milestone-context strong { color: #e6d4aa; }
+  html[data-theme="dark"] .academic-page #academic-profile #course-achievements :is(#calculus-record, #calculus-iii-record, #catia-record) .profile-milestone-context strong { color: inherit; }
 }
 
 /* The same distinction finish, applied only to DSC's first-place course cards. */
@@ -7679,7 +7679,7 @@ html[data-theme] .academic-page #academic-profile #course-achievements .academic
   .dsc-record-page .dsc-sequence-card.profile-record-distinction .profile-milestone-title h3 { color: #e9ebef; }
   .dsc-record-page .dsc-sequence-card.profile-record-distinction :is(.profile-milestone-context, .profile-course-meta) { color: #c3c6c9; }
   .dsc-record-page .dsc-sequence-card.profile-record-distinction .profile-milestone-score > span { color: #bfc5ce; }
-  .dsc-record-page .dsc-sequence-card.profile-record-distinction .profile-milestone-context strong { color: #e6d4aa; }
+  .dsc-record-page .dsc-sequence-card.profile-record-distinction .profile-milestone-context strong { color: inherit; }
 }
 @media (forced-colors: active), print {
   .portfolio-highlights .portfolio-gallery .profile-project-rank-square { border-color: CanvasText; background: Canvas; color: CanvasText; box-shadow: none; text-shadow: none; }
