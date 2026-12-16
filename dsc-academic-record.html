@@ -8,7 +8,8 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <script src="theme.js?v=cf769fe38f"></script>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@1,500&amp;display=swap">
-  <link rel="stylesheet" href="styles.css?v=f86856697c">
+  <link rel="stylesheet" href="styles.css?v=7301067bb9">
+  <script src="project-smoke.js?v=08f8909a90" defer></script>
 </head>
 <body id="top" class="calculus-page calculus-feature-page course-standard-page dsc-record-page">
   <header class="site-header site-header-with-nav">
@@ -30,23 +31,14 @@
     </header>
 
     <div class="dsc-overview-grid">
-      <section class="dsc-transcript" aria-labelledby="dsc-transcript-title">
-        <header class="dsc-transcript-heading"><p class="dsc-section-kicker">Summer 2026 · Transient study</p><h2 id="dsc-transcript-title">Completed Coursework</h2></header>
-        <table class="dsc-transcript-table" aria-labelledby="dsc-transcript-title">
-          <colgroup><col class="dsc-transcript-course-col"><col class="dsc-transcript-credit-col"><col class="dsc-transcript-grade-col"></colgroup>
-          <thead><tr><th scope="col">Course</th><th scope="col">Credits</th><th scope="col">Grade</th></tr></thead>
-          <tbody>
-            <tr data-credits="4" data-grade="A">
-              <th scope="row"><a class="dsc-table-code" href="https://daytonastate.smartcatalogiq.com/en/2025-2026/college-catalog/course-descriptions/mac-mathematics/2000/mac2312c" target="_blank" rel="noopener" aria-label="MAC2312C official DSC course catalog">MAC2312C</a><span class="dsc-table-name">Calculus II and Lab</span><span class="dsc-table-note">10-week full term</span></th>
-              <td>4</td><td><strong>A</strong></td>
-            </tr>
-            <tr data-credits="3" data-grade="A">
-              <th scope="row"><a class="dsc-table-code" href="https://daytonastate.smartcatalogiq.com/en/2025-2026/college-catalog/course-descriptions/enc-english-language-and-lit/1000/enc1102" target="_blank" rel="noopener" aria-label="ENC1102 official DSC course catalog">ENC1102</a><span class="dsc-table-name">Writing with Research</span><span class="dsc-table-note">Research-based writing, source synthesis, and argument.</span><span class="dsc-table-note">Summer B · 6 weeks</span></th>
-              <td>3</td><td><strong>A</strong></td>
-            </tr>
-          </tbody>
-          <tfoot><tr><th scope="row">Total completed</th><td colspan="2"><strong>7 credits</strong></td></tr></tfoot>
-        </table>
+      <section class="dsc-summary-card" aria-labelledby="dsc-summary-title">
+        <header><p class="dsc-section-kicker">Summer 2026 · Transient study</p><h2 id="dsc-summary-title">Academic Summary</h2></header>
+        <dl class="dsc-summary-metrics" aria-label="Daytona State College totals only">
+          <div><dt>Courses</dt><dd data-course-count="2">2</dd></div>
+          <div><dt>Total credits</dt><dd data-total-credits="7">7</dd></div>
+          <div><dt>Final GPA</dt><dd data-final-gpa="4.00">4.00 <span>/ 4.00</span></dd></div>
+        </dl>
+        <p class="dsc-summary-scope">Daytona State College coursework only.</p>
       </section>
 
       <aside class="dsc-honor-card" aria-labelledby="dsc-honors-title">
@@ -62,47 +54,64 @@
       </aside>
     </div>
 
-    <section class="dsc-calculus-series" id="dsc-calculus-ii" aria-labelledby="dsc-series-title" data-motion="paused">
+    <details class="dsc-coursework-details">
+      <summary>Completed coursework · 2 courses</summary>
+      <ul class="dsc-coursework-list">
+        <li data-credits="4" data-grade="A">
+          <h3><a href="https://daytonastate.smartcatalogiq.com/en/2025-2026/college-catalog/course-descriptions/mac-mathematics/2000/mac2312c" target="_blank" rel="noopener">MAC2312C · Calculus II and Lab</a><span aria-label="Final grade A">A</span></h3>
+          <p>Integration techniques and applications, calculus in polar coordinates, sequences, and series.</p>
+          <p>4 credits · 10-week full term</p>
+        </li>
+        <li data-credits="3" data-grade="A">
+          <h3><a href="https://daytonastate.smartcatalogiq.com/en/2025-2026/college-catalog/course-descriptions/enc-english-language-and-lit/1000/enc1102" target="_blank" rel="noopener">ENC1102 · Writing with Research</a><span aria-label="Final grade A">A</span></h3>
+          <p>Research-based writing, source synthesis, and argument.</p>
+          <p>3 credits · Summer B · 6 weeks</p>
+        </li>
+      </ul>
+    </details>
+
+    <section class="dsc-calculus-series" id="dsc-calculus-ii" aria-labelledby="dsc-series-title" aria-roledescription="carousel">
       <header class="dsc-series-heading">
-        <div><p class="dsc-section-kicker">Mathematics Course Highlight</p><h2 id="dsc-series-title">The Calculus Sequence</h2></div>
-        <button class="dsc-motion-toggle" type="button" aria-pressed="true" aria-controls="dsc-calculus-stage" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="dsc-motion-symbol" d="M8 5l11 7-11 7Z"/></svg><span class="dsc-motion-label">Play motion</span></button>
-      </header>
-      <div class="dsc-series-stage" id="dsc-calculus-stage">
-        <div class="dsc-cylinder-band">
-
-          <div class="dsc-cylinder-wing dsc-cylinder-left">
-            <a class="dsc-series-side" href="calculus-i.html" aria-label="Calculus I at ERAU, 108.19 out of 100, highest overall course grade across all MA 241 sections taught by Dr. Wells">
-              <p class="dsc-series-institution">ERAU · Spring 2026</p>
-              <p class="dsc-series-code">MA 241</p>
-              <h3>Calculus <span>I</span></h3>
-              <p class="dsc-side-score"><strong>108.19</strong><span>/ 100</span></p>
-              <p class="dsc-side-standing"><span>#1</span> Highest overall course grade</p>
-              <p class="dsc-side-scope">Across all sections taught by Dr. Wells.</p>
-            </a>
-          </div>
-
-          <article class="dsc-series-center" aria-labelledby="dsc-calculus-title">
-            <header class="dsc-center-heading"><p class="dsc-series-institution">Daytona State College · Summer 2026</p><span class="dsc-result-grade" aria-label="Final grade A">A</span></header>
-            <p class="dsc-series-code"><a href="https://daytonastate.smartcatalogiq.com/en/2025-2026/college-catalog/course-descriptions/mac-mathematics/2000/mac2312c" target="_blank" rel="noopener">MAC2312C</a></p>
-            <h3 id="dsc-calculus-title">Calculus <span>II</span></h3>
-            <p class="dsc-center-course-name">Calculus II and Lab</p>
-            <p class="dsc-center-score" data-final-score="92.80"><strong>92.80</strong><span>/ 100</span></p>
-            <p class="dsc-course-description">Integration techniques and applications, calculus in polar coordinates, sequences, and series.</p>
-            <dl class="dsc-center-facts"><div><dt>Credits</dt><dd>4</dd></div><div><dt>Session</dt><dd>10-week full term</dd></div></dl>
-          </article>
-
-          <div class="dsc-cylinder-wing dsc-cylinder-right">
-            <a class="dsc-series-side" href="calculus-iii.html" aria-label="Calculus III at ERAU, 101.03 out of 100, highest overall course grade across all MATH 243 sections taught by Dr. Wells">
-              <p class="dsc-series-institution">ERAU · Fall 2026</p>
-              <p class="dsc-series-code">MATH 243</p>
-              <h3>Calculus <span>III</span></h3>
-              <p class="dsc-side-score"><strong>101.03</strong><span>/ 100</span></p>
-              <p class="dsc-side-standing"><span>#1</span> Highest overall course grade</p>
-              <p class="dsc-side-scope">Across all sections taught by Dr. Wells.</p>
-            </a>
-          </div>
+        <div><p class="dsc-section-kicker">Course connection</p><h2 id="dsc-series-title">The Calculus Sequence</h2></div>
+        <div class="dsc-sequence-controls" aria-label="Choose a calculus course" hidden>
+          <button type="button" data-sequence-step="-1" aria-label="Previous calculus course" aria-controls="dsc-calculus-stage">←</button>
+          <button type="button" data-sequence-step="1" aria-label="Next calculus course" aria-controls="dsc-calculus-stage">→</button>
         </div>
+      </header>
+      <p class="dsc-sequence-help" id="dsc-sequence-help">Drag left or right to explore each course.</p>
+      <div class="dsc-sequence-viewport" id="dsc-calculus-stage" aria-describedby="dsc-sequence-help">
+        <article class="dsc-sequence-card profile-milestone-course profile-record-distinction" id="dsc-sequence-i" role="group" aria-roledescription="slide" aria-label="1 of 3: Calculus I at Embry-Riddle Aeronautical University" tabindex="0" data-selection-label="Calculus I · Embry-Riddle Aeronautical University">
+          <header class="dsc-card-school"><div><strong>Embry-Riddle</strong><small>Aeronautical University</small></div><span class="dsc-card-school-code">ERAU</span></header>
+          <div class="profile-milestone-title"><div><h3>Calculus I</h3><p class="dsc-card-official-title">Calculus and Analytical Geometry I</p></div><span class="dsc-card-badge profile-course-rank-square" aria-label="Rank number one across all MA 241 sections taught by Dr. Wells"><span aria-hidden="true">1</span></span></div>
+          <p class="profile-milestone-score" data-final-score="108.19"><strong>108.19</strong><span>/ 100</span></p>
+          <p class="profile-milestone-context">Highest overall course grade across all MA 241 sections taught by Dr. Wells.</p>
+          <p class="profile-course-meta"><span>MA 241</span><span>4 credits</span><span>Spring 2026</span></p>
+          <a class="dsc-card-link" href="calculus-i.html" draggable="false">View course record <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="dsc-sequence-card profile-milestone-course profile-course-standard is-selected" id="dsc-sequence-ii" role="group" aria-roledescription="slide" aria-label="2 of 3: Calculus II at Daytona State College" aria-current="true" tabindex="0" data-selection-label="Calculus II · Daytona State College">
+          <header class="dsc-card-school"><div><strong>Daytona State</strong><small>College</small></div><span class="dsc-card-school-code">DSC</span></header>
+          <div class="profile-milestone-title"><div><h3>Calculus II</h3><p class="dsc-card-official-title">Calculus II and Lab</p></div><span class="dsc-card-badge" aria-label="Final grade A">A</span></div>
+          <p class="profile-milestone-score" data-final-score="92.80"><strong>92.80</strong><span>/ 100</span></p>
+          <p class="profile-milestone-context">Integration techniques and applications, calculus in polar coordinates, sequences, and series.</p>
+          <p class="profile-course-meta"><span>MAC2312C</span><span>4 credits</span><span>Summer 2026</span></p>
+          <a class="dsc-card-link" href="https://daytonastate.smartcatalogiq.com/en/2025-2026/college-catalog/course-descriptions/mac-mathematics/2000/mac2312c" target="_blank" rel="noopener" draggable="false">View course catalog <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="dsc-sequence-card profile-milestone-course profile-record-distinction" id="dsc-sequence-iii" role="group" aria-roledescription="slide" aria-label="3 of 3: Calculus III at Embry-Riddle Aeronautical University" tabindex="0" data-selection-label="Calculus III · Embry-Riddle Aeronautical University">
+          <header class="dsc-card-school"><div><strong>Embry-Riddle</strong><small>Aeronautical University</small></div><span class="dsc-card-school-code">ERAU</span></header>
+          <div class="profile-milestone-title"><div><h3>Calculus III</h3><p class="dsc-card-official-title">Calculus and Analytical Geometry III</p></div><span class="dsc-card-badge profile-course-rank-square" aria-label="Rank number one across all MATH 243 sections taught by Dr. Wells"><span aria-hidden="true">1</span></span></div>
+          <p class="profile-milestone-score" data-final-score="101.03"><strong>101.03</strong><span>/ 100</span></p>
+          <p class="profile-milestone-context">Highest overall course grade across all MATH 243 sections taught by Dr. Wells.</p>
+          <p class="profile-course-meta"><span>MATH 243</span><span>4 credits</span><span>Fall 2026</span></p>
+          <a class="dsc-card-link" href="calculus-iii.html" draggable="false">View course record <span aria-hidden="true">↗</span></a>
+        </article>
       </div>
+      <div class="dsc-sequence-choices" aria-label="Select a calculus course" hidden>
+        <button type="button" data-sequence-index="0" aria-label="Show Calculus I at Embry-Riddle" aria-controls="dsc-sequence-i" aria-pressed="false">I</button>
+        <button type="button" data-sequence-index="1" aria-label="Show Calculus II at Daytona State" aria-controls="dsc-sequence-ii" aria-pressed="true">II</button>
+        <button type="button" data-sequence-index="2" aria-label="Show Calculus III at Embry-Riddle" aria-controls="dsc-sequence-iii" aria-pressed="false">III</button>
+      </div>
+      <p class="dsc-sequence-status" role="status" aria-live="polite" aria-atomic="true">Calculus II · Daytona State College</p>
+      <p class="dsc-sequence-context">Calculus I and III were completed at Embry-Riddle. Only Calculus II is included in the DSC summary above.</p>
     </section>
 
     <nav class="dsc-record-return" aria-label="Return to the main academic profile"><a class="dsc-record-back" href="academic-profile.html#academic-honors"><span aria-hidden="true">←</span><span>Academic Profile</span></a></nav>
@@ -110,146 +119,126 @@
   <footer class="site-footer"><div class="shell footer-inner"><p>Aayin Choi · Daytona State College · Summer 2026</p><a href="#top">Back to top</a></div></footer>
   <script>
 (() => {
-  function cylinderGeometry(width, centerWidth, height, segments = 32) {
-    const angle = 64 * Math.PI / 180;
-    const perspective = width * 1.1;
-    const radius = (width - centerWidth) / 2 /
-      (Math.sin(angle) - width / (2 * perspective) * (1 - Math.cos(angle)));
-    const arcWidth = radius * angle;
-    const sourceWidth = Math.max(180, arcWidth);
-    function project(theta, sign) {
-      const scale = perspective / (perspective + radius * (1 - Math.cos(theta)));
-      return { x: width / 2 + sign * (centerWidth / 2 + radius * Math.sin(theta)) * scale, top: height * (1 - scale) / 2, scale };
-    }
-    const sides = [-1, 1].map(sign => {
-      const slices = [];
-      for (let i = 0; i < segments; i++) {
-        const a = angle * (sign < 0 ? 1 - i / segments : i / segments);
-        const b = angle * (sign < 0 ? 1 - (i + 1) / segments : (i + 1) / segments);
-        const p = project(a, sign), q = project(b, sign), mid = project((a + b) / 2, sign);
-        slices.push({ x: p.x, width: q.x - p.x, sourceX: i * sourceWidth / segments, sourceWidth: sourceWidth / segments, scaleY: mid.scale, top: mid.top });
-      }
-      return { sign, slices };
-    });
-    const top = [];
-    for (let i = segments; i >= 0; i--) { const p = project(angle * i / segments, -1); top.push([p.x, p.top]); }
-    for (let i = 0; i <= segments; i++) { const p = project(angle * i / segments, 1); top.push([p.x, p.top]); }
-    const outline = [...top, ...top.slice().reverse().map(([x, y]) => [x, height - y])];
-    return { width, height, centerWidth, centerX: (width - centerWidth) / 2, wingWidth: (width - centerWidth) / 2, sourceWidth, sides, outline };
-  }
-
-  // DOM controls and rendering.
-  const series = document.querySelector('.dsc-calculus-series');
-  if (!series) return;
-  const band = series.querySelector('.dsc-cylinder-band');
-  const center = band.querySelector('.dsc-series-center');
-  const button = series.querySelector('.dsc-motion-toggle');
-  const label = button.querySelector('.dsc-motion-label');
-  const symbol = button.querySelector('.dsc-motion-symbol');
-  const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const wings = ['left', 'right'].map(side => {
-    const element = band.querySelector('.dsc-cylinder-' + side);
-    return { side, element, source: element.querySelector('.dsc-series-side') };
-  });
-  const engaged = new Set();
-  let paused = preference.matches;
+  'use strict';
+  const section = document.querySelector('.dsc-calculus-series');
+  if (!section) return;
+  const viewport = section.querySelector('.dsc-sequence-viewport');
+  const cards = [...viewport.querySelectorAll('.dsc-sequence-card')];
+  const previous = section.querySelector('[data-sequence-step="-1"]');
+  const next = section.querySelector('[data-sequence-step="1"]');
+  const choices = [...section.querySelectorAll('[data-sequence-index]')];
+  const status = section.querySelector('.dsc-sequence-status');
+  let selected = 1;
+  let drag = null;
+  let suppressClickUntil = 0;
+  let scrollFrame = 0;
+  let resizeFrame = 0;
   let lastWidth = 0;
-  let scheduled = false;
 
-  function renderMotion() {
-    series.dataset.motion = paused ? 'paused' : 'running';
-    button.setAttribute('aria-pressed', String(paused));
-    label.textContent = paused ? 'Play motion' : 'Pause motion';
-    symbol.setAttribute('d', paused ? 'M8 5l11 7-11 7Z' : 'M8 5v14M16 5v14');
+  const clamp = index => Math.max(0, Math.min(cards.length - 1, index));
+  function targetFor(index) {
+    const card = cards[index];
+    return card.getBoundingClientRect().left - viewport.getBoundingClientRect().left + viewport.scrollLeft - (viewport.clientWidth - card.offsetWidth) / 2;
   }
-  function inspect(side, kind, active) {
-    const key = side + '-' + kind;
-    active ? engaged.add(key) : engaged.delete(key);
-    band.classList.toggle('is-' + side + '-inspecting', [...engaged].some(value => value.startsWith(side + '-')));
-    band.classList.toggle('is-inspecting', engaged.size > 0);
+  function nearest() {
+    return cards.reduce((best, card, index) => Math.abs(targetFor(index) - viewport.scrollLeft) < Math.abs(targetFor(best) - viewport.scrollLeft) ? index : best, 0);
   }
-  function renderBand() {
-    scheduled = false;
-    const width = band.clientWidth;
-    if (width < 120) return;
-    const fraction = width < 430 ? 0.68 : width < 650 ? 0.56 : width < 900 ? 0.48 : 0.44;
-    const centerWidth = width * fraction;
-    band.style.setProperty('--dsc-center-width', centerWidth + 'px');
-    band.style.setProperty('--dsc-center-x', (width - centerWidth) / 2 + 'px');
-    band.style.setProperty('--dsc-wing-width', (width - centerWidth) / 2 + 'px');
-    band.classList.add('is-curved');
-    center.style.height = 'auto';
-    const height = Math.max(360, center.offsetHeight);
-    center.style.height = height + 'px';
-    band.style.height = height + 'px';
-    const geometry = cylinderGeometry(width, centerWidth, height);
-    const layer = document.createElement('div');
-    layer.className = 'dsc-cylinder-render';
-    layer.setAttribute('aria-hidden', 'true');
-    layer.inert = true;
-    for (const [index, wing] of wings.entries()) {
-      const surface = document.createElement('div');
-      surface.className = 'dsc-cylinder-surface dsc-cylinder-render-' + wing.side;
-      for (const slice of geometry.sides[index].slices) {
-        const clip = document.createElement('div');
-        clip.className = 'dsc-cylinder-slice';
-        clip.style.left = slice.x + 'px';
-        clip.style.width = slice.width + 0.7 + 'px';
-        clip.style.height = height + 'px';
-        const plane = document.createElement('div');
-        plane.className = 'dsc-cylinder-slice-plane';
-        plane.style.width = slice.sourceWidth + 'px';
-        plane.style.height = height + 'px';
-        plane.style.transform = 'translateY(' + slice.top + 'px) scale(' + (slice.width + 0.7) / slice.sourceWidth + ',' + slice.scaleY + ')';
-        const print = document.createElement('div');
-        print.className = 'dsc-cylinder-print';
-        print.style.width = geometry.sourceWidth + 'px';
-        print.style.height = height + 'px';
-        print.style.left = -slice.sourceX + 'px';
-        print.innerHTML = wing.source.innerHTML;
-        plane.append(print);
-        clip.append(plane);
-        surface.append(clip);
-      }
-      layer.append(surface);
-    }
-    const points = geometry.outline.map(([x, y]) => x / width * 100 + '% ' + y / height * 100 + '%').join(',');
-    band.style.clipPath = 'polygon(' + points + ')';
-    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-    svg.setAttribute('class', 'dsc-cylinder-outline');
-    svg.setAttribute('viewBox', '0 0 ' + width + ' ' + height);
-    svg.setAttribute('preserveAspectRatio', 'none');
-    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-    path.setAttribute('d', 'M' + geometry.outline.map(([x, y]) => x + ',' + y).join('L') + 'Z');
-    svg.append(path);
-    layer.append(svg);
-    const previous = band.querySelector('.dsc-cylinder-render');
-    previous ? previous.replaceWith(layer) : band.append(layer);
-    lastWidth = width;
-  }
-  function scheduleRender() {
-    if (scheduled) return;
-    scheduled = true;
-    window.requestAnimationFrame(renderBand);
-  }
-  button.addEventListener('click', () => { paused = !paused; renderMotion(); });
-  preference.addEventListener('change', event => { paused = event.matches; renderMotion(); });
-  for (const wing of wings) {
-    wing.element.addEventListener('pointerenter', () => inspect(wing.side, 'pointer', true));
-    wing.element.addEventListener('pointerleave', () => inspect(wing.side, 'pointer', false));
-    wing.element.addEventListener('focusin', () => inspect(wing.side, 'focus', true));
-    wing.element.addEventListener('focusout', () => inspect(wing.side, 'focus', false));
-  }
-  if (window.ResizeObserver) {
-    const observer = new window.ResizeObserver(entries => {
-      if (Math.abs(entries[0].contentRect.width - lastWidth) > 0.5) scheduleRender();
+  function select(index) {
+    selected = clamp(index);
+    cards.forEach((card, i) => {
+      card.classList.toggle('is-selected', i === selected);
+      if (i === selected) card.setAttribute('aria-current', 'true');
+      else card.removeAttribute('aria-current');
     });
-    observer.observe(band);
-  } else window.addEventListener('resize', scheduleRender);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(scheduleRender);
-  renderMotion();
-  button.hidden = false;
-  scheduleRender();
+    choices.forEach((choice, i) => choice.setAttribute('aria-pressed', String(i === selected)));
+    previous.disabled = selected === 0;
+    next.disabled = selected === cards.length - 1;
+    status.textContent = cards[selected].dataset.selectionLabel;
+  }
+  function go(index) {
+    select(index);
+    viewport.scrollLeft = targetFor(selected);
+  }
+  function size() {
+    const width = viewport.clientWidth;
+    if (!width) return;
+    const cardWidth = width >= 960 ? (width - 36) / 3 : Math.min(390, width * 0.86);
+    viewport.style.setProperty('--dsc-card-width', cardWidth + 'px');
+    viewport.style.setProperty('--dsc-card-gutter', (width - cardWidth) / 2 + 'px');
+    lastWidth = width;
+    go(selected);
+  }
+  viewport.addEventListener('scroll', () => {
+    if (scrollFrame) return;
+    scrollFrame = requestAnimationFrame(() => { scrollFrame = 0; select(nearest()); });
+  }, { passive: true });
+  viewport.addEventListener('pointerdown', event => {
+    if (event.pointerType !== 'mouse' || event.button !== 0) return;
+    drag = { id: event.pointerId, x: event.clientX, scroll: viewport.scrollLeft, index: selected, moved: false };
+  });
+  window.addEventListener('pointermove', event => {
+    if (!drag || event.pointerId !== drag.id) return;
+    const distance = event.clientX - drag.x;
+    if (!drag.moved && Math.abs(distance) < 6) return;
+    if (!drag.moved) {
+      drag.moved = true;
+      viewport.classList.add('is-dragging');
+      viewport.setPointerCapture(event.pointerId);
+    }
+    event.preventDefault();
+    viewport.scrollLeft = drag.scroll - distance;
+  }, { passive: false });
+  function endDrag(event) {
+    if (!drag || event.pointerId !== drag.id) return;
+    const completed = drag;
+    drag = null;
+    viewport.classList.remove('is-dragging');
+    if (viewport.hasPointerCapture(event.pointerId)) viewport.releasePointerCapture(event.pointerId);
+    if (!completed.moved) return;
+    suppressClickUntil = performance.now() + 350;
+    let destination = nearest();
+    const distance = event.clientX - completed.x;
+    if (event.type !== 'pointercancel' && destination === completed.index && Math.abs(distance) > Math.min(60, cards[selected].offsetWidth * 0.15)) {
+      destination = clamp(completed.index + (distance < 0 ? 1 : -1));
+    }
+    go(destination);
+  }
+  window.addEventListener('pointerup', endDrag);
+  window.addEventListener('pointercancel', endDrag);
+  viewport.addEventListener('lostpointercapture', event => {
+    if (drag && event.pointerId === drag.id) endDrag({ pointerId: event.pointerId, clientX: drag.x, type: 'pointercancel' });
+  });
+  viewport.addEventListener('click', event => {
+    if (performance.now() < suppressClickUntil) { event.preventDefault(); event.stopImmediatePropagation(); return; }
+    const card = event.target.closest('.dsc-sequence-card');
+    if (card && cards.indexOf(card) !== selected) { event.preventDefault(); go(cards.indexOf(card)); }
+  }, true);
+  viewport.addEventListener('focusin', event => {
+    // Pointer clicks are selected on click; keyboard focus must also reveal its card.
+    if (drag) return;
+    const card = event.target.closest('.dsc-sequence-card');
+    if (card) go(cards.indexOf(card));
+  });
+  viewport.addEventListener('keydown', event => {
+    const destinations = { ArrowLeft: selected - 1, ArrowRight: selected + 1, Home: 0, End: cards.length - 1 };
+    if (!(event.key in destinations)) return;
+    event.preventDefault();
+    go(destinations[event.key]);
+    cards[selected].focus({ preventScroll: true });
+  });
+  previous.addEventListener('click', () => go(selected - 1));
+  next.addEventListener('click', () => go(selected + 1));
+  choices.forEach((choice, index) => choice.addEventListener('click', () => go(index)));
+  if (typeof ResizeObserver === 'function') {
+    const observer = new ResizeObserver(entries => {
+      if (Math.abs(entries[0].contentRect.width - lastWidth) < 0.5 || resizeFrame) return;
+      resizeFrame = requestAnimationFrame(() => { resizeFrame = 0; size(); });
+    });
+    observer.observe(viewport);
+  } else window.addEventListener('resize', size);
+  viewport.dataset.enhanced = 'true';
+  section.querySelectorAll('.dsc-sequence-controls, .dsc-sequence-choices').forEach(element => { element.hidden = false; });
+  size();
 })();
   </script>
 </body>
