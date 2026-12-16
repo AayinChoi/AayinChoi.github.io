@@ -6918,20 +6918,12 @@ html[data-theme] .academic-page #academic-profile #course-achievements .academic
   font-synthesis: none;
   font-optical-sizing: auto;
 }
-/* Supporting records keep a quiet material accent beneath the Dean's List. */
-#academic-honors #scholarships-record {
-  --support-title: #b7c3d3;
-  --support-rim: #4b5665;
-  --support-line: #424b59;
-  --support-fold: #6a788c;
-}
-#academic-honors #honor-societies-record {
-  --support-title: #c3b9cd;
-  --support-rim: #554c5f;
-  --support-line: #4a4253;
-  --support-fold: #7b6a86;
-}
+/* Supporting records share smoke-silver details within their existing frames. */
 #academic-honors :is(#scholarships-record, #honor-societies-record) {
+  --support-title: #c5c8cf;
+  --support-rim: #555963;
+  --support-line: #444851;
+  --support-fold: #747985;
   --record-line: var(--support-line);
   border-color: #808275;
   background: linear-gradient(135deg, #101115, #15161c);
