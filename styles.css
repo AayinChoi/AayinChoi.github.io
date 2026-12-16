@@ -7688,10 +7688,10 @@ html[data-theme] .academic-page #academic-profile #course-achievements .academic
 
 /* Restore the warm course face while keeping its outline quiet. */
 @media screen and (forced-colors: none) {
-  html[data-theme="dark"] .academic-page #academic-profile #course-achievements :is(#calculus-record, #calculus-iii-record) {
+  html[data-theme="dark"] .academic-page #academic-profile #course-achievements :is(#calculus-record, #calculus-iii-record, #catia-record) {
     --smoke-rim: #91846a;
     --smoke-border-rgb: 145,132,106;
     border-color: #91846a;
   }
-  html[data-theme="dark"] .academic-page #academic-profile #course-achievements :is(#calculus-record, #calculus-iii-record)::before { border-color: rgba(213,190,140,.10); }
+  html[data-theme="dark"] .academic-page #academic-profile #course-achievements :is(#calculus-record, #calculus-iii-record, #catia-record)::before { border-color: rgba(213,190,140,.10); }
 }
