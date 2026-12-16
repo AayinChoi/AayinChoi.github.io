@@ -7011,20 +7011,20 @@ html[data-theme] .academic-page #academic-profile #course-achievements .academic
 @media (forced-colors: active) {
   #academic-honors :is(#scholarships-record, #honor-societies-record) .profile-record-watermark { display: none; }
 }
-/* Dean's List alone retains the green certificate frame. */
+/* Dean's List shares the neutral silver outer frame and seal. */
 #academic-honors #deans-list-record {
   padding: 26px 16px 10px;
-  border: 3px double #808275;
+  border: 3px double #7b818a;
 }
 #academic-honors #deans-list-record > .profile-record-emblem {
   top: -26px;
   left: 16px;
-  border-color: #808275;
-  color: #a8c5aa;
-  box-shadow: 0 0 0 5px #20232c, inset 0 0 0 3px #0c0d11, inset 0 0 0 4px #656d64;
+  border-color: #7b818a;
+  color: #c4ccd3;
+  box-shadow: 0 0 0 5px #20232c, inset 0 0 0 3px #0c0d11, inset 0 0 0 4px #666d78;
 }
 #academic-honors #deans-list-record > .profile-record-emblem svg {
-  color: #a8c5aa;
+  color: #c4ccd3;
 }
 /* Static, vector award plaques keep dates plain and readable. */
 #academic-honors #deans-list-record .profile-record-unit {
@@ -7572,8 +7572,8 @@ html[data-theme] .academic-page #academic-profile #course-achievements .academic
 .dsc-record-page .dsc-sequence-card .profile-course-meta { grid-area: meta; align-self: end; margin: 0; padding-top: 8px; }
 .dsc-record-page .dsc-card-link { grid-area: link; justify-self: end; align-self: end; margin: 0; }
 .dsc-record-page .dsc-sequence-viewport[data-enhanced] .dsc-sequence-card:not(.is-selected) { opacity: 1; filter: none; }
-.dsc-record-page .dsc-sequence-viewport[data-curved] > .dsc-sequence-card { opacity: 0; pointer-events: none; }
-.dsc-record-page .dsc-sequence-viewport[data-curved] > .dsc-sequence-card.is-flat { z-index: 3; opacity: 1; pointer-events: auto; }
+.dsc-record-page .dsc-sequence-viewport[data-enhanced][data-curved] > .dsc-sequence-card { opacity: 0; pointer-events: none; }
+.dsc-record-page .dsc-sequence-viewport[data-enhanced][data-curved] > .dsc-sequence-card.is-flat { z-index: 3; opacity: 1; pointer-events: auto; }
 .dsc-record-page .dsc-curve-layer { position: absolute; z-index: 2; top: 22px; left: 0; pointer-events: none; }
 .dsc-record-page .dsc-curve-picture { position: absolute; inset: 0; pointer-events: none; user-select: none; }
 .dsc-record-page .dsc-curve-slice { position: absolute; top: 0; overflow: hidden; pointer-events: none; }
