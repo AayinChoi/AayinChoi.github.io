@@ -93,7 +93,7 @@
       });
     });
     const ranked = card.classList.contains('profile-record-distinction');
-    const restrainedRecord = ['calculus-record', 'calculus-iii-record', 'dsc-sequence-i', 'dsc-sequence-iii'].includes(card.id);
+    const restrainedRecord = ['dsc-sequence-i', 'dsc-sequence-iii'].includes(card.id);
     const goldArtwork = ranked && !card.closest('.portfolio-highlights') && !restrainedRecord;
     const signature = ['black-crystal', ranked, goldArtwork, bounds.width, bounds.height, ...masks.flatMap(mask => [mask.left, mask.right, mask.top, mask.bottom])]
       .map(value => typeof value === 'number' ? Math.round(value * 100) : value).join(',');

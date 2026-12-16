@@ -7685,3 +7685,13 @@ html[data-theme] .academic-page #academic-profile #course-achievements .academic
   .portfolio-highlights .portfolio-gallery .profile-project-rank-square { border-color: CanvasText; background: Canvas; color: CanvasText; box-shadow: none; text-shadow: none; }
   .portfolio-page .academic-profile-cta:focus-visible { outline-color: Highlight; }
 }
+
+/* Restore the warm course face while keeping its outline quiet. */
+@media screen and (forced-colors: none) {
+  html[data-theme="dark"] .academic-page #academic-profile #course-achievements :is(#calculus-record, #calculus-iii-record) {
+    --smoke-rim: #91846a;
+    --smoke-border-rgb: 145,132,106;
+    border-color: #91846a;
+  }
+  html[data-theme="dark"] .academic-page #academic-profile #course-achievements :is(#calculus-record, #calculus-iii-record)::before { border-color: rgba(213,190,140,.10); }
+}
