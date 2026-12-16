@@ -1,7 +1,7 @@
 /* Black Chrome project and Black Crystal course surfaces; static artwork. */
 (() => {
   'use strict';
-  const courseCards = new Set(document.querySelectorAll('.academic-page .academic-highlights .profile-milestone-course, .dsc-record-page .dsc-sequence-card'));
+  const courseCards = new Set(document.querySelectorAll('.academic-page .academic-highlights .profile-milestone-course, .dsc-record-page .dsc-sequence-viewport > .dsc-sequence-card'));
   const cards = [...document.querySelectorAll('.academic-page :is(#project-highlights,#aerospace-highlights) .profile-project-palette'), ...courseCards];
   if (!cards.length) return;
 

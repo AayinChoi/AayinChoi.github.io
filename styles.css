@@ -7559,3 +7559,34 @@ html[data-theme] .academic-page #academic-profile #course-achievements .academic
   .dsc-record-page :is(.dsc-summary-card, .dsc-honor-card, .dsc-sequence-card) :is(h2, h3, strong, span, p, dt, dd, small), .dsc-record-page .dsc-sequence-card.profile-record-distinction .profile-milestone-score > strong { color: CanvasText; background: none; -webkit-text-fill-color: currentColor; }
   .dsc-record-page :is(.dsc-card-link, .dsc-record-back, .dsc-coursework-list a) { color: LinkText; }
 }
+
+/* A wide front face and progressively curved, defocused side faces. */
+.dsc-record-page .dsc-sequence-viewport { --dsc-card-width: min(560px, 88vw); --dsc-card-height: 316px; }
+.dsc-record-page .dsc-sequence-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "school school" "title title" "score context" "meta link"; grid-template-rows: auto auto minmax(0, 1fr) auto; gap: 12px 22px; height: var(--dsc-card-height); min-height: 0; padding: 20px 24px; }
+.dsc-record-page .dsc-card-school { grid-area: school; min-height: 0; padding-bottom: 10px; }
+.dsc-record-page .dsc-sequence-card .profile-milestone-title { grid-area: title; align-items: center; min-height: 0; margin: 0; }
+.dsc-record-page .dsc-sequence-card .profile-milestone-title > div { min-width: 0; }
+.dsc-record-page .dsc-card-official-title { margin-top: 5px; }
+.dsc-record-page .dsc-sequence-card .profile-milestone-score { grid-area: score; align-self: center; margin: 0; font-size: 2.75rem; }
+.dsc-record-page .dsc-sequence-card .profile-milestone-context { grid-area: context; align-self: center; margin: 0; }
+.dsc-record-page .dsc-sequence-card .profile-course-meta { grid-area: meta; align-self: end; margin: 0; padding-top: 8px; }
+.dsc-record-page .dsc-card-link { grid-area: link; justify-self: end; align-self: end; margin: 0; }
+.dsc-record-page .dsc-sequence-viewport[data-enhanced] .dsc-sequence-card:not(.is-selected) { opacity: 1; filter: none; }
+.dsc-record-page .dsc-sequence-viewport[data-curved] > .dsc-sequence-card { opacity: 0; pointer-events: none; }
+.dsc-record-page .dsc-sequence-viewport[data-curved] > .dsc-sequence-card.is-flat { z-index: 3; opacity: 1; pointer-events: auto; }
+.dsc-record-page .dsc-curve-layer { position: absolute; z-index: 2; top: 22px; left: 0; pointer-events: none; }
+.dsc-record-page .dsc-curve-picture { position: absolute; inset: 0; pointer-events: none; user-select: none; }
+.dsc-record-page .dsc-curve-slice { position: absolute; top: 0; overflow: hidden; pointer-events: none; }
+.dsc-record-page .dsc-curve-plane { position: absolute; top: 0; left: 0; overflow: hidden; transform-origin: 0 0; }
+.dsc-record-page .dsc-curve-copy { position: absolute; top: 0; margin: 0; opacity: 1; filter: none; box-shadow: none; }
+.dsc-record-page .dsc-curve-target { position: absolute; inset: 0; pointer-events: auto; cursor: grab; }
+.dsc-record-page .dsc-sequence-viewport.is-dragging .dsc-curve-target { cursor: grabbing; }
+.dsc-record-page :is(.dsc-curve-picture, .dsc-curve-slice, .dsc-curve-target)[hidden] { display: none; }
+.dsc-record-page .dsc-sequence-viewport[data-compact="true"] .dsc-sequence-card { grid-template-areas: "school school" "title title" "score score" "context context" "meta link"; grid-template-rows: auto auto auto minmax(0, 1fr) auto; gap: 9px 14px; padding: 17px 18px; }
+.dsc-record-page .dsc-sequence-viewport[data-compact="true"] .profile-milestone-score { font-size: 2.25rem; }
+.dsc-record-page .dsc-sequence-viewport[data-compact="true"] .profile-milestone-context { font-size: .75rem; line-height: 1.5; }
+.dsc-record-page .dsc-sequence-viewport[data-compact="true"] .dsc-card-link { font-size: .6875rem; }
+@media (forced-colors: active), print {
+  .dsc-record-page .dsc-curve-layer { display: none; }
+  .dsc-record-page .dsc-sequence-viewport[data-curved] > .dsc-sequence-card { opacity: 1; pointer-events: auto; height: auto; min-height: 0; grid-template-columns: minmax(0, 1fr); grid-template-areas: "school" "title" "score" "context" "meta" "link"; grid-template-rows: auto; }
+}
