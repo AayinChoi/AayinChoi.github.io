@@ -7637,7 +7637,7 @@ html[data-theme] .academic-page #academic-profile #course-achievements .academic
 .portfolio-highlights .portfolio-gallery .gallery-open-mark { margin-left: auto; align-self: center; font-size: .9375rem; line-height: 1; }
 
 @media screen and (forced-colors: none) {
-  .portfolio-highlights .portfolio-gallery .dsc-sequence-card.profile-record-distinction { --dsc-card-rim: #737d8a; --dsc-card-etch: rgba(185,194,208,.14); }
+  .portfolio-highlights .portfolio-gallery .dsc-sequence-card.profile-record-distinction { --dsc-card-rim: #bfa66f; --dsc-card-etch: rgba(213,190,140,.18); }
   .portfolio-highlights .portfolio-gallery .dsc-card-school strong,
   .portfolio-highlights .portfolio-gallery .dsc-card-school-code { color: #b4bfce; }
   .portfolio-highlights .portfolio-gallery .gallery-result-label,
