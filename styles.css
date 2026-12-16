@@ -6918,36 +6918,46 @@ html[data-theme] .academic-page #academic-profile #course-achievements .academic
   font-synthesis: none;
   font-optical-sizing: auto;
 }
-/* Supporting records use neutral surfaces below the Dean's List certificates. */
+/* Supporting records keep a quiet material accent beneath the Dean's List. */
+#academic-honors #scholarships-record {
+  --support-title: #adb9c9;
+  --support-rim: #414b59;
+  --support-line: #39414d;
+  --support-icon: #94a3b8;
+  --support-fold: #627084;
+}
+#academic-honors #honor-societies-record {
+  --support-title: #b9afc3;
+  --support-rim: #4b4254;
+  --support-line: #41394a;
+  --support-icon: #a496b1;
+  --support-fold: #73627e;
+}
 #academic-honors :is(#scholarships-record, #honor-societies-record) {
-  --record-line: #353840;
-  border-color: #3c3f47;
-  background: #0d0e12;
-  box-shadow: none;
+  --record-line: var(--support-line);
+  border-color: var(--support-rim);
+  background: linear-gradient(135deg, #0b0c10, #111217);
+  box-shadow: inset 0 1px 0 rgba(224,228,240,0.025);
 }
-#academic-honors :is(#scholarships-record, #honor-societies-record)::after,
-#academic-honors #scholarships-record::before {
-  display: none;
+#academic-honors :is(#scholarships-record, #honor-societies-record)::after {
+  background: linear-gradient(133deg, transparent 0 61%, rgba(197,204,220,0.018) 61% 77%, transparent 77%);
 }
+#academic-honors #scholarships-record::before { display: none; }
 #academic-honors :is(#scholarships-record, #honor-societies-record) > .profile-record-emblem {
-  border-color: #454952;
+  border-color: var(--support-rim);
   background: #101116;
-  color: #969ca7;
+  color: var(--support-icon);
   box-shadow: 0 0 0 5px #20232c;
 }
 #academic-honors :is(#scholarships-record, #honor-societies-record) > .profile-record-emblem svg {
-  color: #969ca7;
+  color: var(--support-icon);
 }
-#academic-honors :is(#scholarships-record, #honor-societies-record) .profile-record-heading h5 {
-  color: #bdc2cb;
-}
-#academic-honors :is(#scholarships-record, #honor-societies-record) .profile-record-kind {
-  color: #969ca7;
-}
+#academic-honors :is(#scholarships-record, #honor-societies-record) .profile-record-heading h5 { color: #c2c6d0; }
+#academic-honors :is(#scholarships-record, #honor-societies-record) .profile-record-kind { color: #a1a6b2; }
 #academic-honors :is(#scholarships-record, #honor-societies-record) .profile-record-entry-name {
   width: fit-content;
   max-width: 100%;
-  color: #b8bec8;
+  color: var(--support-title);
   font-size: 1.25rem;
   font-weight: 600;
   background: none;
@@ -6955,20 +6965,18 @@ html[data-theme] .academic-page #academic-profile #course-achievements .academic
   text-shadow: none;
 }
 #academic-honors :is(#scholarships-record, #honor-societies-record) .profile-record-unit {
-  border-color: #353840;
-  background: #111216;
-  box-shadow: none;
+  border-color: var(--support-rim);
+  background: linear-gradient(135deg, #17181d, #101115 82%);
+  box-shadow: inset 1px 0 0 var(--support-rim), inset 0 1px 0 rgba(224,228,240,0.025);
 }
 #academic-honors :is(#scholarships-record, #honor-societies-record) .profile-record-unit::after {
-  display: none;
+  width: 12px;
+  height: 12px;
+  background: linear-gradient(135deg, #262932, var(--support-fold));
 }
-#academic-honors :is(#scholarships-record, #honor-societies-record) .profile-record-entry-description {
-  color: #a3a9b4;
-}
+#academic-honors :is(#scholarships-record, #honor-societies-record) .profile-record-entry-description { color: #afb3bf; }
 #academic-honors :is(#scholarships-record, #honor-societies-record) .profile-record-entry-meta,
-#academic-honors :is(#scholarships-record, #honor-societies-record) .profile-record-year {
-  color: #a6acb6;
-}
+#academic-honors :is(#scholarships-record, #honor-societies-record) .profile-record-year { color: #b6bbc6; }
 /* Dean's List alone retains the green certificate frame. */
 #academic-honors #deans-list-record {
   padding: 26px 16px 10px;
@@ -7316,15 +7324,12 @@ html[data-theme] .academic-page #academic-profile #course-achievements .academic
   .academic-page #academic-honors :is(.academic-dsc-record-copy h4, .academic-dsc-record-term, .academic-dsc-record-summary, .academic-dsc-record-action) { color: LinkText; }
 }
 
-/* The transient record is a compact honor strip and a plain course table. */
-.dsc-record-page .dsc-record-content {
-  max-width: 900px;
-  padding-block: 30px 44px;
-}
-.dsc-record-page .dsc-record-heading { margin-bottom: 24px; }
+/* A smaller certificate and compact course cards retain the portfolio styling. */
+.dsc-record-page .dsc-record-content { max-width: 1040px; padding-block: 32px 48px; }
+.dsc-record-page .dsc-record-heading { margin-bottom: 0; }
 .dsc-record-page .dsc-record-eyebrow {
   margin: 0 0 8px;
-  color: #a5aab5;
+  color: #acb2bf;
   font-size: 0.6875rem;
   font-weight: 550;
   line-height: 1.5;
@@ -7333,131 +7338,145 @@ html[data-theme] .academic-page #academic-profile #course-achievements .academic
 }
 .dsc-record-page .dsc-record-content h1 {
   margin: 0;
-  color: #dedfe5;
-  font-size: clamp(1.5rem, 3vw, 1.875rem);
+  color: #e3e2e6;
+  font-size: clamp(1.625rem, 3vw, 2rem);
   font-weight: 650;
   line-height: 1.25;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.03em;
 }
-.dsc-record-page .dsc-record-term {
-  margin: 9px 0 0;
-  color: #acb2bd;
-  font-size: 0.8125rem;
-  line-height: 1.5;
-}
+.dsc-record-page .dsc-record-term { margin: 10px 0 0; color: #b3bac7; font-size: 0.8125rem; line-height: 1.5; }
 .dsc-record-page .dsc-primary-honor {
+  position: relative;
+  isolation: isolate;
   display: grid;
-  grid-template-columns: 22px minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
-  gap: 10px 14px;
+  gap: 10px 24px;
   min-width: 0;
-  margin: 0;
-  padding: 16px 18px;
-  border: 1px solid #3e4e59;
-  border-radius: 7px;
-  background: #13171d;
+  margin-top: 32px;
+  padding: 23px 22px 20px;
+  border: 3px double #4d7085;
+  border-radius: 9px;
+  background: linear-gradient(135deg, #15181d, #0d1015 85%);
+  box-shadow: inset 0 1px 0 rgba(186,219,239,0.035);
 }
-.dsc-record-page .dsc-honor-laurel {
-  display: block;
-  width: 22px;
-  height: 22px;
-  color: #8ea8b8;
+.dsc-record-page .dsc-primary-honor::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 12px;
+  height: 12px;
+  border-top-right-radius: 6px;
+  background: linear-gradient(135deg, #2c3e4c, #65879a);
+  clip-path: polygon(0 0, 100% 0, 100% 100%);
+  pointer-events: none;
+}
+.dsc-record-page .dsc-honor-seal {
+  position: absolute;
+  z-index: 2;
+  top: -20px;
+  left: 18px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 5px;
+  border: 1px solid #527287;
+  border-radius: 50%;
+  background: #0f1217;
+  color: #9dbed2;
+  box-shadow: 0 0 0 4px #101114, inset 0 0 0 2px #0f1217, inset 0 0 0 3px #334a5b;
+}
+.dsc-record-page .dsc-honor-laurel { display: block; width: 100%; height: 100%; }
+.dsc-record-page .dsc-honor-copy { position: relative; z-index: 1; min-width: 0; }
+.dsc-record-page .dsc-honor-kicker {
+  margin: 0 0 5px;
+  color: #9eafbd;
+  font-size: 0.625rem;
+  font-weight: 550;
+  line-height: 1.4;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
 }
 .dsc-record-page .dsc-primary-honor h2 {
-  min-width: 0;
   margin: 0;
-  color: #b9cbd7;
-  font-size: 1.125rem;
-  font-weight: 600;
-  line-height: 1.35;
-  letter-spacing: -0.015em;
+  color: #bcd8e9;
+  font-size: 1.4375rem;
+  font-weight: 650;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
 }
 .dsc-record-page .dsc-honor-term {
+  position: relative;
+  z-index: 1;
   margin: 0;
-  color: #aebcc8;
+  color: #b5c4d2;
   font-family: "Newsreader", Georgia, "Times New Roman", serif;
-  font-size: 1rem;
+  font-size: 1.125rem;
   font-weight: 500;
   font-style: italic;
   font-synthesis: none;
   line-height: 1.4;
 }
-.dsc-record-page .dsc-coursework { margin-top: 26px; }
-.dsc-record-page .dsc-coursework > h2 {
-  margin: 0 0 12px;
-  color: #c6cbd4;
-  font-size: 1rem;
-  font-weight: 600;
-  line-height: 1.4;
+.dsc-record-page .dsc-honor-watermark {
+  position: absolute;
+  z-index: 0;
+  top: 50%;
+  right: 20px;
+  width: 58px;
+  height: 58px;
+  color: #b6dff4;
+  opacity: 0.055;
+  transform: translateY(-50%);
+  pointer-events: none;
 }
-.dsc-record-page .dsc-course-table {
-  width: 100%;
-  margin: 0;
-  border-collapse: collapse;
-  table-layout: fixed;
-  color: #c6cbd4;
-  font-size: 0.875rem;
-  line-height: 1.5;
+.dsc-record-page .dsc-coursework { margin-top: 25px; }
+.dsc-record-page .dsc-coursework > h2 { margin: 0 0 14px; color: #cdd0d9; font-size: 1.0625rem; font-weight: 600; line-height: 1.4; }
+.dsc-record-page .dsc-course-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+html[data-theme] .dsc-record-page .dsc-course-card {
+  --panel-border: #494c57;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 0;
+  min-width: 0;
+  height: 100%;
+  padding: 20px;
+  box-shadow: 0 8px 22px rgba(0,0,0,0.1), inset 0 1px 0 rgba(227,220,207,0.035);
 }
-.dsc-record-page .dsc-course-table th,
-.dsc-record-page .dsc-course-table td {
-  padding: 13px 12px;
-  border-bottom: 1px solid #363b46;
-  text-align: left;
-  vertical-align: middle;
+.dsc-record-page .dsc-course-heading { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 16px; }
+.dsc-record-page .dsc-course-copy { min-width: 0; }
+.dsc-record-page .dsc-course-card .eyebrow { margin: 0 0 8px; color: #a9afbd; font-size: 0.6875rem; line-height: 1.5; letter-spacing: 0.05em; }
+.dsc-record-page .dsc-course-card .eyebrow a { color: inherit; text-decoration: none; text-underline-offset: 4px; }
+.dsc-record-page .dsc-course-card .eyebrow a:hover { text-decoration: underline; }
+.dsc-record-page .dsc-course-card h3 { margin: 0; color: #e0dfe3; font-size: 1.1875rem; font-weight: 600; line-height: 1.3; letter-spacing: -0.02em; overflow-wrap: anywhere; }
+.dsc-record-page .dsc-course-grade { display: grid; justify-items: center; gap: 3px; min-width: 38px; padding-left: 14px; border-left: 1px solid #3d414b; }
+.dsc-record-page .dsc-course-grade span { color: #aeb4c0; font-size: 0.625rem; line-height: 1.4; }
+.dsc-record-page .dsc-course-grade strong { color: #d5dce8; font-size: 1.5rem; font-weight: 600; line-height: 1.15; }
+.dsc-record-page .dsc-course-card .calc-course-facts { gap: 12px 20px; margin: 18px 0 0; padding: 14px 0 0; border-top: 1px solid #343842; }
+.dsc-record-page .dsc-course-card .calc-course-facts > div:first-child { grid-column: auto; }
+.dsc-record-page .dsc-course-card .calc-course-facts dt { color: #a9afbb; font-size: 0.6875rem; }
+.dsc-record-page .dsc-course-card .calc-course-facts dd { margin: 0; color: #c6cbd5; font-size: 0.8125rem; line-height: 1.5; }
+.dsc-record-page .dsc-record-return { margin-top: 21px; }
+.dsc-record-page .dsc-record-back { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; color: #b5bdcb; font-size: 0.8125rem; line-height: 1.5; text-decoration: none; text-underline-offset: 4px; }
+.dsc-record-page .dsc-record-back:hover { color: #e0e4ec; text-decoration: underline; }
+.dsc-record-page :is(.dsc-record-back, .eyebrow a):focus-visible { outline: 2px solid #c3cddd; outline-offset: 4px; }
+@media (max-width: 720px) {
+  .dsc-record-page .dsc-course-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
 }
-.dsc-record-page .dsc-course-table thead th {
-  padding-block: 8px;
-  color: #a5acb9;
-  font-size: 0.75rem;
-  font-weight: 500;
-}
-.dsc-record-page .dsc-course-table th:first-child { padding-left: 0; }
-.dsc-record-page .dsc-course-table :is(th, td):last-child { padding-right: 0; }
-.dsc-record-page .dsc-course-table :is(th, td):nth-child(2) { width: 4.5rem; text-align: center; }
-.dsc-record-page .dsc-course-table :is(th, td):last-child { width: 3rem; text-align: right; }
-.dsc-record-page .dsc-course-table tbody th { font-weight: 500; }
-.dsc-record-page .dsc-course-code {
-  display: block;
-  width: fit-content;
-  margin-bottom: 4px;
-  color: #a5acb9;
-  font-size: 0.6875rem;
-  font-weight: 500;
-  letter-spacing: 0.04em;
-  text-decoration: none;
-  text-underline-offset: 3px;
-}
-.dsc-record-page .dsc-course-code:hover { color: #d2d7e0; text-decoration: underline; }
-.dsc-record-page .dsc-course-name { display: block; overflow-wrap: anywhere; }
-.dsc-record-page .dsc-course-table td strong { color: #d2d6de; font-size: 0.9375rem; font-weight: 600; }
-.dsc-record-page .dsc-record-return { margin-top: 20px; }
-.dsc-record-page .dsc-record-back {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  min-height: 44px;
-  color: #aeb5c2;
-  font-size: 0.8125rem;
-  line-height: 1.5;
-  text-decoration: none;
-  text-underline-offset: 4px;
-}
-.dsc-record-page .dsc-record-back:hover { color: #d8dde6; text-decoration: underline; }
-.dsc-record-page :is(.dsc-record-back, .dsc-course-code):focus-visible { outline: 2px solid #c3cddd; outline-offset: 4px; }
 @media (max-width: 480px) {
-  .dsc-record-page .dsc-record-content { padding-top: 24px; }
-  .dsc-record-page .dsc-primary-honor { grid-template-columns: 22px minmax(0, 1fr); gap: 4px 12px; padding: 13px 14px; }
-  .dsc-record-page .dsc-honor-laurel { grid-row: 1 / 3; }
-  .dsc-record-page .dsc-honor-term { grid-column: 2; }
-  .dsc-record-page .dsc-course-table th,
-  .dsc-record-page .dsc-course-table td { padding-inline: 7px; }
-  .dsc-record-page .dsc-course-table :is(th, td):nth-child(2) { width: 3.25rem; }
-  .dsc-record-page .dsc-course-table :is(th, td):last-child { width: 2.5rem; }
+  .dsc-record-page .dsc-record-content { padding-top: 25px; }
+  .dsc-record-page .dsc-primary-honor { grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 23px 17px 17px; }
+  .dsc-record-page .dsc-honor-seal { left: 14px; }
+  .dsc-record-page .dsc-honor-watermark { right: 15px; }
+  html[data-theme] .dsc-record-page .dsc-course-card { padding: 18px; }
+  .dsc-record-page .dsc-course-card .calc-course-facts { gap: 12px 18px; }
 }
 @media (forced-colors: active) {
-  .dsc-record-page .dsc-primary-honor { border-color: CanvasText; background: Canvas; }
-  .dsc-record-page :is(.dsc-record-content h1, .dsc-record-eyebrow, .dsc-record-term, .dsc-primary-honor h2, .dsc-honor-term, .dsc-honor-laurel, .dsc-coursework > h2, .dsc-course-table, .dsc-course-table th, .dsc-course-table td strong) { color: CanvasText; }
-  .dsc-record-page .dsc-course-table :is(th, td) { border-color: CanvasText; }
-  .dsc-record-page :is(.dsc-record-back, .dsc-course-code) { color: LinkText; }
+  .dsc-record-page :is(.dsc-primary-honor, .dsc-honor-seal) { border-color: CanvasText; background: Canvas; box-shadow: none; }
+  .dsc-record-page :is(.dsc-record-content h1, .dsc-record-eyebrow, .dsc-record-term, .dsc-primary-honor h2, .dsc-honor-kicker, .dsc-honor-term, .dsc-honor-seal, .dsc-coursework > h2, .dsc-course-card h3, .dsc-course-grade span, .dsc-course-grade strong, .dsc-course-card .calc-course-facts dt, .dsc-course-card .calc-course-facts dd) { color: CanvasText; }
+  .dsc-record-page :is(.dsc-course-grade, .calc-course-facts) { border-color: CanvasText; }
+  .dsc-record-page .dsc-honor-watermark,
+  .dsc-record-page .dsc-primary-honor::after { display: none; }
+  .dsc-record-page :is(.dsc-record-back, .eyebrow a) { color: LinkText; }
 }
