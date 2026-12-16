@@ -6918,46 +6918,58 @@ html[data-theme] .academic-page #academic-profile #course-achievements .academic
   font-synthesis: none;
   font-optical-sizing: auto;
 }
-#academic-honors #scholarships-record {
-  border-color: #7088a8;
-  --record-accent: #bfd0e6;
-  --record-line: #52647f;
+/* Supporting recognition shares one warm-silver palette; gold leads the honors. */
+#academic-honors :is(#scholarships-record, #honor-societies-record) {
+  border-color: #4e504b;
+  background: linear-gradient(135deg, #0b0c0c 0%, #0b0c0c 76%, #11120f 100%);
+  --record-accent: #e3dfd5;
+  --record-line: #40423d;
 }
-#academic-honors #scholarships-record > .profile-record-emblem {
-  border-color: #7088a8;
-  color: #bfd0e6;
+#academic-honors :is(#scholarships-record, #honor-societies-record)::after {
+  background:
+    linear-gradient(133deg, transparent 0 57%, rgba(207,207,193,0.025) 57% 72%, transparent 72%),
+    linear-gradient(47deg, transparent 0 77%, rgba(207,207,193,0.055) 77% 77.4%, transparent 77.4%),
+    linear-gradient(119deg, transparent 0 58%, rgba(207,207,193,0.05) 58% 58.3%, transparent 58.3%);
 }
-#academic-honors #scholarships-record > .profile-record-emblem svg {
-  color: #bfd0e6;
+#academic-honors #scholarships-record::before {
+  background: #4b4d47;
+  box-shadow: 0 3px 0 #30322e;
 }
-#academic-honors #honor-societies-record {
-  border-color: #a17c88;
-  --record-accent: #e0c4ce;
-  --record-line: #735964;
+#academic-honors :is(#scholarships-record, #honor-societies-record) > .profile-record-emblem {
+  border-color: #676a61;
+  background: #0c0d0c;
+  color: #bfc1b6;
 }
-#academic-honors #honor-societies-record > .profile-record-emblem {
-  border-color: #a17c88;
-  color: #e0c4ce;
+#academic-honors :is(#scholarships-record, #honor-societies-record) > .profile-record-emblem svg {
+  color: #bfc1b6;
 }
-#academic-honors #honor-societies-record > .profile-record-emblem svg {
-  color: #e0c4ce;
+#academic-honors :is(#scholarships-record, #honor-societies-record) .profile-record-heading h5 {
+  color: #d0d2ca;
 }
-/* Match only the two non-Dean award names to their existing frame accents. */
+#academic-honors :is(#scholarships-record, #honor-societies-record) .profile-record-kind {
+  color: #adafa7;
+}
 #academic-honors :is(#scholarships-record, #honor-societies-record) .profile-record-entry-name {
   color: var(--record-accent);
 }
-/* Inner card rims and their folded corners echo each category frame. */
-#academic-honors #scholarships-record .profile-record-unit {
-  border-color: #7088a8;
+#academic-honors :is(#scholarships-record, #honor-societies-record) .profile-record-unit {
+  border-color: #62655c;
+  background:
+    linear-gradient(139deg, transparent 0 70%, rgba(207,207,193,0.035) 70% 82%, transparent 82%),
+    linear-gradient(135deg, #191b18, #11130f 80%);
+  box-shadow: inset 0 1px 0 rgba(237,238,219,0.05);
 }
-#academic-honors #scholarships-record .profile-record-unit::after {
-  background: linear-gradient(135deg, #2d3a4b, #91aaca);
+#academic-honors :is(#scholarships-record, #honor-societies-record) .profile-record-unit::after {
+  background: linear-gradient(135deg, #3b3e35, #989c8d);
 }
-#academic-honors #honor-societies-record .profile-record-unit {
-  border-color: #a17c88;
+#academic-honors :is(#scholarships-record, #honor-societies-record) .profile-record-entry-description {
+  color: #bdc0b6;
 }
-#academic-honors #honor-societies-record .profile-record-unit::after {
-  background: linear-gradient(135deg, #46313c, #bc929f);
+#academic-honors :is(#scholarships-record, #honor-societies-record) .profile-record-entry-meta {
+  color: #adb1a6;
+}
+#academic-honors :is(#scholarships-record, #honor-societies-record) .profile-record-year {
+  color: #ced1c6;
 }
 /* Dean's List alone retains the green certificate frame. */
 #academic-honors #deans-list-record {
@@ -7181,6 +7193,15 @@ html[data-theme] .academic-page #academic-profile #course-achievements .academic
     display: none;
   }
   #academic-honors :is(.recognition-institution-heading h4, .recognition-institution-heading h4 span, .profile-record-kind, .profile-record-heading h5, .profile-record-term-date, .profile-record-term-season, .profile-record-term-year, .profile-record-entry-name, .profile-record-entry-description, .profile-record-entry-meta, .profile-record-year, .profile-record-emblem svg) {
+    color: CanvasText;
+  }
+  #academic-honors :is(#scholarships-record, #honor-societies-record),
+  #academic-honors :is(#scholarships-record, #honor-societies-record) .profile-record-unit,
+  #academic-honors :is(#scholarships-record, #honor-societies-record) > .profile-record-emblem {
+    background: Canvas;
+    box-shadow: none;
+  }
+  #academic-honors :is(#scholarships-record, #honor-societies-record) :is(.profile-record-heading h5, .profile-record-kind, .profile-record-entry-description, .profile-record-entry-meta, .profile-record-year) {
     color: CanvasText;
   }
 }
