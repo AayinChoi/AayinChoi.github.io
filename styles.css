@@ -6824,7 +6824,7 @@ html[data-theme] .academic-page #academic-profile #course-achievements .academic
   gap: 5px;
   min-width: 0;
   height: auto;
-  min-height: 0;
+  min-height: 8rem;
   padding: 10px 14px;
   border: 1px solid #5d6468;
   border-radius: 5px;
@@ -6845,13 +6845,13 @@ html[data-theme] .academic-page #academic-profile #course-achievements .academic
   clip-path: polygon(0 0, 100% 0, 100% 100%);
   pointer-events: none;
 }
-/* Award titles lead every strip; semester dates remain on one neutral line. */
+/* Equal compact strips keep award titles above aligned semester dates. */
 #academic-honors .profile-record-term-date {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
   gap: 8px;
-  margin-top: 0;
+  margin-top: auto;
 }
 #academic-honors .profile-record-term-season {
   color: #dde1e8;
@@ -6895,7 +6895,7 @@ html[data-theme] .academic-page #academic-profile #course-achievements .academic
   flex-wrap: wrap;
   align-items: baseline;
   gap: 3px 6px;
-  margin-top: 0;
+  margin-top: auto;
   padding-top: 0;
   border-top: 0;
   color: #c5ccd9;
@@ -7186,38 +7186,41 @@ html[data-theme] .academic-page #academic-profile #course-achievements .academic
 }
 
 
-/* Secondary access to the separate DSC record, below the ERAU recognition. */
+/* A quiet footer link belongs to the recognition group, without a fourth card. */
 .academic-page #academic-honors .academic-related-record {
-  margin-top: 24px;
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 14px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(174, 187, 206, 0.12);
 }
 .academic-page #academic-honors .academic-dsc-record-link {
   display: inline-flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 20px;
+  gap: 7px;
   max-width: 100%;
-  min-height: 46px;
-  padding: 11px 16px;
-  border: 1px solid #638da4;
-  border-radius: 7px;
-  background: #101a21;
-  color: #c0e1f2;
-  font-size: 0.9375rem;
-  font-weight: 600;
-  line-height: 1.35;
+  min-height: 32px;
+  padding: 4px 0 4px 8px;
+  border: 0;
+  border-radius: 2px;
+  background: transparent;
+  color: #a7b3c2;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.4;
   text-decoration: none;
+  text-underline-offset: 4px;
 }
 .academic-page #academic-honors .academic-dsc-record-link > span:first-child {
   min-width: 0;
 }
 .academic-page #academic-honors .academic-dsc-record-link > span[aria-hidden] {
   flex: 0 0 auto;
-  font-size: 1.25rem;
+  font-size: 0.9375rem;
 }
 .academic-page #academic-honors .academic-dsc-record-link:hover {
-  border-color: #95c4db;
-  background: #172832;
-  color: #e0f1fa;
+  color: #d0dbe8;
+  text-decoration: underline;
 }
 .academic-page #academic-honors .academic-dsc-record-link:focus-visible {
   outline: 2px solid #b4d4e8;
@@ -7249,8 +7252,6 @@ html[data-theme] .academic-page #academic-profile #course-achievements .academic
 }
 @media (forced-colors: active) {
   .academic-page #academic-honors .academic-dsc-record-link {
-    border-color: LinkText;
-    background: Canvas;
     color: LinkText;
   }
   .dsc-record-page .dsc-record-back {
