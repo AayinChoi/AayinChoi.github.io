@@ -7697,25 +7697,28 @@ html[data-theme] .academic-page #academic-profile #course-achievements .academic
 }
 
 
-/* A smaller DSC sequence, using the original course-card finish and consistent rows. */
+/* Size the DSC sequence to the surrounding page while keeping its concise rows. */
 @media screen and (forced-colors: none) {
-  .dsc-record-page .dsc-calculus-series .dsc-sequence-viewport { --dsc-card-width: min(460px, 88vw); --dsc-card-height: 252px; }
+  .dsc-record-page .dsc-calculus-series .dsc-sequence-viewport { --dsc-card-width: min(576px, 88vw); --dsc-card-height: 280px; }
   .dsc-record-page .dsc-calculus-series .dsc-sequence-viewport .dsc-sequence-card {
     grid-template-areas: "school school" "title title" "score score" "context context" "meta meta";
     grid-template-rows: auto auto minmax(0, 1fr) auto auto;
-    gap: 7px 16px;
-    padding: 16px 20px;
+    gap: 8px 20px;
+    padding: 20px 24px;
   }
-  .dsc-record-page .dsc-calculus-series .dsc-card-school { grid-template-columns: minmax(0, 1fr); padding-bottom: 7px; border-color: #3d444e; }
-  .dsc-record-page .dsc-calculus-series .dsc-card-school strong { font-size: .9375rem; }
-  .dsc-record-page .dsc-calculus-series .dsc-card-school small { margin-top: 3px; font-size: .6875rem; }
-  .dsc-record-page .dsc-calculus-series .profile-milestone-title h3 { font-size: 1.375rem; }
-  .dsc-record-page .dsc-calculus-series .dsc-card-badge { width: 36px; height: 36px; font-size: 1.375rem; }
-  .dsc-record-page .dsc-calculus-series .dsc-sequence-card .profile-milestone-score { font-size: 2.375rem; }
-  .dsc-record-page .dsc-calculus-series .dsc-sequence-card .profile-milestone-score > span { font-size: .8125rem; }
-  .dsc-record-page .dsc-calculus-series .dsc-sequence-card .profile-milestone-context { font-size: .75rem; line-height: 1.5; }
-  .dsc-record-page .dsc-calculus-series .dsc-sequence-card .profile-course-meta { padding-top: 7px; border-color: #3d444e; }
+  .dsc-record-page .dsc-calculus-series .dsc-card-school { grid-template-columns: minmax(0, 1fr); padding-bottom: 8px; border-color: #3d444e; }
+  .dsc-record-page .dsc-calculus-series .dsc-card-school strong { font-size: 1rem; }
+  .dsc-record-page .dsc-calculus-series .dsc-card-school small { margin-top: 3px; font-size: .75rem; }
+  .dsc-record-page .dsc-calculus-series .profile-milestone-title h3 { font-size: 1.5rem; }
+  .dsc-record-page .dsc-calculus-series .dsc-card-badge { width: 40px; height: 40px; font-size: 1.5rem; }
+  .dsc-record-page .dsc-calculus-series .dsc-sequence-card .profile-milestone-score { font-size: 2.75rem; }
+  .dsc-record-page .dsc-calculus-series .dsc-sequence-card .profile-milestone-score > span { font-size: .9375rem; }
+  .dsc-record-page .dsc-calculus-series .dsc-sequence-card .profile-milestone-context { font-size: .8125rem; line-height: 1.5; }
+  .dsc-record-page .dsc-calculus-series .dsc-sequence-card .profile-course-meta { padding-top: 8px; border-color: #3d444e; font-size: .75rem; }
   .dsc-record-page .dsc-calculus-series .dsc-sequence-card.profile-record-distinction { --dsc-card-rim: #a18e68; --dsc-card-etch: rgba(213,190,140,.12); }
   .dsc-record-page .dsc-calculus-series .dsc-sequence-viewport[data-compact="true"] .dsc-sequence-card { padding: 15px 17px; gap: 8px 14px; }
-  .dsc-record-page .dsc-calculus-series .dsc-sequence-viewport[data-compact="true"] .profile-milestone-score { font-size: 2.125rem; }
+  .dsc-record-page .dsc-calculus-series .dsc-sequence-viewport[data-compact="true"] .profile-milestone-score { font-size: 2.375rem; }
+  .dsc-record-page .dsc-calculus-series .dsc-sequence-viewport[data-compact="true"] .profile-milestone-title h3 { font-size: 1.375rem; }
+  .dsc-record-page .dsc-calculus-series .dsc-sequence-viewport[data-compact="true"] .dsc-card-badge { width: 36px; height: 36px; font-size: 1.375rem; }
+  .dsc-record-page .dsc-calculus-series .dsc-sequence-viewport[data-compact="true"] .profile-course-meta { font-size: .6875rem; }
 }

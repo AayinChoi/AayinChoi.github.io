@@ -147,11 +147,11 @@
       if (!width) return;
       const compactCards = section.dataset.cardSize === 'compact';
       const cardWidth = compactCards
-        ? Math.min(460, width * 0.88)
+        ? Math.min(600, width * 0.88, Math.max(520, (width - 28) / 2))
         : width >= 1000 ? Math.min(560, Math.max(480, width * 0.43)) : Math.min(560, width * 0.88);
-      const compactLayout = cardWidth < (compactCards ? 400 : 440);
+      const compactLayout = cardWidth < 440;
       const cardHeight = compactCards
-        ? compactLayout ? '282px' : '252px'
+        ? compactLayout ? '308px' : '280px'
         : compactLayout ? '350px' : section.classList.contains('portfolio-gallery') ? '280px' : '316px';
       viewport.style.setProperty('--dsc-card-width', cardWidth + 'px');
       viewport.style.setProperty('--dsc-card-gutter', (width - cardWidth) / 2 + 'px');
