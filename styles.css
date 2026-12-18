@@ -7722,3 +7722,70 @@ html[data-theme] .academic-page #academic-profile #course-achievements .academic
   .dsc-record-page .dsc-calculus-series .dsc-sequence-viewport[data-compact="true"] .dsc-card-badge { width: 36px; height: 36px; font-size: 1.375rem; }
   .dsc-record-page .dsc-calculus-series .dsc-sequence-viewport[data-compact="true"] .profile-course-meta { font-size: .6875rem; }
 }
+
+
+/* DSC record stationery: quiet blue rules and a small registration grid. */
+@media screen and (forced-colors: none) {
+  .dsc-record-page .dsc-summary-card,
+  .dsc-record-page .dsc-calculus-series .dsc-sequence-card.profile-course-standard {
+    --dsc-record-edge: #526d7c;
+    --dsc-record-rule: rgba(134,180,204,.2);
+    isolation: isolate;
+    border-color: var(--dsc-record-edge);
+    border-radius: 10px;
+  }
+  .dsc-record-page .dsc-summary-card::before,
+  .dsc-record-page .dsc-calculus-series .dsc-sequence-card.profile-course-standard::before {
+    border-color: var(--dsc-record-rule);
+    border-top-color: rgba(134,180,204,.34);
+    border-radius: 5px;
+    background: linear-gradient(90deg, rgba(153,202,225,.55), transparent) 12px 0 / 62px 1px no-repeat;
+  }
+  .dsc-record-page .dsc-summary-card::after,
+  .dsc-record-page .dsc-calculus-series .dsc-sequence-card.profile-course-standard::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: 13px;
+    right: 14px;
+    width: 76px;
+    height: 40px;
+    background:
+      repeating-linear-gradient(0deg, transparent 0 9px, rgba(137,183,207,.13) 9px 10px),
+      repeating-linear-gradient(90deg, transparent 0 9px, rgba(137,183,207,.13) 9px 10px);
+    mask-image: linear-gradient(225deg, #000, transparent 82%);
+    pointer-events: none;
+  }
+  .dsc-record-page .dsc-summary-card .dsc-section-kicker { color: #a9bdca; letter-spacing: .08em; }
+  .dsc-record-page .dsc-summary-metrics {
+    background: linear-gradient(90deg, rgba(126,174,199,.29), rgba(126,174,199,.07)) left top / 100% 1px no-repeat;
+  }
+  .dsc-record-page .dsc-summary-metrics > div { position: relative; }
+  .dsc-record-page .dsc-summary-metrics > div + div::before {
+    content: "";
+    position: absolute;
+    top: 2px;
+    bottom: 3px;
+    left: -7px;
+    width: 1px;
+    background: linear-gradient(180deg, rgba(126,174,199,.23), rgba(126,174,199,.04));
+    pointer-events: none;
+  }
+  .dsc-record-page .dsc-summary-metrics dt { color: #b5c5d0; }
+  .dsc-record-page .dsc-calculus-series .dsc-sequence-card.profile-course-standard { --dsc-card-etch: var(--dsc-record-rule); }
+  .dsc-record-page .dsc-calculus-series .dsc-sequence-card.profile-course-standard .dsc-card-school {
+    border-bottom-color: transparent;
+    background: linear-gradient(90deg, rgba(131,180,205,.48), rgba(131,180,205,.12)) left bottom / 100% 1px no-repeat;
+  }
+  .dsc-record-page .dsc-calculus-series .dsc-sequence-card.profile-course-standard .dsc-card-school strong { color: #d1e3ed; }
+  .dsc-record-page .dsc-calculus-series .dsc-sequence-card.profile-course-standard .dsc-card-badge {
+    border-color: #688c9f;
+    border-radius: 2px;
+    background: linear-gradient(145deg, #20313e, #121e28);
+    color: #c7e4f1;
+    box-shadow: inset 0 1px 0 rgba(193,226,243,.12);
+  }
+  .dsc-record-page .dsc-calculus-series .dsc-sequence-card.profile-course-standard .dsc-card-badge::after { border-color: rgba(159,203,225,.28); border-radius: 0; }
+  .dsc-record-page .dsc-calculus-series .dsc-sequence-card.profile-course-standard .profile-course-meta { border-color: #405b6b; }
+  .dsc-record-page .dsc-calculus-series .dsc-sequence-choices button[data-sequence-index="1"][aria-pressed="true"] { border-color: #718f9f; background: #15232d; color: #d0e1ec; }
+}
