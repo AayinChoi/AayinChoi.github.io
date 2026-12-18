@@ -7699,7 +7699,7 @@ html[data-theme] .academic-page #academic-profile #course-achievements .academic
 
 /* Size the DSC sequence to the surrounding page while keeping its concise rows. */
 @media screen and (forced-colors: none) {
-  .dsc-record-page .dsc-calculus-series .dsc-sequence-viewport { --dsc-card-width: min(576px, 88vw); --dsc-card-height: 280px; }
+  .dsc-record-page .dsc-calculus-series .dsc-sequence-viewport { --dsc-card-width: min(560px, 88vw); --dsc-card-height: 280px; }
   .dsc-record-page .dsc-calculus-series .dsc-sequence-viewport .dsc-sequence-card {
     grid-template-areas: "school school" "title title" "score score" "context context" "meta meta";
     grid-template-rows: auto auto minmax(0, 1fr) auto auto;
