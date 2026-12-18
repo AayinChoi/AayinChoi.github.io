@@ -145,11 +145,18 @@
     function size() {
       const width = viewport.clientWidth;
       if (!width) return;
-      const cardWidth = width >= 1000 ? Math.min(560, Math.max(480, width * 0.43)) : Math.min(560, width * 0.88);
+      const compactCards = section.dataset.cardSize === 'compact';
+      const cardWidth = compactCards
+        ? Math.min(460, width * 0.88)
+        : width >= 1000 ? Math.min(560, Math.max(480, width * 0.43)) : Math.min(560, width * 0.88);
+      const compactLayout = cardWidth < (compactCards ? 400 : 440);
+      const cardHeight = compactCards
+        ? compactLayout ? '282px' : '252px'
+        : compactLayout ? '350px' : section.classList.contains('portfolio-gallery') ? '280px' : '316px';
       viewport.style.setProperty('--dsc-card-width', cardWidth + 'px');
       viewport.style.setProperty('--dsc-card-gutter', (width - cardWidth) / 2 + 'px');
-      viewport.style.setProperty('--dsc-card-height', cardWidth < 440 ? '350px' : section.classList.contains('portfolio-gallery') ? '280px' : '316px');
-      viewport.dataset.compact = String(cardWidth < 440);
+      viewport.style.setProperty('--dsc-card-height', cardHeight);
+      viewport.dataset.compact = String(compactLayout);
       lastWidth = width;
       go(selected);
     }

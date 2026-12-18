@@ -7697,37 +7697,25 @@ html[data-theme] .academic-page #academic-profile #course-achievements .academic
 }
 
 
-/* Keep the DSC calculus connection compact; the linked ERAU records carry the detail. */
+/* A smaller DSC sequence, using the original course-card finish and consistent rows. */
 @media screen and (forced-colors: none) {
-  .dsc-record-page .dsc-sequence-viewport { --dsc-card-height: 288px; }
-  .dsc-record-page .dsc-sequence-card { gap: 10px 20px; padding: 18px 22px; }
-  .dsc-record-page .dsc-card-school { grid-template-columns: minmax(0, 1fr); padding-bottom: 8px; border-color: #39414b; }
-  .dsc-record-page .dsc-card-school strong { font-size: .9375rem; }
-  .dsc-record-page .dsc-card-school small { font-size: .625rem; }
-  .dsc-record-page .dsc-sequence-card .profile-milestone-title h3 { font-size: 1.4375rem; }
-  .dsc-record-page .dsc-card-badge { width: 36px; height: 36px; font-size: 1.375rem; }
-  .dsc-record-page .dsc-sequence-card.profile-course-standard .profile-milestone-score { font-size: 2.375rem; }
-  .dsc-record-page .dsc-sequence-card.profile-record-distinction,
-  .dsc-record-page .dsc-sequence-viewport[data-compact="true"] .dsc-sequence-card.profile-record-distinction {
-    --dsc-card-rim: #7c7973;
-    --dsc-card-etch: rgba(194,180,155,.10);
-    grid-template-areas: "school school" "title title" "score score" "meta meta";
-    grid-template-rows: auto auto minmax(0, 1fr) auto;
-    background: linear-gradient(135deg, #0d1016, #11151c);
-    box-shadow: 0 6px 18px rgba(0,0,0,.09);
+  .dsc-record-page .dsc-calculus-series .dsc-sequence-viewport { --dsc-card-width: min(460px, 88vw); --dsc-card-height: 252px; }
+  .dsc-record-page .dsc-calculus-series .dsc-sequence-viewport .dsc-sequence-card {
+    grid-template-areas: "school school" "title title" "score score" "context context" "meta meta";
+    grid-template-rows: auto auto minmax(0, 1fr) auto auto;
+    gap: 7px 16px;
+    padding: 16px 20px;
   }
-  .dsc-record-page .dsc-sequence-card.profile-record-distinction.is-selected { box-shadow: 0 8px 22px rgba(0,0,0,.13); }
-  .dsc-record-page .dsc-sequence-card.profile-record-distinction .dsc-card-badge.profile-course-rank-square {
-    border-color: #8c806a;
-    background: linear-gradient(145deg, #383229, #25231f);
-    color: #d5c6a8;
-    box-shadow: none;
-  }
-  .dsc-record-page .dsc-sequence-card.profile-record-distinction .profile-milestone-score { align-self: center; font-size: 1.875rem; }
-  .dsc-record-page .dsc-sequence-card.profile-record-distinction .profile-milestone-score > strong {
-    color: #d5d9e1;
-    background: none;
-    -webkit-text-fill-color: currentColor;
-  }
-  .dsc-record-page .dsc-sequence-card.profile-record-distinction .profile-course-meta { border-color: #39414b; }
+  .dsc-record-page .dsc-calculus-series .dsc-card-school { grid-template-columns: minmax(0, 1fr); padding-bottom: 7px; border-color: #3d444e; }
+  .dsc-record-page .dsc-calculus-series .dsc-card-school strong { font-size: .9375rem; }
+  .dsc-record-page .dsc-calculus-series .dsc-card-school small { margin-top: 3px; font-size: .6875rem; }
+  .dsc-record-page .dsc-calculus-series .profile-milestone-title h3 { font-size: 1.375rem; }
+  .dsc-record-page .dsc-calculus-series .dsc-card-badge { width: 36px; height: 36px; font-size: 1.375rem; }
+  .dsc-record-page .dsc-calculus-series .dsc-sequence-card .profile-milestone-score { font-size: 2.375rem; }
+  .dsc-record-page .dsc-calculus-series .dsc-sequence-card .profile-milestone-score > span { font-size: .8125rem; }
+  .dsc-record-page .dsc-calculus-series .dsc-sequence-card .profile-milestone-context { font-size: .75rem; line-height: 1.5; }
+  .dsc-record-page .dsc-calculus-series .dsc-sequence-card .profile-course-meta { padding-top: 7px; border-color: #3d444e; }
+  .dsc-record-page .dsc-calculus-series .dsc-sequence-card.profile-record-distinction { --dsc-card-rim: #a18e68; --dsc-card-etch: rgba(213,190,140,.12); }
+  .dsc-record-page .dsc-calculus-series .dsc-sequence-viewport[data-compact="true"] .dsc-sequence-card { padding: 15px 17px; gap: 8px 14px; }
+  .dsc-record-page .dsc-calculus-series .dsc-sequence-viewport[data-compact="true"] .profile-milestone-score { font-size: 2.125rem; }
 }
