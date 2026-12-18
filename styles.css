@@ -7724,68 +7724,20 @@ html[data-theme] .academic-page #academic-profile #course-achievements .academic
 }
 
 
-/* DSC record stationery: quiet blue rules and a small registration grid. */
+/* DSC surfaces use broad, curved layers; the triangular course facets stay with ERAU. */
 @media screen and (forced-colors: none) {
+  .dsc-record-page { --dsc-curved-surface: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22480%22%20height%3D%22280%22%20viewBox%3D%220%200%20480%20280%22%20preserveAspectRatio%3D%22none%22%20color-interpolation%3D%22sRGB%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22rear-face%22%20gradientUnits%3D%22userSpaceOnUse%22%20x1%3D%22250%22%20y1%3D%22128%22%20x2%3D%22486%22%20y2%3D%22184%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23b6c8d5%22%20stop-opacity%3D%22.025%22%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22.38%22%20stop-color%3D%22%23d5e0e7%22%20stop-opacity%3D%22.155%22%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22.58%22%20stop-color%3D%22%23b7cbd9%22%20stop-opacity%3D%22.08%22%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22.85%22%20stop-color%3D%22%230a0b0e%22%20stop-opacity%3D%22.5%22%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%221%22%20stop-color%3D%22%230a0b0e%22%20stop-opacity%3D%22.12%22%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22front-face%22%20gradientUnits%3D%22userSpaceOnUse%22%20x1%3D%22320%22%20y1%3D%22116%22%20x2%3D%22489%22%20y2%3D%22228%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23101319%22%20stop-opacity%3D%22.45%22%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22.34%22%20stop-color%3D%22%23b8cddc%22%20stop-opacity%3D%22.055%22%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22.62%22%20stop-color%3D%22%23d3dce5%22%20stop-opacity%3D%22.16%22%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22.76%22%20stop-color%3D%22%23c4d4df%22%20stop-opacity%3D%22.1%22%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2307090c%22%20stop-opacity%3D%22.4%22%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22rim%22%20gradientUnits%3D%22userSpaceOnUse%22%20x1%3D%22246%22%20y1%3D%2290%22%20x2%3D%22458%22%20y2%3D%22258%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23adc9dc%22%20stop-opacity%3D%22.04%22%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22.5%22%20stop-color%3D%22%23c7dbe7%22%20stop-opacity%3D%22.3%22%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23a6c3d6%22%20stop-opacity%3D%22.08%22%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22right-reveal%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22.32%22%20stop-color%3D%22%23fff%22%20stop-opacity%3D%220%22%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22.62%22%20stop-color%3D%22%23fff%22%20stop-opacity%3D%22.7%22%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23fff%22%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3Cmask%20id%3D%22clear-left%22%20maskUnits%3D%22userSpaceOnUse%22%20x%3D%220%22%20y%3D%220%22%20width%3D%22480%22%20height%3D%22280%22%20style%3D%22mask-type%3Aluminance%22%3E%0A%20%20%20%20%20%20%3Crect%20width%3D%22480%22%20height%3D%22280%22%20fill%3D%22url%28%23right-reveal%29%22%2F%3E%0A%20%20%20%20%3C%2Fmask%3E%0A%20%20%3C%2Fdefs%3E%0A%20%20%3Cg%20mask%3D%22url%28%23clear-left%29%22%3E%0A%20%20%20%20%3Cpath%20d%3D%22M488%20-10%20C340%20-10%20242%2067%20242%20161%20C242%20226%20296%20275%20375%20302%20L446%20302%20C346%20268%20298%20219%20298%20163%20C298%2092%20374%2039%20488%2039%20Z%22%20fill%3D%22url%28%23rear-face%29%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M488%2064%20C387%2064%20323%20109%20323%20167%20C323%20210%20360%20244%20426%20263%20L492%20263%20L492%20228%20C420%20213%20376%20196%20376%20167%20C376%20134%20420%20112%20488%20112%20Z%22%20fill%3D%22url%28%23front-face%29%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M488%20-10%20C340%20-10%20242%2067%20242%20161%20C242%20226%20296%20275%20375%20302%22%20fill%3D%22none%22%20stroke%3D%22url%28%23rim%29%22%20stroke-width%3D%22.85%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M488%2039%20C374%2039%20298%2092%20298%20163%20C298%20219%20346%20268%20446%20302%22%20fill%3D%22none%22%20stroke%3D%22%23081017%22%20stroke-opacity%3D%22.72%22%20stroke-width%3D%221.2%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M488%2064%20C387%2064%20323%20109%20323%20167%20C323%20210%20360%20244%20426%20263%22%20fill%3D%22none%22%20stroke%3D%22url%28%23rim%29%22%20stroke-width%3D%22.8%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M488%20112%20C420%20112%20376%20134%20376%20167%20C376%20196%20420%20213%20492%20228%22%20fill%3D%22none%22%20stroke%3D%22%23b6cddd%22%20stroke-opacity%3D%22.1%22%20stroke-width%3D%22.75%22%2F%3E%0A%20%20%3C%2Fg%3E%0A%3C%2Fsvg%3E%0A") center / 100% 100% no-repeat; }
   .dsc-record-page .dsc-summary-card,
   .dsc-record-page .dsc-calculus-series .dsc-sequence-card.profile-course-standard {
-    --dsc-record-edge: #526d7c;
-    --dsc-record-rule: rgba(134,180,204,.2);
-    isolation: isolate;
-    border-color: var(--dsc-record-edge);
-    border-radius: 10px;
+    background: var(--dsc-curved-surface), var(--calc-crystal-base);
+    border-color: #627582;
+    box-shadow: 0 8px 24px rgba(0,0,0,.11), inset 0 1px 0 rgba(176,205,222,.12);
   }
   .dsc-record-page .dsc-summary-card::before,
-  .dsc-record-page .dsc-calculus-series .dsc-sequence-card.profile-course-standard::before {
-    border-color: var(--dsc-record-rule);
-    border-top-color: rgba(134,180,204,.34);
-    border-radius: 5px;
-    background: linear-gradient(90deg, rgba(153,202,225,.55), transparent) 12px 0 / 62px 1px no-repeat;
-  }
-  .dsc-record-page .dsc-summary-card::after,
-  .dsc-record-page .dsc-calculus-series .dsc-sequence-card.profile-course-standard::after {
-    content: "";
-    position: absolute;
-    z-index: -1;
-    top: 13px;
-    right: 14px;
-    width: 76px;
-    height: 40px;
-    background:
-      repeating-linear-gradient(0deg, transparent 0 9px, rgba(137,183,207,.13) 9px 10px),
-      repeating-linear-gradient(90deg, transparent 0 9px, rgba(137,183,207,.13) 9px 10px);
-    mask-image: linear-gradient(225deg, #000, transparent 82%);
-    pointer-events: none;
-  }
-  .dsc-record-page .dsc-summary-card .dsc-section-kicker { color: #a9bdca; letter-spacing: .08em; }
-  .dsc-record-page .dsc-summary-metrics {
-    background: linear-gradient(90deg, rgba(126,174,199,.29), rgba(126,174,199,.07)) left top / 100% 1px no-repeat;
-  }
-  .dsc-record-page .dsc-summary-metrics > div { position: relative; }
-  .dsc-record-page .dsc-summary-metrics > div + div::before {
-    content: "";
-    position: absolute;
-    top: 2px;
-    bottom: 3px;
-    left: -7px;
-    width: 1px;
-    background: linear-gradient(180deg, rgba(126,174,199,.23), rgba(126,174,199,.04));
-    pointer-events: none;
-  }
-  .dsc-record-page .dsc-summary-metrics dt { color: #b5c5d0; }
-  .dsc-record-page .dsc-calculus-series .dsc-sequence-card.profile-course-standard { --dsc-card-etch: var(--dsc-record-rule); }
-  .dsc-record-page .dsc-calculus-series .dsc-sequence-card.profile-course-standard .dsc-card-school {
-    border-bottom-color: transparent;
-    background: linear-gradient(90deg, rgba(131,180,205,.48), rgba(131,180,205,.12)) left bottom / 100% 1px no-repeat;
-  }
-  .dsc-record-page .dsc-calculus-series .dsc-sequence-card.profile-course-standard .dsc-card-school strong { color: #d1e3ed; }
+  .dsc-record-page .dsc-calculus-series .dsc-sequence-card.profile-course-standard::before { border-color: rgba(160,188,207,.16); }
   .dsc-record-page .dsc-calculus-series .dsc-sequence-card.profile-course-standard .dsc-card-badge {
-    border-color: #688c9f;
-    border-radius: 2px;
-    background: linear-gradient(145deg, #20313e, #121e28);
-    color: #c7e4f1;
-    box-shadow: inset 0 1px 0 rgba(193,226,243,.12);
+    border-color: #728b9c;
+    background: linear-gradient(145deg, #283540, #18212a);
+    color: #cee3ef;
   }
-  .dsc-record-page .dsc-calculus-series .dsc-sequence-card.profile-course-standard .dsc-card-badge::after { border-color: rgba(159,203,225,.28); border-radius: 0; }
-  .dsc-record-page .dsc-calculus-series .dsc-sequence-card.profile-course-standard .profile-course-meta { border-color: #405b6b; }
-  .dsc-record-page .dsc-calculus-series .dsc-sequence-choices button[data-sequence-index="1"][aria-pressed="true"] { border-color: #718f9f; background: #15232d; color: #d0e1ec; }
 }
