@@ -11,6 +11,185 @@
   <link rel="stylesheet" href="styles.css?v=a9619f917d">
   <script src="project-smoke.js?v=268f0fe366" defer></script>
   <script src="project-identity.js?v=2e7c65ca24" defer></script>
+  <style id="academic-overview-style">
+/* Academic overview only: section typography and the related-record link.
+   Completed card surfaces, scores, palettes and artwork remain untouched. */
+html[data-theme] .academic-page #academic-profile {
+  --academic-section-gap: 72px;
+  --academic-record-gap: 48px;
+  --academic-heading-gap: 32px;
+}
+html[data-theme] .academic-page #academic-profile .academic-section-heading {
+  --section-accent: #99bad6;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex-wrap: nowrap;
+  gap: 18px;
+  min-height: 44px;
+  width: 100%;
+  margin: 0 0 var(--academic-heading-gap);
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  color: #e3e6eb;
+}
+html[data-theme] .academic-page #academic-profile #course-highlights .academic-section-heading { --section-accent: #b9b5d2; }
+html[data-theme] .academic-page #academic-profile #academic-honors .academic-section-heading { --section-accent: #d3bb87; }
+html[data-theme] .academic-page #academic-profile .academic-section-heading::before { display: none; }
+html[data-theme] .academic-page #academic-profile .academic-section-heading::after {
+  content: "";
+  display: block;
+  position: static;
+  inset: auto;
+  flex: 1 1 36px;
+  order: 1;
+  width: auto;
+  height: 1px;
+  background: linear-gradient(90deg,color-mix(in srgb,var(--section-accent) 45%,transparent),#454b5633);
+  transform: none;
+}
+html[data-theme] .academic-page #academic-profile .academic-section-heading > .academic-section-plaque {
+  display: block;
+  flex: 0 1 auto;
+  order: 0;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: color-mix(in srgb,var(--section-accent) 38%,#f2f0ec);
+  font-family: "Newsreader", Georgia, "Times New Roman", serif;
+  font-size: clamp(1.75rem,2.6vw,2.125rem);
+  font-style: italic;
+  font-weight: 500;
+  font-synthesis: none;
+  line-height: 1.16;
+  letter-spacing: -.02em;
+  text-transform: none;
+}
+/* All three labels inherit the same type, including the legacy Honors span. */
+html[data-theme] .academic-page #academic-profile .academic-section-plaque > span {
+  display: inline;
+  margin: 0;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+}
+html[data-theme] .academic-page #academic-profile .academic-section-icon,
+html[data-theme] .academic-page #academic-profile .academic-card-type { display: none; }
+/* Broad section breaks, with a smaller interval for supporting material. */
+html[data-theme] .academic-page #academic-profile > .academic-page-masthead { margin-bottom: var(--academic-record-gap); }
+html[data-theme] .academic-page #academic-profile #course-achievements > #course-highlights,
+html[data-theme] .academic-page #academic-profile > .academic-recognition-records { margin-top: var(--academic-section-gap); }
+html[data-theme] .academic-page #academic-profile #academic-honors > .roadmap-records { margin-top: 0; }
+html[data-theme] .academic-page #academic-profile .academic-pair-grid { row-gap: 28px; }
+html[data-theme] .academic-page #academic-profile #course-achievements > #supporting-records {
+  margin-top: var(--academic-record-gap);
+}
+
+/* Keep planned records in their original locations, but remove every visible entry point. */
+.academic-page #academic-profile :is(.academic-pair-cell,.academic-planned-toggle,#aerospace-highlights)[hidden] { display: none !important; }
+
+/* One compact, explicit link to the separate DSC record. */
+html[data-theme] .academic-page #academic-profile #academic-honors .academic-dsc-record-link {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto;
+  align-items: center;
+  gap: 24px;
+  overflow: hidden;
+  margin-top: var(--academic-record-gap);
+  padding: 24px 28px;
+  border: 1px solid #566174;
+  border-radius: 7px;
+  background: linear-gradient(115deg,#1c222d,#171c25 65%,#222b38);
+  box-shadow: inset 0 1px 0 #dce6f70a;
+  text-decoration: none;
+  transition: border-color .18s,background-color .18s;
+}
+html[data-theme] .academic-page #academic-profile #academic-honors .academic-dsc-record-link::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  right: 0;
+  top: 0;
+  width: 25%;
+  height: 100%;
+  background: linear-gradient(115deg,transparent 47%,#b0c4df0d 48%,#b0c4df03);
+  pointer-events: none;
+}
+html[data-theme] .academic-page #academic-profile #academic-honors .academic-dsc-record-copy h4 {
+  margin: 0;
+  color: #e0e5ed;
+  font-size: 1.125rem;
+  font-weight: 550;
+  line-height: 1.35;
+  letter-spacing: -.02em;
+}
+html[data-theme] .academic-page #academic-profile #academic-honors .academic-dsc-record-term {
+  margin: 6px 0 0;
+  color: #aeb9c9;
+  font-size: .75rem;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: .015em;
+  text-transform: none;
+}
+html[data-theme] .academic-page #academic-profile #academic-honors .academic-dsc-record-summary[hidden] { display: none !important; }
+html[data-theme] .academic-page #academic-profile #academic-honors .academic-dsc-record-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  color: #c6d0df;
+  font-size: .75rem;
+  font-weight: 500;
+}
+html[data-theme] .academic-page #academic-profile #academic-honors .academic-dsc-record-arrow {
+  display: grid;
+  place-items: center;
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+  border: 1px solid #65758a;
+  border-radius: 4px;
+  background: #d3e3f305;
+  color: #d6e1ef;
+}
+html[data-theme] .academic-page #academic-profile #academic-honors .academic-dsc-record-arrow svg { width: 19px; height: 19px; }
+html[data-theme] .academic-page #academic-profile #academic-honors .academic-dsc-record-link:hover { border-color: #a0afc3; background-color: #242d39; }
+html[data-theme] .academic-page #academic-profile #academic-honors .academic-dsc-record-link:hover .academic-dsc-record-arrow { border-color: #b1c0d4; background: #b7cce215; }
+html[data-theme] .academic-page #academic-profile #academic-honors .academic-dsc-record-link:focus-visible { outline: 2px solid #c5d4e7; outline-offset: 4px; }
+@media (max-width: 640px) {
+  html[data-theme] .academic-page #academic-profile {
+    --academic-section-gap: 56px;
+    --academic-record-gap: 36px;
+    --academic-heading-gap: 26px;
+  }
+  html[data-theme] .academic-page #academic-profile .academic-pair-grid { row-gap: 24px; }
+  html[data-theme] .academic-page #academic-profile .academic-section-heading { gap: 12px; }
+  html[data-theme] .academic-page #academic-profile #academic-honors .academic-dsc-record-link { gap: 14px; padding: 22px 20px; }
+  html[data-theme] .academic-page #academic-profile #academic-honors .academic-dsc-record-action-label { display: none; }
+  html[data-theme] .academic-page #academic-profile #academic-honors .academic-dsc-record-copy h4 { font-size: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme] .academic-page #academic-profile #academic-honors .academic-dsc-record-link { transition: none; }
+}
+@media (forced-colors: active), print {
+  html[data-theme] .academic-page #academic-profile .academic-section-heading > .academic-section-plaque,
+  html[data-theme] .academic-page #academic-profile #academic-honors .academic-dsc-record-link,
+  html[data-theme] .academic-page #academic-profile #academic-honors .academic-dsc-record-arrow { background: Canvas; border-color: CanvasText; box-shadow: none; color: CanvasText; }
+  html[data-theme] .academic-page #academic-profile .academic-section-icon,
+  html[data-theme] .academic-page #academic-profile #academic-honors :is(.academic-dsc-record-copy h4,.academic-dsc-record-term,.academic-dsc-record-action) { color: CanvasText; }
+  html[data-theme] .academic-page #academic-profile .academic-section-heading::after { background: CanvasText; }
+  html[data-theme] .academic-page #academic-profile #academic-honors .academic-dsc-record-link::before { display: none; }
+}
+  </style>
 </head>
 <body id="top" class="academic-page">
   <header class="site-header site-header-with-nav">
@@ -60,23 +239,23 @@
 
       <section class="academic-highlights" id="course-achievements" aria-labelledby="academic-institution-title">
         <section class="academic-highlight-group academic-course-pair academic-kind-group" id="project-highlights" aria-labelledby="project-highlights-title">
-          <h2 class="academic-subject-heading" id="project-highlights-title">Engineering Project Highlights</h2>
+          <h2 class="academic-subject-heading academic-section-heading" id="project-highlights-title"><span class="academic-section-plaque"><svg class="academic-section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9m-4-15.75 8 4.5"/></svg><span>Engineering Projects</span></span></h2>
           <div class="academic-pair-grid">
             <div class="academic-pair-cell">
               <p class="academic-card-type">Project</p>
               <ol class="profile-records" aria-label="EGR 101 project">
                 <li class="profile-milestone profile-milestone-project profile-milestone-unranked profile-project-palette profile-smoke-card" id="egr101-record">
-          <a class="profile-milestone-link" href="launch-vehicle.html" aria-label="View LVP · EGR 101 project">
+          <a class="profile-milestone-link" href="launch-vehicle.html" aria-label="View Launch Vehicle Conceptual Design project">
             <div class="profile-milestone-title">
-              <h3>LVP · EGR 101</h3>
+              <h3>Launch Vehicle Conceptual Design</h3>
             </div>
             <div class="profile-milestone-main">
               <p class="profile-milestone-score">96.3 <span>/ 100</span></p>
               <p class="profile-milestone-context">Two-stage launch vehicle conceptual design based on the Delta II 7000.</p>
             </div>
-            <p class="profile-project-output">
-              <span>Four-person team</span>
-              <span>Propulsion · Structural sizing · Configuration</span>
+            <p class="profile-project-output profile-course-meta" style="padding-top: 8px;">
+              <span>EGR 101</span>
+              <span>2 credits</span>
             </p>
           </a>
           <span class="profile-smoke-motif" aria-hidden="true"></span>
@@ -87,18 +266,18 @@
               <p class="academic-card-type">Project</p>
               <ol class="profile-records" aria-label="EGR 120 project">
                 <li class="profile-milestone profile-milestone-catia profile-project-palette profile-smoke-card profile-record-distinction" id="catia-record">
-          <a class="profile-milestone-link" href="catia-v5.html" aria-label="View CATIA V5 · EGR 120 project">
+          <a class="profile-milestone-link" href="catia-v5.html" aria-label="View Mechanical Assembly Reverse Engineering project">
             <div class="profile-milestone-title">
-              <h3>CATIA V5 · EGR 120</h3>
+              <h3>Mechanical Assembly Reverse Engineering</h3>
               <span class="profile-grade profile-project-rank-square" aria-label="Rank number one across all sections taught by the instructor"><span class="standing-number" aria-hidden="true">1</span></span>
             </div>
             <div class="profile-milestone-main">
               <p class="profile-milestone-score">198 <span>/ 200</span></p>
               <p class="profile-milestone-context">Highest final project score across <strong>all EGR 120 sections taught by the instructor.</strong></p>
             </div>
-            <p class="profile-project-output">
-              <span>Individual</span>
-              <span>10 parts · 2 subassemblies · 44 drawing sheets</span>
+            <p class="profile-project-output profile-course-meta" style="padding-top: 8px;">
+              <span>EGR 120</span>
+              <span>3 credits</span>
             </p>
           </a>
           <span class="profile-smoke-motif" aria-hidden="true"></span>
@@ -134,12 +313,12 @@
               </ol>
             </div>
           </div>
-          <button class="academic-planned-toggle" id="planned-projects-toggle" type="button" aria-expanded="false" aria-controls="aero314-planned-cell aero416-planned-cell">
+          <button class="academic-planned-toggle" id="planned-projects-toggle" type="button" hidden disabled aria-expanded="false" aria-controls="aero314-planned-cell aero416-planned-cell">
             <span>Upcoming projects</span><span class="academic-planned-indicator" aria-hidden="true"></span>
           </button>
         </section>
         <section class="academic-highlight-group academic-course-pair academic-kind-group" id="course-highlights" aria-labelledby="course-highlights-title">
-          <h2 class="academic-subject-heading" id="course-highlights-title">Mathematics Course Highlights</h2>
+          <h2 class="academic-subject-heading academic-section-heading" id="course-highlights-title"><span class="academic-section-plaque"><svg class="academic-section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 3v17h17M3 13h2M3 7h2M10 19v2M16 19v2M7 16c2 0 2-3 4-3s2 2 4 0 2-5 5-7"/></svg><span>Mathematics</span></span></h2>
           <div class="academic-pair-grid">
             <div class="academic-pair-cell">
               <p class="academic-card-type">Course</p>
@@ -208,11 +387,11 @@
               </ol>
             </div>
           </div>
-          <button class="academic-planned-toggle" id="planned-courses-toggle" type="button" aria-expanded="false" aria-controls="math441-planned-cell math345-planned-cell">
+          <button class="academic-planned-toggle" id="planned-courses-toggle" type="button" hidden disabled aria-expanded="false" aria-controls="math441-planned-cell math345-planned-cell">
             <span>Upcoming courses</span><span class="academic-planned-indicator" aria-hidden="true"></span>
           </button>
         </section>
-        <section class="academic-highlight-group academic-course-pair academic-kind-group academic-senior-group" id="aerospace-highlights" aria-labelledby="aerospace-highlights-title">
+        <section class="academic-highlight-group academic-course-pair academic-kind-group academic-senior-group" id="aerospace-highlights" hidden aria-labelledby="aerospace-highlights-title">
           <details class="academic-aero-disclosure" id="senior-capstone-disclosure">
             <summary>
               <h2 class="academic-subject-heading" id="aerospace-highlights-title">Senior Capstone Design</h2>
@@ -268,8 +447,8 @@
         <li class="profile-roadmap profile-recognition-institutions" id="academic-honors">
           <div class="roadmap-records">
             <section class="recognition-institution recognition-institution-erau" aria-labelledby="recognition-erau-title">
-              <header class="recognition-institution-heading recognition-overview-heading">
-                <h4 id="recognition-erau-title">Honors &amp; Recognition</h4>
+              <header class="recognition-institution-heading recognition-overview-heading academic-section-heading">
+                <h4 class="academic-section-plaque" id="recognition-erau-title"><svg class="academic-section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9L12 3Z"/></svg><span>Honors &amp; Recognition</span></h4>
               </header>
               <ul class="profile-roadmap-list profile-record-library" aria-label="Embry-Riddle honors and memberships" role="list">
                 <li id="deans-list-record" class="profile-record profile-record-honor">
@@ -330,13 +509,13 @@
               </ul>
             </section>
           </div>
-          <a class="academic-related-record academic-dsc-record-link" href="dsc-academic-record.html" aria-labelledby="academic-dsc-record-title" aria-describedby="academic-dsc-record-context">
+          <a class="academic-related-record academic-dsc-record-link" href="dsc-academic-record.html" aria-labelledby="academic-dsc-record-title" aria-describedby="academic-dsc-record-term">
             <div class="academic-dsc-record-copy">
               <h4 id="academic-dsc-record-title">Daytona State College</h4>
-              <p class="academic-dsc-record-term">Summer 2026 · Transient study</p>
-              <p class="academic-dsc-record-summary" id="academic-dsc-record-context">Transient summer coursework supporting my studies at Embry-Riddle.</p>
+              <p class="academic-dsc-record-term" id="academic-dsc-record-term">Summer 2026 · Transient study</p>
+              <p class="academic-dsc-record-summary" id="academic-dsc-record-context" hidden>Transient summer coursework supporting my studies at Embry-Riddle.</p>
             </div>
-            <span class="academic-dsc-record-action" aria-hidden="true"><span class="academic-dsc-record-action-label">View record</span><span>→</span></span>
+            <span class="academic-dsc-record-action" aria-hidden="true"><span class="academic-dsc-record-action-label">View record</span><span class="academic-dsc-record-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></span>
           </a>
         </li>
       </ol>
