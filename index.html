@@ -7,241 +7,251 @@
   <title>Aayin Choi | Aerospace Engineering Portfolio</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <script src="theme.js?v=cf769fe38f"></script>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@1,500&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&amp;family=Manrope:wght@700;800&amp;family=Newsreader:ital,wght@1,500&amp;display=swap">
   <link rel="stylesheet" href="styles.css?v=a9619f917d">
   <script src="project-smoke.js?v=268f0fe366" defer></script>
   <script src="achievement-carousel.js?v=e257e6888e" defer></script>
   <style id="main-page-refinement-style">
 /* Main page only. Preserve the project cards' original layout and dimensions. */
-/* A compact identity row with a shared four-field information row. */
-html[data-theme] .portfolio-page .personal-intro.personal-intro-brief {
-  /* Match the page frame, with a modest inset for the existing text layout. */
+html[data-theme] .portfolio-page {
+  --portfolio-title-size: clamp(3.5rem,7.8vw,6rem);
+}
+html[data-theme] .portfolio-page .site-header .wordmark {
+  margin-left: calc(1px + var(--portfolio-title-size) * .035 + var(--identity-brand-offset,0px));
+}
+/* An open identity masthead shares the page's content guides and background. */
+html[data-theme] .portfolio-page .personal-intro.personal-intro-integrated {
+  position: relative;
   width: min(1180px,calc(100% - 48px));
-  grid-template-columns: minmax(0,1.05fr) minmax(0,1.2fr) minmax(172px,.65fr);
-  grid-template-areas: "identity school contact" "profile profile profile";
-  align-items: center;
-  gap: 20px clamp(22px,2.4vw,32px);
-  padding: 24px 16px;
+  display: grid;
+  grid-template-columns: minmax(0,1.65fr) minmax(290px,.95fr);
+  align-items: end;
+  gap: 24px clamp(32px,4.5vw,64px);
+  margin-top: 0;
+  /* Match the transparent 1px frame around the portfolio grid below. */
+  padding: 36px 1px 30px;
+  border: 0;
+  border-radius: 0;
+  background: none;
   box-shadow: none;
 }
-html[data-theme] .portfolio-page .personal-intro .personal-identity {
-  grid-area: identity;
+html[data-theme] .portfolio-page .personal-intro-integrated::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 1px;
+  background: linear-gradient(90deg,#a6b5c047,#626b7438 64%,#626b741a);
+  pointer-events: none;
+}
+html[data-theme] .portfolio-page .personal-intro-integrated .personal-identity {
+  min-width: 0;
   padding: 0;
+  /* Match the E/P glyph gutter preserved on the heading below. */
+  padding-left: calc(var(--portfolio-title-size) * .035);
 }
-html[data-theme] .portfolio-page .personal-intro .personal-identity .eyebrow {
-  margin-bottom: 10px;
-  font-size: .75rem;
-  line-height: 1.5;
-  letter-spacing: .06em;
-}
-html[data-theme] .portfolio-page .personal-intro .portfolio-panel-name {
-  font-size: clamp(3.5rem,5.2vw,5rem);
-  line-height: 1.04;
-  letter-spacing: -.055em;
-}
-html[data-theme] .portfolio-page .personal-intro .personal-school {
-  grid-area: school;
-  gap: 5px;
+html[data-theme] .portfolio-page .personal-intro-integrated .portfolio-panel-name {
   margin: 0;
-  padding: 4px 0 4px 24px;
-  border-top: 0;
-  border-left: 1px solid var(--line);
-}
-html[data-theme] .portfolio-page .personal-intro .personal-degree {
-  font-size: .9375rem;
-  line-height: 1.5;
-}
-html[data-theme] .portfolio-page .personal-intro .personal-degree > span {
-  font-size: .8125rem;
-}
-html[data-theme] .portfolio-page .personal-intro .personal-affiliation {
-  font-size: 1rem;
-  line-height: 1.5;
-}
-html[data-theme] .portfolio-page .personal-intro .personal-summary {
-  grid-area: contact;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  margin: 0;
-  padding: 0;
-  border: 0;
-}
-html[data-theme] .portfolio-page .personal-intro .personal-summary .personal-links {
-  display: grid;
-  grid-template-columns: repeat(2,minmax(0,1fr));
-  gap: 6px 16px;
-  width: 100%;
+  width: fit-content;
   max-width: 100%;
+  padding-inline: .055em;
+  margin-inline: -.055em;
+  color: #bdbfb8;
+  font-family: "Manrope", Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: clamp(2.75rem,6.6vw,5.25rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -.055em;
+  transform: translateX(var(--identity-name-offset,0px));
+}
+html[data-theme] .portfolio-page .personal-intro-integrated .portfolio-panel-name > span:last-child {
+  color: #a69f91;
+}
+@supports (background-clip: text) or (-webkit-background-clip: text) {
+  html[data-theme] .portfolio-page .personal-intro-integrated .portfolio-panel-name {
+    background-image: linear-gradient(112deg,#b8bcb6 0%,#d6d9d3 34%,#a3aaa6 56%,#b7ac98 76%,#8e8b83 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+}
+html[data-theme] .portfolio-page .personal-intro-integrated .identity-role {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  margin: 12px 0 0;
+  color: #cbd4da;
+  font-size: clamp(1.125rem,1.75vw,1.375rem);
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: -.01em;
+  transform: translateX(var(--identity-degree-offset,0px));
+}
+html[data-theme] .portfolio-page .personal-intro-integrated .identity-degree {
+  display: inline-block;
+  flex: 0 0 auto;
+  width: max-content;
+  font-family: "Chakra Petch", "Manrope", Inter, ui-sans-serif, sans-serif;
+  letter-spacing: -.01em;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+html[data-theme] .portfolio-page .personal-intro-integrated .identity-degree > strong {
+  color: #dce4e9;
+  font-weight: 700;
+}
+html[data-theme] .portfolio-page .personal-intro-integrated .identity-status {
+  display: inline-block;
+  flex: 0 0 auto;
+  color: #9faab5;
+  font-size: .8125rem;
+  font-weight: 400;
+  white-space: nowrap;
+}
+html[data-theme] .portfolio-page .personal-intro-integrated .identity-contact {
+  min-width: 0;
+  width: 100%;
+  justify-self: start;
+  padding-bottom: 3px;
+}
+html[data-theme] .portfolio-page .personal-intro-integrated .identity-details {
+  display: grid;
+  gap: 6px;
   margin: 0;
+  padding: 0;
+  list-style: none;
+  color: #b7bcc4;
+  font-size: .8125rem;
+  line-height: 1.6;
+}
+html[data-theme] .portfolio-page .personal-intro-integrated .identity-affiliation {
+  color: #d0d8de;
+  font-size: .9375rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+html[data-theme] .portfolio-page .personal-intro-integrated .identity-citizenship {
+  color: #aab5bf;
+}
+html[data-theme] .portfolio-page .personal-intro-integrated .personal-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px 22px;
+  margin: 20px 0 0;
   padding: 0;
   border: 0;
 }
-html[data-theme] .portfolio-page .personal-intro .personal-links :is(a,.personal-email-toggle) {
-  justify-content: center;
+html[data-theme] .portfolio-page .personal-intro-integrated .personal-links :is(a,.personal-email-toggle) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: #d3d5d6;
   font-size: .8125rem;
-  font-weight: 650;
+  font-weight: 600;
+  text-decoration-color: #97917f;
+  text-underline-offset: 5px;
 }
-html[data-theme] .portfolio-page .personal-intro .personal-links .personal-resume {
-  grid-column: 1 / -1;
+html[data-theme] .portfolio-page .personal-intro-integrated .personal-links .personal-resume {
   justify-content: center;
-  width: 100%;
-  padding-inline: 16px;
-  border-color: rgba(213,189,128,.42);
+  padding: 10px 20px;
+  border: 1px solid rgba(213,189,128,.42);
+  border-radius: 8px;
   background: radial-gradient(ellipse at 100% 0, rgba(127,142,185,0.09), transparent 64%), linear-gradient(125deg,#0b0c10,#151722);
   color: #efd5a0;
+  text-decoration: none;
 }
-html[data-theme] .portfolio-page .personal-intro .personal-links .personal-resume:hover {
+html[data-theme] .portfolio-page .personal-intro-integrated .personal-links .personal-resume:hover {
   border-color: rgba(239,213,160,.8);
 }
-html[data-theme] .portfolio-page .personal-intro .personal-profile {
-  grid-area: profile;
-  min-width: 0;
-  padding-top: 18px;
-  border-top: 1px solid var(--line);
+html[data-theme] .portfolio-page .personal-intro-integrated .personal-links :is(a,.personal-email-toggle):hover {
+  opacity: 1;
+  color: #f0e6cf;
 }
-html[data-theme] .portfolio-page .personal-intro .personal-profile-label {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: -1px;
-  padding: 0;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-  border: 0;
+html[data-theme] .portfolio-page .personal-intro-integrated .personal-links :focus-visible {
+  outline: 2px solid #d8c7a2;
+  outline-offset: 5px;
 }
-html[data-theme] .portfolio-page .personal-intro .personal-details-grid {
-  display: grid;
-  grid-template-columns: repeat(2,minmax(0,1fr));
-}
-html[data-theme] .portfolio-page .personal-intro :is(.personal-facts,.personal-capabilities) {
-  display: grid;
-  grid-template-columns: repeat(2,minmax(0,1fr));
-  gap: 0;
-  margin: 0;
-}
-html[data-theme] .portfolio-page .personal-intro .personal-details-grid > dl > div {
-  min-width: 0;
-  padding: 0 24px;
-}
-html[data-theme] .portfolio-page .personal-intro .personal-facts > div:first-child {
-  padding-left: 0;
-}
-html[data-theme] .portfolio-page .personal-intro .personal-capabilities > div:last-child {
-  padding-right: 0;
-}
-html[data-theme] .portfolio-page .personal-intro .personal-facts > div + div,
-html[data-theme] .portfolio-page .personal-intro .personal-capabilities > div {
-  border-left: 1px solid var(--line);
-}
-html[data-theme] .portfolio-page .personal-intro :is(.personal-facts,.personal-capabilities) dt {
-  margin-bottom: 5px;
-  font-size: .75rem;
-  line-height: 1.4;
-}
-html[data-theme] .portfolio-page .personal-intro :is(.personal-facts,.personal-capabilities) dd {
-  font-size: .9375rem;
-  line-height: 1.5;
-}
-html[data-theme] .portfolio-page .personal-intro .personal-tools > span {
-  padding-inline: 6px;
-}
-html[data-theme] .portfolio-page .personal-intro > .email-contact {
+html[data-theme] .portfolio-page .personal-intro-integrated > .email-contact {
   grid-column: 1 / -1;
   justify-self: end;
   width: min(100%,390px);
   margin: 0;
 }
+html[data-theme] .portfolio-page .personal-intro-integrated + .portfolio-intro {
+  margin-top: 12px;
+}
 @media (max-width: 900px) {
-  html[data-theme] .portfolio-page .personal-intro.personal-intro-brief {
-    grid-template-columns: minmax(0,1fr) minmax(0,1.2fr);
-    grid-template-areas: "identity school" "contact contact" "profile profile";
+  html[data-theme] .portfolio-page {
+    --portfolio-title-size: clamp(3.5rem,calc(9.5vw + 6px),6rem);
   }
-  html[data-theme] .portfolio-page .personal-intro .portfolio-panel-name {
-    font-size: clamp(3rem,7.8vw,4.5rem);
+  html[data-theme] .portfolio-page .personal-intro.personal-intro-integrated {
+    grid-template-columns: minmax(0,1fr);
+    gap: 24px;
+    padding-block: 30px 28px;
   }
-  html[data-theme] .portfolio-page .personal-intro .personal-summary {
-    align-items: flex-start;
-  }
-  html[data-theme] .portfolio-page .personal-intro .personal-summary .personal-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px 20px;
+  html[data-theme] .portfolio-page .personal-intro-integrated .identity-contact {
     width: 100%;
+    justify-self: start;
+    padding: 0;
   }
-  html[data-theme] .portfolio-page .personal-intro .personal-links .personal-resume {
-    width: auto;
+  html[data-theme] .portfolio-page .personal-intro-integrated :is(.identity-details,.personal-links) {
+    justify-content: flex-start;
   }
-  html[data-theme] .portfolio-page .personal-intro .personal-details-grid > dl > div {
-    padding-inline: 16px;
+  html[data-theme] .portfolio-page .personal-intro-integrated .personal-links {
+    margin-top: 16px;
   }
-  html[data-theme] .portfolio-page .personal-intro .personal-facts > div:first-child {
-    padding-left: 0;
-  }
-  html[data-theme] .portfolio-page .personal-intro .personal-capabilities > div:last-child {
-    padding-right: 0;
+  html[data-theme] .portfolio-page .personal-intro-integrated > .email-contact {
+    justify-self: start;
   }
 }
 @media (max-width: 620px) {
-  html[data-theme] .portfolio-page .personal-intro.personal-intro-brief {
+  html[data-theme] .portfolio-page {
+    --portfolio-title-size: clamp(2.3rem,calc(9.5vw + 6px),4.5rem);
+  }
+  html[data-theme] .portfolio-page .personal-intro.personal-intro-integrated {
     width: min(1180px,calc(100% - 30px));
-    grid-template-columns: minmax(0,1fr);
-    grid-template-areas: "identity" "school" "contact" "profile";
-    gap: 18px;
-    padding: 22px;
+    gap: 22px;
+    padding-block: 28px 24px;
   }
-  html[data-theme] .portfolio-page .personal-intro .portfolio-panel-name {
-    font-size: clamp(2.75rem,11.5vw,3.75rem);
+  html[data-theme] .portfolio-page .personal-intro-integrated .identity-role {
+    margin-top: 10px;
   }
-  html[data-theme] .portfolio-page .personal-intro .personal-school {
-    padding: 14px 0 0;
-    border-left: 0;
-    border-top: 1px solid var(--line);
-  }
-  html[data-theme] .portfolio-page .personal-intro .personal-degree {
-    font-size: .875rem;
-  }
-  html[data-theme] .portfolio-page .personal-intro .personal-degree > span {
-    font-size: .75rem;
-  }
-  html[data-theme] .portfolio-page .personal-intro .personal-affiliation {
-    font-size: .9375rem;
-  }
-  html[data-theme] .portfolio-page .personal-intro .personal-details-grid {
-    grid-template-columns: minmax(0,1fr);
-    gap: 14px;
-  }
-  html[data-theme] .portfolio-page .personal-intro .personal-details-grid > dl > div {
-    padding-inline: 12px;
-  }
-  html[data-theme] .portfolio-page .personal-intro .personal-facts > div:first-child,
-  html[data-theme] .portfolio-page .personal-intro .personal-capabilities > div:first-child {
-    padding-left: 0;
-    border-left: 0;
-  }
-  html[data-theme] .portfolio-page .personal-intro .personal-capabilities > div:last-child {
-    padding-right: 0;
-  }
-  html[data-theme] .portfolio-page .personal-intro :is(.personal-facts,.personal-capabilities) dd {
-    font-size: .875rem;
+  html[data-theme] .portfolio-page .personal-intro-integrated + .portfolio-intro {
+    margin-top: 8px;
   }
 }
 @media (max-width: 380px) {
-  html[data-theme] .portfolio-page .personal-intro .personal-summary .personal-links {
-    column-gap: 12px;
+  html[data-theme] .portfolio-page .personal-intro-integrated .personal-links {
+    column-gap: 16px;
   }
-  html[data-theme] .portfolio-page .personal-intro .personal-links .personal-resume {
-    padding-inline: 12px;
+  html[data-theme] .portfolio-page .personal-intro-integrated .personal-links .personal-resume {
+    padding-inline: 16px;
+  }
+}
+@media (forced-colors: active), print {
+  html[data-theme] .portfolio-page .personal-intro-integrated::after {
+    display: none;
+  }
+  html[data-theme] .portfolio-page .personal-intro.personal-intro-integrated {
+    border-bottom: 1px solid CanvasText;
+  }
+  html[data-theme] .portfolio-page .personal-intro-integrated :is(.portfolio-panel-name,.portfolio-panel-name > span:last-child,.identity-role,.identity-degree,.identity-degree > strong,.identity-status,.identity-details,.identity-details > li) {
+    color: CanvasText;
+  }
+  html[data-theme] .portfolio-page .personal-intro-integrated :is(.portfolio-panel-name,.portfolio-panel-name > span) {
+    background-image: none;
+    -webkit-text-fill-color: currentColor;
   }
 }
 
-/* Give the integrated introduction room to use the page width. */
+/* Keep the integrated portfolio introduction short and focused on its title. */
 html[data-theme] .portfolio-page .portfolio-intro {
   isolation: isolate;
   grid-template-columns: minmax(0,1.65fr) minmax(290px,.95fr);
   gap: clamp(32px,4.5vw,64px);
-  padding: 40px 0 48px;
+  padding: 24px 0 28px;
   border-color: transparent;
   background: none;
   box-shadow: none;
@@ -260,15 +270,16 @@ html[data-theme] .portfolio-page .portfolio-intro::before {
 }
 html[data-theme] .portfolio-page .portfolio-intro-main {
   min-height: 0;
-  padding: 14px 0 22px;
+  padding: 8px 0;
 }
 html[data-theme] .portfolio-page .portfolio-intro-panel {
-  padding: 24px 0;
+  padding: 12px 0;
 }
 html[data-theme] .portfolio-page .portfolio-intro h1 {
   max-width: none;
-  padding-top: 48px;
-  font-size: clamp(3.5rem,7.8vw,6rem);
+  margin: 0;
+  padding-top: 0;
+  font-size: var(--portfolio-title-size);
   line-height: 1.08;
 }
 html[data-theme] .portfolio-page .portfolio-intro h1 > span {
@@ -301,31 +312,24 @@ html[data-theme] .portfolio-page .portfolio-intro .project-directory a {
 @media (max-width: 900px) {
   html[data-theme] .portfolio-page .portfolio-intro {
     grid-template-columns: minmax(0,1fr);
-    gap: 20px;
-    padding: 28px 0 36px;
-  }
-  html[data-theme] .portfolio-page .portfolio-intro h1 {
-    font-size: clamp(3.5rem,calc(9.5vw + 6px),6rem);
+    gap: 16px;
+    padding: 24px 0 24px;
   }
   html[data-theme] .portfolio-page .portfolio-intro-panel {
-    padding: 0 0 18px;
+    padding: 0 0 8px;
   }
 }
 @media (max-width: 620px) {
   html[data-theme] .portfolio-page .portfolio-intro {
-    gap: 18px;
-    padding: 20px 0 26px;
+    gap: 14px;
+    padding: 18px 0 20px;
   }
   html[data-theme] .portfolio-page .portfolio-intro-main {
-    padding: 12px 0;
+    padding: 4px 0;
   }
   html[data-theme] .portfolio-page .portfolio-intro h1 {
-    margin-top: 34px;
+    margin: 0;
     padding-top: 0;
-    font-size: clamp(2.3rem,calc(9.5vw + 6px),4.5rem);
-  }
-  html[data-theme] .portfolio-page .portfolio-intro .portfolio-disciplines {
-    margin-top: 30px;
   }
   html[data-theme] .portfolio-page .portfolio-intro .project-directory a {
     padding-block: 17px;
@@ -412,7 +416,7 @@ html[data-theme] .portfolio-page .index-heading.portfolio-section-heading h2 {
 
 /* Both projects share deep graphite, neutral metal and warm title accents. */
 html[data-theme] .portfolio-page .index-card {
-  --main-card-detail: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20600%201000%22%20preserveAspectRatio%3D%22none%22%3E%0A%3Cdefs%3E%3ClinearGradient%20id%3D%22panel%22%20gradientUnits%3D%22userSpaceOnUse%22%20x1%3D%22420%22%20y1%3D%22450%22%20x2%3D%22600%22%20y2%3D%221000%22%3E%3Cstop%20stop-color%3D%22%23d0c8b7%22%20stop-opacity%3D%22.015%22%2F%3E%3Cstop%20offset%3D%22.65%22%20stop-color%3D%22%23d0c8b7%22%20stop-opacity%3D%22.045%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23d0c8b7%22%20stop-opacity%3D%22.02%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%0A%3Cpath%20d%3D%22M600%20400V1000H422Z%22%20fill%3D%22url%28%23panel%29%22%2F%3E%0A%3Cpath%20d%3D%22M600%20400L422%201000%22%20fill%3D%22none%22%20stroke%3D%22%23c3bdaf%22%20stroke-opacity%3D%22.13%22%20stroke-width%3D%22.8%22%2F%3E%0A%3Cpath%20d%3D%22M600%20454L438%201000%22%20fill%3D%22none%22%20stroke%3D%22%23c3bdaf%22%20stroke-opacity%3D%22.045%22%20stroke-width%3D%22.8%22%2F%3E%0A%3Cg%20fill%3D%22none%22%20stroke%3D%22%23a9a397%22%20stroke-opacity%3D%22.14%22%20stroke-width%3D%22.8%22%3E%3Cpath%20d%3D%22M552%20832v102H450%22%2F%3E%3Cpath%20d%3D%22M552%20858h7m-7%2025h7m-7%2025h7m-45%2026v7m-25-7v7m-25-7v7%22%2F%3E%3C%2Fg%3E%0A%3C%2Fsvg%3E");
+  --main-card-detail: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20600%201000%22%20preserveAspectRatio%3D%22none%22%3E%0A%3Cdefs%3E%3ClinearGradient%20id%3D%22panel%22%20gradientUnits%3D%22userSpaceOnUse%22%20x1%3D%22420%22%20y1%3D%22450%22%20x2%3D%22600%22%20y2%3D%221000%22%3E%3Cstop%20stop-color%3D%22%23d0c8b7%22%20stop-opacity%3D%22.025%22%2F%3E%3Cstop%20offset%3D%22.65%22%20stop-color%3D%22%23d0c8b7%22%20stop-opacity%3D%22.07%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23d0c8b7%22%20stop-opacity%3D%22.035%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%0A%3Cpath%20d%3D%22M600%20400V1000H422Z%22%20fill%3D%22url%28%23panel%29%22%2F%3E%0A%3Cpath%20d%3D%22M600%20400L422%201000%22%20fill%3D%22none%22%20stroke%3D%22%23c3bdaf%22%20stroke-opacity%3D%22.18%22%20stroke-width%3D%22.8%22%2F%3E%0A%3Cpath%20d%3D%22M600%20454L438%201000%22%20fill%3D%22none%22%20stroke%3D%22%23c3bdaf%22%20stroke-opacity%3D%22.065%22%20stroke-width%3D%22.8%22%2F%3E%0A%3Cg%20fill%3D%22none%22%20stroke%3D%22%23a9a397%22%20stroke-opacity%3D%22.14%22%20stroke-width%3D%22.8%22%3E%3Cpath%20d%3D%22M552%20832v102H450%22%2F%3E%3Cpath%20d%3D%22M552%20858h7m-7%2025h7m-7%2025h7m-45%2026v7m-25-7v7m-25-7v7%22%2F%3E%3C%2Fg%3E%0A%3C%2Fsvg%3E");
   --main-card-rgb: 190,183,168;
   --main-card-heading: #e0cfa5;
   position: relative;
@@ -428,6 +432,7 @@ html[data-theme] .portfolio-page .index-card::before {
   inset: 0;
   border-radius: inherit;
   background: var(--main-card-detail) center / 100% 100% no-repeat;
+  transform: scaleX(-1);
   pointer-events: none;
 }
 html[data-theme] .portfolio-page .index-card::after {
@@ -600,25 +605,34 @@ html[data-theme] .portfolio-page .index-card .index-content h3 a:focus-visible::
   }
 }
 
-/* Match the visible introduction-to-index gap at each layout breakpoint.
-   Include the introduction's inner/outer padding and 1px frame, then
-   subtract the project section's existing bottom padding. */
+/* Bring the Academic Profile heading closer to the restored exhibit. */
 html[data-theme] .portfolio-page .portfolio-academic-link {
-  padding-top: calc(22px + 48px + 1px + 32px - 40px);
-}
-@media (max-width: 900px) {
-  html[data-theme] .portfolio-page .portfolio-academic-link {
-    padding-top: calc(18px + 36px + 1px + 32px - 40px);
-  }
+  padding-top: 16px;
 }
 @media (max-width: 620px) {
   html[data-theme] .portfolio-page .portfolio-academic-link {
-    padding-top: calc(18px + 26px + 1px + 28px - 28px);
+    padding-top: 12px;
   }
 }
 
-/* Preserve the exhibition for restoration without occupying the page. */
+/* Retain the exhibition's reversible visibility switch. */
 html[data-theme] .portfolio-page .portfolio-highlights[hidden] { display: none !important; }
+
+/* Keep only the card display and arrows visible, even after carousel enhancement. */
+html[data-theme] .portfolio-page .portfolio-highlights .dsc-sequence-choices {
+  display: none;
+}
+html[data-theme] .portfolio-page .portfolio-highlights .dsc-sequence-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
 
 /* Restore the historical gold accents on the existing Academic Profile link. */
 html[data-theme] .portfolio-page .academic-profile-cta {
@@ -689,46 +703,22 @@ html[data-theme] .portfolio-page .academic-profile-cta:focus-visible {
   </header>
 
   <main>
-    <section class="personal-intro personal-intro-brief personal-intro-campus shell" aria-labelledby="personal-intro-title">
+    <section class="personal-intro personal-intro-brief personal-intro-integrated shell" aria-labelledby="personal-intro-title">
       <div class="personal-identity">
         <h2 class="portfolio-panel-name" id="personal-intro-title"><span>Aayin</span> <span>Choi</span></h2>
+        <p class="identity-role"><span class="identity-degree">B.S. in <strong>Aerospace Engineering</strong></span> <span class="identity-status">(in progress)</span></p>
       </div>
-      <div class="personal-school">
-        <p class="personal-degree">B.S. in Aerospace Engineering <span>(in progress)</span></p>
-        <p class="personal-affiliation">Embry-Riddle Aeronautical University</p>
-      </div>
-      <div class="personal-summary">
+      <div class="identity-contact">
+        <ul class="identity-details" aria-label="Profile details">
+          <li class="identity-affiliation">Embry-Riddle Aeronautical University</li>
+          <li class="identity-citizenship">U.S. Citizen</li>
+        </ul>
         <nav class="personal-links" aria-label="Résumé and contact">
           <a class="personal-resume" href="Aayin_Choi_Resume.pdf" target="_blank" rel="noopener">View Résumé</a>
           <a href="https://www.linkedin.com/in/aayin-choi/" target="_blank" rel="noopener">LinkedIn</a>
           <button class="personal-email-toggle" type="button" aria-expanded="false" aria-controls="email-contact">Email</button>
         </nav>
       </div>
-      <section class="personal-profile" aria-labelledby="personal-profile-title">
-        <h3 class="personal-profile-label" id="personal-profile-title">Profile details</h3>
-        <div class="personal-details-grid">
-          <dl class="personal-facts" aria-label="Campus and expected graduation">
-            <div class="personal-campus">
-              <dt>Campus</dt>
-              <dd>Daytona Beach, Florida</dd>
-            </div>
-            <div>
-              <dt>Expected graduation</dt>
-              <dd>December 2029</dd>
-            </div>
-          </dl>
-          <dl class="personal-capabilities">
-            <div>
-              <dt>Citizenship</dt>
-              <dd class="personal-citizenship">U.S. Citizen</dd>
-            </div>
-            <div>
-              <dt>Engineering software</dt>
-              <dd class="personal-tools">CATIA V5 <span aria-hidden="true">·</span> MATLAB</dd>
-            </div>
-          </dl>
-        </div>
-      </section>
       <div class="email-contact" id="email-contact" hidden>
         <label class="email-address-label" for="contact-email">Email address</label>
         <div class="email-copy-row">
@@ -741,24 +731,13 @@ html[data-theme] .portfolio-page .academic-profile-cta:focus-visible {
 
     <section class="portfolio-intro shell" aria-labelledby="portfolio-title">
       <div class="portfolio-intro-main">
-        <div class="portfolio-intro-topline">
-          <p class="eyebrow">Aerospace Engineering</p>
-          <span>Selected work · Ongoing archive</span>
-        </div>
         <h1 id="portfolio-title">
           <span>Engineering</span>
           <span>Project Portfolio</span>
         </h1>
-        <div class="portfolio-disciplines" aria-label="Portfolio disciplines">
-          <span>Design</span>
-          <span>Modeling</span>
-          <span>Analysis</span>
-          <span>Documentation</span>
-        </div>
       </div>
 
-      <aside class="portfolio-intro-panel" aria-labelledby="project-directory-title">
-        <h2 class="project-directory-title" id="project-directory-title">Projects <span>02</span></h2>
+      <aside class="portfolio-intro-panel" aria-label="Project shortcuts">
         <ol class="project-directory">
           <li><a href="#catia-project"><span class="project-directory-number" aria-hidden="true">01</span><span>CATIA V5 Modeling &amp; Drafting</span></a></li>
           <li><a href="#launch-vehicle-project"><span class="project-directory-number" aria-hidden="true">02</span><span>Launch Vehicle Conceptual Design</span></a></li>
@@ -826,7 +805,7 @@ html[data-theme] .portfolio-page .academic-profile-cta:focus-visible {
       </div>
     </section>
 
-    <section class="portfolio-highlights shell" hidden aria-labelledby="portfolio-gallery-title">
+    <section class="portfolio-highlights shell" aria-labelledby="portfolio-gallery-title">
       <div class="dsc-calculus-series achievement-carousel portfolio-gallery" data-initial-index="1" role="region" aria-labelledby="portfolio-gallery-title" aria-roledescription="carousel">
         <header class="dsc-series-heading portfolio-section-heading">
           <div><h2 id="portfolio-gallery-title">Selected Highlights</h2></div>
@@ -910,6 +889,91 @@ html[data-theme] .portfolio-page .academic-profile-cta:focus-visible {
       <a href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'}); return false;">Back to top ↑</a>
     </div>
   </footer>
+  <script id="identity-degree-fit">
+    (() => {
+      const name = document.querySelector('#personal-intro-title');
+      const degree = document.querySelector('.identity-degree');
+      if (!name || !degree) return;
+
+      const nameText = document.createRange();
+      nameText.selectNodeContents(name);
+      const role = degree.closest('.identity-role');
+      const wordmark = document.querySelector('.site-header .wordmark');
+      const mark = wordmark?.querySelector('.wordmark-mark');
+      const references = [...document.querySelectorAll('#portfolio-title > span')];
+      const inkContext = document.createElement('canvas').getContext('2d');
+      let frame = 0;
+
+      const inkLeft = element => {
+        const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+        let node;
+        while ((node = walker.nextNode())) {
+          const first = node.data.search(/\S/);
+          if (first < 0) continue;
+          const glyphRange = document.createRange();
+          glyphRange.setStart(node, first);
+          glyphRange.setEnd(node, first + 1);
+          const style = getComputedStyle(node.parentElement);
+          inkContext.font = `${style.fontStyle} ${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+          if ('letterSpacing' in inkContext) inkContext.letterSpacing = style.letterSpacing;
+          const metrics = inkContext.measureText(node.data[first]);
+          const origin = glyphRange.getBoundingClientRect().left;
+          return Number.isFinite(metrics.actualBoundingBoxLeft)
+            ? origin - metrics.actualBoundingBoxLeft : origin;
+        }
+        return NaN;
+      };
+
+      const alignInk = () => {
+        if (!inkContext || !role) return;
+        name.style.setProperty('--identity-name-offset', '0px');
+        role.style.setProperty('--identity-degree-offset', '0px');
+        wordmark?.style.setProperty('--identity-brand-offset', '0px');
+        const edges = references.map(inkLeft).filter(Number.isFinite);
+        if (!edges.length) return;
+        const target = edges.reduce((sum, edge) => sum + edge, 0) / edges.length;
+        const move = (element, property, left) => {
+          const delta = target - left;
+          if (!Number.isFinite(delta) || Math.abs(delta) > 20) return;
+          element.style.setProperty(property, `${Math.abs(delta) < .25 ? 0 : Number(delta.toFixed(3))}px`);
+        };
+        move(name, '--identity-name-offset', inkLeft(name));
+        move(role, '--identity-degree-offset', inkLeft(degree));
+        if (mark) move(wordmark, '--identity-brand-offset', mark.getBoundingClientRect().left);
+      };
+
+      const fitDegree = () => {
+        frame = 0;
+        const target = nameText.getBoundingClientRect().width;
+        if (!(target > 0)) return;
+
+        degree.style.fontSize = '20px';
+        const measured = degree.getBoundingClientRect().width;
+        if (!(measured > 0)) return;
+
+        const size = 20 * target / measured;
+        degree.style.fontSize = `${size}px`;
+        const rendered = degree.getBoundingClientRect().width;
+        if (rendered > 0 && Math.abs(target - rendered) > .25) {
+          degree.style.fontSize = `${size * target / rendered}px`;
+        }
+        alignInk();
+      };
+
+      const queueFit = () => {
+        if (frame) cancelAnimationFrame(frame);
+        frame = requestAnimationFrame(fitDegree);
+      };
+
+      if ('ResizeObserver' in window) new ResizeObserver(queueFit).observe(name);
+      window.addEventListener('resize', queueFit, { passive: true });
+      if (document.fonts) {
+        document.fonts.ready.then(queueFit);
+        document.fonts.addEventListener('loadingdone', queueFit);
+      }
+      queueFit();
+    })();
+  </script>
   <script>
     (() => {
       const toggle = document.querySelector('.personal-email-toggle');
