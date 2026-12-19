@@ -511,8 +511,23 @@ html[data-theme] .portfolio-page .project-index .index-card .index-achievements 
 html[data-theme] .portfolio-page .project-index .index-card .index-actions .button { font-size: .9rem; }
 html[data-theme] .portfolio-page .project-index .index-card .index-visual > span { font-size: .775rem; }
 
+/* Align paired-card actions along their lower edge while content sets the height. */
+@media (min-width: 901px) {
+  html[data-theme] .portfolio-page .project-index .index-card > .index-content {
+    display: flex;
+    flex-direction: column;
+    align-self: stretch;
+  }
+  html[data-theme] .portfolio-page .project-index .index-card .index-actions {
+    margin-top: auto;
+  }
+}
+
 /* Preserve the balanced copy insets; project numbers remain without ruler decoration. */
 @media (min-width: 621px) {
+  html[data-theme] .portfolio-page .project-index .index-card > .index-number {
+    margin-left: -4px;
+  }
   html[data-theme] .portfolio-page .project-index .index-card > .index-content {
     margin-inline: -31px 31px;
   }
@@ -784,11 +799,6 @@ html[data-theme] .portfolio-page .academic-profile-cta:focus-visible {
             </div>
             <h3><a href="launch-vehicle.html">Launch Vehicle Conceptual Design</a></h3>
             <p>Contributed propulsion selection, structural sizing, and the integrated configuration of a Delta II 7000-based, two-stage launch vehicle. Translated requirements and calculations into assembled and exploded-view layouts for a four-person team.</p>
-            <div class="index-achievements" aria-label="Project focus areas">
-              <strong>Propulsion selection</strong>
-              <strong>Structural sizing</strong>
-              <strong>Vehicle configuration</strong>
-            </div>
             <div class="index-actions">
               <a class="button button-primary" href="launch-vehicle.html">View project</a>
             </div>
