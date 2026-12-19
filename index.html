@@ -13,15 +13,19 @@
   <script src="achievement-carousel.js?v=e257e6888e" defer></script>
   <style id="main-page-refinement-style">
 /* Main page only. Preserve the project cards' original layout and dimensions. */
-/* Rebalance the framed identity panel without changing its contents or surface. */
+/* A compact identity row with a shared four-field information row. */
 html[data-theme] .portfolio-page .personal-intro.personal-intro-brief {
-  grid-template-columns: minmax(0,1.65fr) minmax(320px,.95fr);
-  align-items: stretch;
-  column-gap: clamp(28px,3.2vw,44px);
-  row-gap: 24px;
-  padding: 28px clamp(24px,3.4vw,40px);
+  /* Match the page frame, with a modest inset for the existing text layout. */
+  width: min(1180px,calc(100% - 48px));
+  grid-template-columns: minmax(0,1.05fr) minmax(0,1.2fr) minmax(172px,.65fr);
+  grid-template-areas: "identity school contact" "profile profile profile";
+  align-items: center;
+  gap: 20px clamp(22px,2.4vw,32px);
+  padding: 24px 16px;
+  box-shadow: none;
 }
 html[data-theme] .portfolio-page .personal-intro .personal-identity {
+  grid-area: identity;
   padding: 0;
 }
 html[data-theme] .portfolio-page .personal-intro .personal-identity .eyebrow {
@@ -31,26 +35,105 @@ html[data-theme] .portfolio-page .personal-intro .personal-identity .eyebrow {
   letter-spacing: .06em;
 }
 html[data-theme] .portfolio-page .personal-intro .portfolio-panel-name {
-  font-size: clamp(3rem,4.4vw,4rem);
+  font-size: clamp(3.5rem,5.2vw,5rem);
   line-height: 1.04;
   letter-spacing: -.055em;
 }
 html[data-theme] .portfolio-page .personal-intro .personal-school {
+  grid-area: school;
   gap: 5px;
-  margin-top: 18px;
-  padding-top: 14px;
+  margin: 0;
+  padding: 4px 0 4px 24px;
+  border-top: 0;
+  border-left: 1px solid var(--line);
 }
-html[data-theme] .portfolio-page .personal-intro :is(.personal-degree,.personal-affiliation) {
+html[data-theme] .portfolio-page .personal-intro .personal-degree {
   font-size: .9375rem;
   line-height: 1.5;
 }
 html[data-theme] .portfolio-page .personal-intro .personal-degree > span {
   font-size: .8125rem;
 }
-html[data-theme] .portfolio-page .personal-intro .personal-facts {
+html[data-theme] .portfolio-page .personal-intro .personal-affiliation {
+  font-size: 1rem;
+  line-height: 1.5;
+}
+html[data-theme] .portfolio-page .personal-intro .personal-summary {
+  grid-area: contact;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+html[data-theme] .portfolio-page .personal-intro .personal-summary .personal-links {
+  display: grid;
   grid-template-columns: repeat(2,minmax(0,1fr));
-  gap: 18px 24px;
-  margin-top: 22px;
+  gap: 6px 16px;
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+html[data-theme] .portfolio-page .personal-intro .personal-links :is(a,.personal-email-toggle) {
+  justify-content: center;
+  font-size: .8125rem;
+  font-weight: 650;
+}
+html[data-theme] .portfolio-page .personal-intro .personal-links .personal-resume {
+  grid-column: 1 / -1;
+  justify-content: center;
+  width: 100%;
+  padding-inline: 16px;
+  border-color: rgba(213,189,128,.42);
+  background: radial-gradient(ellipse at 100% 0, rgba(127,142,185,0.09), transparent 64%), linear-gradient(125deg,#0b0c10,#151722);
+  color: #efd5a0;
+}
+html[data-theme] .portfolio-page .personal-intro .personal-links .personal-resume:hover {
+  border-color: rgba(239,213,160,.8);
+}
+html[data-theme] .portfolio-page .personal-intro .personal-profile {
+  grid-area: profile;
+  min-width: 0;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+html[data-theme] .portfolio-page .personal-intro .personal-profile-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+html[data-theme] .portfolio-page .personal-intro .personal-details-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+}
+html[data-theme] .portfolio-page .personal-intro :is(.personal-facts,.personal-capabilities) {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 0;
+  margin: 0;
+}
+html[data-theme] .portfolio-page .personal-intro .personal-details-grid > dl > div {
+  min-width: 0;
+  padding: 0 24px;
+}
+html[data-theme] .portfolio-page .personal-intro .personal-facts > div:first-child {
+  padding-left: 0;
+}
+html[data-theme] .portfolio-page .personal-intro .personal-capabilities > div:last-child {
+  padding-right: 0;
+}
+html[data-theme] .portfolio-page .personal-intro .personal-facts > div + div,
+html[data-theme] .portfolio-page .personal-intro .personal-capabilities > div {
+  border-left: 1px solid var(--line);
 }
 html[data-theme] .portfolio-page .personal-intro :is(.personal-facts,.personal-capabilities) dt {
   margin-bottom: 5px;
@@ -61,104 +144,96 @@ html[data-theme] .portfolio-page .personal-intro :is(.personal-facts,.personal-c
   font-size: .9375rem;
   line-height: 1.5;
 }
-html[data-theme] .portfolio-page .personal-intro .personal-summary {
-  display: flex;
-  flex-direction: column;
-  margin: 0;
-  padding: 0 0 0 clamp(22px,2vw,28px);
-}
-html[data-theme] .portfolio-page .personal-intro .personal-summary-label {
-  gap: 8px;
-  margin-bottom: 16px;
-  font-size: .75rem;
-  line-height: 1.5;
-  letter-spacing: .04em;
-}
-html[data-theme] .portfolio-page .personal-intro .personal-summary-label::before {
-  width: 14px;
-}
-html[data-theme] .portfolio-page .personal-intro .personal-capabilities {
-  gap: 18px;
-}
 html[data-theme] .portfolio-page .personal-intro .personal-tools > span {
   padding-inline: 6px;
 }
-html[data-theme] .portfolio-page .personal-intro .personal-summary .personal-links {
-  gap: 10px 18px;
-  margin-top: auto;
-  padding-top: 18px;
-}
-html[data-theme] .portfolio-page .personal-intro .personal-links :is(a,.personal-email-toggle) {
-  font-size: .8125rem;
-  font-weight: 650;
+html[data-theme] .portfolio-page .personal-intro > .email-contact {
+  grid-column: 1 / -1;
+  justify-self: end;
+  width: min(100%,390px);
+  margin: 0;
 }
 @media (max-width: 900px) {
   html[data-theme] .portfolio-page .personal-intro.personal-intro-brief {
-    grid-template-columns: minmax(0,1fr);
-    gap: 24px;
+    grid-template-columns: minmax(0,1fr) minmax(0,1.2fr);
+    grid-template-areas: "identity school" "contact contact" "profile profile";
   }
   html[data-theme] .portfolio-page .personal-intro .portfolio-panel-name {
-    font-size: clamp(3rem,7vw,4rem);
+    font-size: clamp(3rem,7.8vw,4.5rem);
   }
   html[data-theme] .portfolio-page .personal-intro .personal-summary {
-    padding: 22px 0 0;
-    border-left: 0;
-    border-top: 1px solid var(--line);
-  }
-  html[data-theme] .portfolio-page .personal-intro .personal-capabilities {
-    grid-template-columns: repeat(2,minmax(0,1fr));
-    gap: 18px 24px;
+    align-items: flex-start;
   }
   html[data-theme] .portfolio-page .personal-intro .personal-summary .personal-links {
-    margin-top: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    width: 100%;
+  }
+  html[data-theme] .portfolio-page .personal-intro .personal-links .personal-resume {
+    width: auto;
+  }
+  html[data-theme] .portfolio-page .personal-intro .personal-details-grid > dl > div {
+    padding-inline: 16px;
+  }
+  html[data-theme] .portfolio-page .personal-intro .personal-facts > div:first-child {
+    padding-left: 0;
+  }
+  html[data-theme] .portfolio-page .personal-intro .personal-capabilities > div:last-child {
+    padding-right: 0;
   }
 }
 @media (max-width: 620px) {
   html[data-theme] .portfolio-page .personal-intro.personal-intro-brief {
-    gap: 22px;
-    padding: 24px 22px;
+    width: min(1180px,calc(100% - 30px));
+    grid-template-columns: minmax(0,1fr);
+    grid-template-areas: "identity" "school" "contact" "profile";
+    gap: 18px;
+    padding: 22px;
   }
   html[data-theme] .portfolio-page .personal-intro .portfolio-panel-name {
-    font-size: clamp(2.45rem,10.5vw,3.25rem);
+    font-size: clamp(2.75rem,11.5vw,3.75rem);
   }
-  html[data-theme] .portfolio-page .personal-intro .personal-facts {
-    gap: 16px 18px;
-    margin-top: 20px;
+  html[data-theme] .portfolio-page .personal-intro .personal-school {
+    padding: 14px 0 0;
+    border-left: 0;
+    border-top: 1px solid var(--line);
   }
-  html[data-theme] .portfolio-page .personal-intro .personal-facts > div + div {
-    padding-left: 18px;
+  html[data-theme] .portfolio-page .personal-intro .personal-degree {
+    font-size: .875rem;
+  }
+  html[data-theme] .portfolio-page .personal-intro .personal-degree > span {
+    font-size: .75rem;
+  }
+  html[data-theme] .portfolio-page .personal-intro .personal-affiliation {
+    font-size: .9375rem;
+  }
+  html[data-theme] .portfolio-page .personal-intro .personal-details-grid {
+    grid-template-columns: minmax(0,1fr);
+    gap: 14px;
+  }
+  html[data-theme] .portfolio-page .personal-intro .personal-details-grid > dl > div {
+    padding-inline: 12px;
+  }
+  html[data-theme] .portfolio-page .personal-intro .personal-facts > div:first-child,
+  html[data-theme] .portfolio-page .personal-intro .personal-capabilities > div:first-child {
+    padding-left: 0;
+    border-left: 0;
+  }
+  html[data-theme] .portfolio-page .personal-intro .personal-capabilities > div:last-child {
+    padding-right: 0;
   }
   html[data-theme] .portfolio-page .personal-intro :is(.personal-facts,.personal-capabilities) dd {
     font-size: .875rem;
   }
-  html[data-theme] .portfolio-page .personal-intro .personal-capabilities {
-    gap: 16px 18px;
-  }
-  html[data-theme] .portfolio-page .personal-intro .personal-summary .personal-links {
-    gap: 8px 16px;
-  }
 }
 @media (max-width: 380px) {
-  html[data-theme] .portfolio-page .personal-intro .personal-capabilities {
-    grid-template-columns: minmax(0,1fr);
-    gap: 14px;
-  }
   html[data-theme] .portfolio-page .personal-intro .personal-summary .personal-links {
     column-gap: 12px;
   }
   html[data-theme] .portfolio-page .personal-intro .personal-links .personal-resume {
     padding-inline: 12px;
   }
-}
-
-/* Preserve the current graphite-and-gold resume button treatment. */
-html[data-theme] .portfolio-page .personal-intro .personal-links .personal-resume {
-  border-color: rgba(213,189,128,.42);
-  background: radial-gradient(ellipse at 100% 0, rgba(127,142,185,0.09), transparent 64%), linear-gradient(125deg,#0b0c10,#151722);
-  color: #efd5a0;
-}
-html[data-theme] .portfolio-page .personal-intro .personal-links .personal-resume:hover {
-  border-color: rgba(239,213,160,.8);
 }
 
 /* Give the integrated introduction room to use the page width. */
@@ -616,50 +691,52 @@ html[data-theme] .portfolio-page .academic-profile-cta:focus-visible {
   <main>
     <section class="personal-intro personal-intro-brief personal-intro-campus shell" aria-labelledby="personal-intro-title">
       <div class="personal-identity">
-        <p class="eyebrow">Aerospace Engineering · Aeronautics</p>
         <h2 class="portfolio-panel-name" id="personal-intro-title"><span>Aayin</span> <span>Choi</span></h2>
-        <div class="personal-school">
-          <p class="personal-degree">B.S. in Aerospace Engineering <span>(in progress)</span></p>
-          <p class="personal-affiliation">Embry-Riddle Aeronautical University</p>
-        </div>
-        <dl class="personal-facts" aria-label="Campus and expected graduation">
-          <div class="personal-campus">
-            <dt>Campus</dt>
-            <dd>Daytona Beach, Florida</dd>
-          </div>
-          <div>
-            <dt>Expected graduation</dt>
-            <dd>December 2029</dd>
-          </div>
-        </dl>
+      </div>
+      <div class="personal-school">
+        <p class="personal-degree">B.S. in Aerospace Engineering <span>(in progress)</span></p>
+        <p class="personal-affiliation">Embry-Riddle Aeronautical University</p>
       </div>
       <div class="personal-summary">
-        <h3 class="personal-summary-label">Profile details</h3>
-        <dl class="personal-capabilities">
-          <div>
-            <dt>Citizenship</dt>
-            <dd class="personal-citizenship">U.S. Citizen</dd>
-          </div>
-          <div>
-            <dt>Engineering software</dt>
-            <dd class="personal-tools">CATIA V5 <span aria-hidden="true">·</span> MATLAB</dd>
-          </div>
-        </dl>
         <nav class="personal-links" aria-label="Résumé and contact">
           <a class="personal-resume" href="Aayin_Choi_Resume.pdf" target="_blank" rel="noopener">View Résumé</a>
           <a href="https://www.linkedin.com/in/aayin-choi/" target="_blank" rel="noopener">LinkedIn</a>
           <button class="personal-email-toggle" type="button" aria-expanded="false" aria-controls="email-contact">Email</button>
         </nav>
-        <div class="email-contact" id="email-contact" hidden>
-          <label class="email-address-label" for="contact-email">Email address</label>
-          <div class="email-copy-row">
-            <input id="contact-email" type="text" value="aayinchoi07@gmail.com" readonly spellcheck="false" aria-label="Email address">
-            <button type="button" class="email-copy">Copy</button>
-          </div>
-          <p class="email-copy-status" role="status" aria-live="polite"></p>
-        </div>
       </div>
-
+      <section class="personal-profile" aria-labelledby="personal-profile-title">
+        <h3 class="personal-profile-label" id="personal-profile-title">Profile details</h3>
+        <div class="personal-details-grid">
+          <dl class="personal-facts" aria-label="Campus and expected graduation">
+            <div class="personal-campus">
+              <dt>Campus</dt>
+              <dd>Daytona Beach, Florida</dd>
+            </div>
+            <div>
+              <dt>Expected graduation</dt>
+              <dd>December 2029</dd>
+            </div>
+          </dl>
+          <dl class="personal-capabilities">
+            <div>
+              <dt>Citizenship</dt>
+              <dd class="personal-citizenship">U.S. Citizen</dd>
+            </div>
+            <div>
+              <dt>Engineering software</dt>
+              <dd class="personal-tools">CATIA V5 <span aria-hidden="true">·</span> MATLAB</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+      <div class="email-contact" id="email-contact" hidden>
+        <label class="email-address-label" for="contact-email">Email address</label>
+        <div class="email-copy-row">
+          <input id="contact-email" type="text" value="aayinchoi07@gmail.com" readonly spellcheck="false" aria-label="Email address">
+          <button type="button" class="email-copy">Copy</button>
+        </div>
+        <p class="email-copy-status" role="status" aria-live="polite"></p>
+      </div>
     </section>
 
     <section class="portfolio-intro shell" aria-labelledby="portfolio-title">
