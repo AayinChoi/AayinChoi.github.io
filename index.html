@@ -151,31 +151,14 @@ html[data-theme] .portfolio-page .personal-intro .personal-links :is(a,.personal
   }
 }
 
-/* A horizontal engine cutaway sits in the identity panel's open center. */
-html[data-theme] .portfolio-page .personal-intro .personal-identity {
-  --personal-engine-art: url("personal-engine-sideview.png?v=3c8cd164b6");
-  position: relative;
-  isolation: isolate;
+/* Preserve the current graphite-and-gold resume button treatment. */
+html[data-theme] .portfolio-page .personal-intro .personal-links .personal-resume {
+  border-color: rgba(213,189,128,.42);
+  background: radial-gradient(ellipse at 100% 0, rgba(127,142,185,0.09), transparent 64%), linear-gradient(125deg,#0b0c10,#151722);
+  color: #efd5a0;
 }
-html[data-theme] .portfolio-page .personal-intro .personal-identity::after {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  top: 18px;
-  right: -32px;
-  width: clamp(330px,29vw,390px);
-  aspect-ratio: 2.2;
-  background: var(--personal-engine-art) center / contain no-repeat;
-  filter: grayscale(1);
-  opacity: .13;
-  -webkit-mask-image: linear-gradient(90deg,transparent 0%,#000 20%,#000 94%,transparent 100%);
-  mask-image: linear-gradient(90deg,transparent 0%,#000 20%,#000 94%,transparent 100%);
-  pointer-events: none;
-}
-@media (max-width: 1100px), (forced-colors: active), print {
-  html[data-theme] .portfolio-page .personal-intro .personal-identity::after {
-    display: none;
-  }
+html[data-theme] .portfolio-page .personal-intro .personal-links .personal-resume:hover {
+  border-color: rgba(239,213,160,.8);
 }
 
 /* Give the integrated introduction room to use the page width. */
@@ -329,7 +312,7 @@ html[data-theme] .portfolio-page .index-heading > span {
   font-variant-numeric: tabular-nums;
 }
 
-/* Project Index is an engraved label; the Highlights heading stays unboxed. */
+/* Project and academic sections share the same engraved label. */
 html[data-theme] .portfolio-page .index-heading.portfolio-section-heading {
   --section-accent: #b8ac94;
 }
@@ -425,6 +408,43 @@ html[data-theme] .portfolio-page .index-card .button-secondary:hover {
   background: #303133;
 }
 
+/* Preserve the original text column; a quiet drafting guide fills its number rail. */
+@media (min-width: 621px) {
+  html[data-theme] .portfolio-page .project-index .index-card > .index-number {
+    position: relative;
+    align-self: stretch;
+  }
+  html[data-theme] .portfolio-page .project-index .index-card > .index-number::after {
+    content: "";
+    position: absolute;
+    top: 60px;
+    bottom: 12px;
+    left: 8px;
+    width: 14px;
+    background:
+      linear-gradient(180deg,rgba(var(--main-card-rgb),.3),rgba(var(--main-card-rgb),.08)) left top / 1px 100% no-repeat,
+      repeating-linear-gradient(180deg,rgba(var(--main-card-rgb),.22) 0 1px,transparent 1px 24px) left top / 6px 100% no-repeat;
+    pointer-events: none;
+  }
+  html[data-theme] .portfolio-page .project-index .index-card > .index-number::before {
+    content: "";
+    position: absolute;
+    bottom: 3px;
+    left: 4px;
+    width: 9px;
+    height: 9px;
+    border: 1px solid rgba(var(--main-card-rgb),.25);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+}
+@media (forced-colors: active), print {
+  html[data-theme] .portfolio-page .project-index .index-card > .index-number::before,
+  html[data-theme] .portfolio-page .project-index .index-card > .index-number::after {
+    display: none;
+  }
+}
+
 /* Stretch the existing title link; other native links stay above its surface. */
 html[data-theme] .portfolio-page .index-card .index-content h3 a::after {
   content: "";
@@ -504,6 +524,79 @@ html[data-theme] .portfolio-page .index-card .index-content h3 a:focus-visible::
     outline-color: Highlight;
   }
 }
+
+/* Match the visible introduction-to-index gap at each layout breakpoint.
+   Include the introduction's inner/outer padding and 1px frame, then
+   subtract the project section's existing bottom padding. */
+html[data-theme] .portfolio-page .portfolio-academic-link {
+  padding-top: calc(22px + 48px + 1px + 32px - 40px);
+}
+@media (max-width: 900px) {
+  html[data-theme] .portfolio-page .portfolio-academic-link {
+    padding-top: calc(18px + 36px + 1px + 32px - 40px);
+  }
+}
+@media (max-width: 620px) {
+  html[data-theme] .portfolio-page .portfolio-academic-link {
+    padding-top: calc(18px + 26px + 1px + 28px - 28px);
+  }
+}
+
+/* Preserve the exhibition for restoration without occupying the page. */
+html[data-theme] .portfolio-page .portfolio-highlights[hidden] { display: none !important; }
+
+/* Restore the historical gold accents on the existing Academic Profile link. */
+html[data-theme] .portfolio-page .academic-profile-cta {
+  --academic-cta-ink: #eeede7;
+  --academic-cta-gold: #efd5a0;
+  --academic-cta-accent: var(--academic-cta-gold);
+  border-color: rgba(213,189,128,.42);
+}
+html[data-theme] .portfolio-page .academic-profile-cta::before {
+  background: linear-gradient(180deg,rgba(239,213,160,.16),#efd5a0 50%,rgba(239,213,160,.16));
+}
+html[data-theme] .portfolio-page .academic-profile-cta h2 > span,
+html[data-theme] .portfolio-page .academic-profile-cta .academic-cta-action {
+  color: var(--academic-cta-gold);
+}
+html[data-theme] .portfolio-page .academic-profile-cta .academic-cta-arrow {
+  border-color: rgba(239,213,160,.5);
+  background: linear-gradient(140deg,rgba(239,213,160,.14),rgba(239,213,160,.035));
+}
+html[data-theme] .portfolio-page .academic-profile-cta:hover {
+  border-color: rgba(239,213,160,.8);
+}
+html[data-theme] .portfolio-page .academic-profile-cta:hover .academic-cta-arrow {
+  background: rgba(239,213,160,.16);
+}
+html[data-theme] .portfolio-page .academic-profile-cta:focus-visible {
+  outline: 3px solid var(--gold);
+}
+@media (forced-colors: active), print {
+  html[data-theme] .portfolio-page .personal-intro .personal-links .personal-resume,
+  html[data-theme] .portfolio-page .personal-intro .personal-links .personal-resume:hover {
+    border-color: CanvasText;
+    background: Canvas;
+    color: CanvasText;
+  }
+  html[data-theme] .portfolio-page .academic-profile-cta {
+    --academic-cta-ink: CanvasText;
+    --academic-cta-gold: CanvasText;
+    --academic-cta-accent: CanvasText;
+    border-color: CanvasText;
+  }
+  html[data-theme] .portfolio-page .academic-profile-cta:hover {
+    border-color: CanvasText;
+  }
+  html[data-theme] .portfolio-page .academic-profile-cta .academic-cta-arrow {
+    border-color: CanvasText;
+    background: Canvas;
+  }
+  html[data-theme] .portfolio-page .academic-profile-cta:hover .academic-cta-arrow {
+    background: Canvas;
+  }
+}
+
   </style>
 </head>
 <body id="top" class="portfolio-page">
@@ -656,7 +749,7 @@ html[data-theme] .portfolio-page .index-card .index-content h3 a:focus-visible::
       </div>
     </section>
 
-    <section class="portfolio-highlights shell" aria-labelledby="portfolio-gallery-title">
+    <section class="portfolio-highlights shell" hidden aria-labelledby="portfolio-gallery-title">
       <div class="dsc-calculus-series achievement-carousel portfolio-gallery" data-initial-index="1" role="region" aria-labelledby="portfolio-gallery-title" aria-roledescription="carousel">
         <header class="dsc-series-heading portfolio-section-heading">
           <div><h2 id="portfolio-gallery-title">Selected Highlights</h2></div>
@@ -699,20 +792,23 @@ html[data-theme] .portfolio-page .index-card .index-content h3 a:focus-visible::
     </section>
 
 
-    <section class="portfolio-academic-link shell" aria-labelledby="academic-cta-title">
+    <section class="portfolio-academic-link shell" aria-labelledby="academic-section-title">
+      <div class="index-heading portfolio-section-heading">
+        <h2 id="academic-section-title">Academic Profile</h2>
+      </div>
       <a class="academic-profile-cta" href="academic-profile.html" aria-labelledby="academic-cta-title" aria-describedby="academic-cta-description">
         <span class="academic-cta-art" aria-hidden="true">
           <svg viewBox="0 0 640 320" preserveAspectRatio="xMidYMid slice" fill="none" focusable="false">
             <defs>
               <linearGradient id="academic-cta-facet" x1="240" y1="0" x2="640" y2="320" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#b5c0d0" stop-opacity="0.015"/>
-                <stop offset="0.48" stop-color="#b5c0d0" stop-opacity="0.12"/>
-                <stop offset="1" stop-color="#b5c0d0" stop-opacity="0.015"/>
+                <stop stop-color="#d5bd80" stop-opacity="0.015"/>
+                <stop offset="0.48" stop-color="#d5bd80" stop-opacity="0.12"/>
+                <stop offset="1" stop-color="#d5bd80" stop-opacity="0.015"/>
               </linearGradient>
             </defs>
             <path d="M240 0H640V320Z" fill="url(#academic-cta-facet)"/>
             <path d="M240 0L640 320H365Z" fill="#c6cbd8" fill-opacity="0.035"/>
-            <path d="M240 0L365 320M240 0L640 320" stroke="#b5c0d0" stroke-opacity="0.24"/>
+            <path d="M240 0L365 320M240 0L640 320" stroke="#d5bd80" stroke-opacity="0.24"/>
             <path d="M485 0L410 320" stroke="#c6cbd8" stroke-opacity="0.12"/>
           </svg>
         </span>
