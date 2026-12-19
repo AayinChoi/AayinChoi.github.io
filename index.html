@@ -13,6 +13,144 @@
   <script src="achievement-carousel.js?v=e257e6888e" defer></script>
   <style id="main-page-refinement-style">
 /* Main page only. Preserve the project cards' original layout and dimensions. */
+/* Rebalance the framed identity panel without changing its contents or surface. */
+html[data-theme] .portfolio-page .personal-intro.personal-intro-brief {
+  grid-template-columns: minmax(0,1.65fr) minmax(320px,.95fr);
+  align-items: stretch;
+  column-gap: clamp(28px,3.2vw,44px);
+  row-gap: 24px;
+  padding: 28px clamp(24px,3.4vw,40px);
+}
+html[data-theme] .portfolio-page .personal-intro .personal-identity {
+  padding: 0;
+}
+html[data-theme] .portfolio-page .personal-intro .personal-identity .eyebrow {
+  margin-bottom: 10px;
+  font-size: .75rem;
+  line-height: 1.5;
+  letter-spacing: .06em;
+}
+html[data-theme] .portfolio-page .personal-intro .portfolio-panel-name {
+  font-size: clamp(3rem,4.4vw,4rem);
+  line-height: 1.04;
+  letter-spacing: -.055em;
+}
+html[data-theme] .portfolio-page .personal-intro .personal-school {
+  gap: 5px;
+  margin-top: 18px;
+  padding-top: 14px;
+}
+html[data-theme] .portfolio-page .personal-intro :is(.personal-degree,.personal-affiliation) {
+  font-size: .9375rem;
+  line-height: 1.5;
+}
+html[data-theme] .portfolio-page .personal-intro .personal-degree > span {
+  font-size: .8125rem;
+}
+html[data-theme] .portfolio-page .personal-intro .personal-facts {
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 18px 24px;
+  margin-top: 22px;
+}
+html[data-theme] .portfolio-page .personal-intro :is(.personal-facts,.personal-capabilities) dt {
+  margin-bottom: 5px;
+  font-size: .75rem;
+  line-height: 1.4;
+}
+html[data-theme] .portfolio-page .personal-intro :is(.personal-facts,.personal-capabilities) dd {
+  font-size: .9375rem;
+  line-height: 1.5;
+}
+html[data-theme] .portfolio-page .personal-intro .personal-summary {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0 0 0 clamp(22px,2vw,28px);
+}
+html[data-theme] .portfolio-page .personal-intro .personal-summary-label {
+  gap: 8px;
+  margin-bottom: 16px;
+  font-size: .75rem;
+  line-height: 1.5;
+  letter-spacing: .04em;
+}
+html[data-theme] .portfolio-page .personal-intro .personal-summary-label::before {
+  width: 14px;
+}
+html[data-theme] .portfolio-page .personal-intro .personal-capabilities {
+  gap: 18px;
+}
+html[data-theme] .portfolio-page .personal-intro .personal-tools > span {
+  padding-inline: 6px;
+}
+html[data-theme] .portfolio-page .personal-intro .personal-summary .personal-links {
+  gap: 10px 18px;
+  margin-top: auto;
+  padding-top: 18px;
+}
+html[data-theme] .portfolio-page .personal-intro .personal-links :is(a,.personal-email-toggle) {
+  font-size: .8125rem;
+  font-weight: 650;
+}
+@media (max-width: 900px) {
+  html[data-theme] .portfolio-page .personal-intro.personal-intro-brief {
+    grid-template-columns: minmax(0,1fr);
+    gap: 24px;
+  }
+  html[data-theme] .portfolio-page .personal-intro .portfolio-panel-name {
+    font-size: clamp(3rem,7vw,4rem);
+  }
+  html[data-theme] .portfolio-page .personal-intro .personal-summary {
+    padding: 22px 0 0;
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+  html[data-theme] .portfolio-page .personal-intro .personal-capabilities {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 18px 24px;
+  }
+  html[data-theme] .portfolio-page .personal-intro .personal-summary .personal-links {
+    margin-top: 20px;
+  }
+}
+@media (max-width: 620px) {
+  html[data-theme] .portfolio-page .personal-intro.personal-intro-brief {
+    gap: 22px;
+    padding: 24px 22px;
+  }
+  html[data-theme] .portfolio-page .personal-intro .portfolio-panel-name {
+    font-size: clamp(2.45rem,10.5vw,3.25rem);
+  }
+  html[data-theme] .portfolio-page .personal-intro .personal-facts {
+    gap: 16px 18px;
+    margin-top: 20px;
+  }
+  html[data-theme] .portfolio-page .personal-intro .personal-facts > div + div {
+    padding-left: 18px;
+  }
+  html[data-theme] .portfolio-page .personal-intro :is(.personal-facts,.personal-capabilities) dd {
+    font-size: .875rem;
+  }
+  html[data-theme] .portfolio-page .personal-intro .personal-capabilities {
+    gap: 16px 18px;
+  }
+  html[data-theme] .portfolio-page .personal-intro .personal-summary .personal-links {
+    gap: 8px 16px;
+  }
+}
+@media (max-width: 380px) {
+  html[data-theme] .portfolio-page .personal-intro .personal-capabilities {
+    grid-template-columns: minmax(0,1fr);
+    gap: 14px;
+  }
+  html[data-theme] .portfolio-page .personal-intro .personal-summary .personal-links {
+    column-gap: 12px;
+  }
+  html[data-theme] .portfolio-page .personal-intro .personal-links .personal-resume {
+    padding-inline: 12px;
+  }
+}
+
 /* Give the integrated introduction room to use the page width. */
 html[data-theme] .portfolio-page .portfolio-intro {
   isolation: isolate;
