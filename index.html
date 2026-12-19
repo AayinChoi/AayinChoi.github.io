@@ -7,9 +7,233 @@
   <title>Aayin Choi | Aerospace Engineering Portfolio</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <script src="theme.js?v=cf769fe38f"></script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@1,500&amp;display=swap">
   <link rel="stylesheet" href="styles.css?v=a9619f917d">
   <script src="project-smoke.js?v=268f0fe366" defer></script>
   <script src="achievement-carousel.js?v=e257e6888e" defer></script>
+  <style id="main-page-refinement-style">
+/* Main page only. Preserve the project cards' original layout and dimensions. */
+/* The same unboxed, italic heading treatment as the Academic Profile. */
+html[data-theme] .portfolio-page .portfolio-section-heading {
+  --section-accent: #99bad6;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex-wrap: nowrap;
+  gap: 18px;
+  min-height: 44px;
+  margin: 0 0 32px;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+html[data-theme] .portfolio-page .portfolio-highlights .portfolio-section-heading {
+  --section-accent: #d3bb87;
+}
+html[data-theme] .portfolio-page .portfolio-section-heading::after {
+  content: "";
+  display: block;
+  position: static;
+  flex: 1 1 36px;
+  order: 1;
+  height: 1px;
+  background: linear-gradient(90deg,color-mix(in srgb,var(--section-accent) 45%,transparent),#454b5633);
+}
+html[data-theme] .portfolio-page .portfolio-section-heading > :is(h2,div:first-child) {
+  flex: 0 1 auto;
+  order: 0;
+  min-width: 0;
+}
+html[data-theme] .portfolio-page .portfolio-section-heading h2 {
+  margin: 0;
+  color: color-mix(in srgb,var(--section-accent) 38%,#f2f0ec);
+  font-family: "Newsreader", Georgia, "Times New Roman", serif;
+  font-size: clamp(1.75rem,2.6vw,2.125rem);
+  font-style: italic;
+  font-weight: 500;
+  font-synthesis: none;
+  line-height: 1.16;
+  letter-spacing: -.02em;
+  text-transform: none;
+}
+html[data-theme] .portfolio-page .portfolio-section-heading > span,
+html[data-theme] .portfolio-page .portfolio-section-heading > .dsc-sequence-controls {
+  order: 2;
+  flex: 0 0 auto;
+}
+html[data-theme] .portfolio-page .index-heading > span {
+  color: #aaa598;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Project Index is an engraved label; the Highlights heading stays unboxed. */
+html[data-theme] .portfolio-page .index-heading.portfolio-section-heading {
+  --section-accent: #b8ac94;
+}
+html[data-theme] .portfolio-page .index-heading.portfolio-section-heading h2 {
+  display: inline-flex;
+  align-items: center;
+  min-height: 46px;
+  padding: 12px 18px;
+  border: 1px solid #68665f;
+  border-radius: 3px;
+  background: linear-gradient(145deg,#2a2b2a,#1b1d20);
+  box-shadow: inset 0 1px 0 #e8dfcd12,inset 0 0 0 4px #e8dfcd03;
+  color: #ddd5c4;
+  font-family: inherit;
+  font-size: 1.0625rem;
+  font-style: normal;
+  font-weight: 650;
+  line-height: 1.2;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+/* Both projects share deep graphite, neutral metal and warm title accents. */
+html[data-theme] .portfolio-page .index-card {
+  --main-card-detail: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20600%201000%22%20preserveAspectRatio%3D%22none%22%3E%0A%3Cdefs%3E%3ClinearGradient%20id%3D%22panel%22%20gradientUnits%3D%22userSpaceOnUse%22%20x1%3D%22420%22%20y1%3D%22450%22%20x2%3D%22600%22%20y2%3D%221000%22%3E%3Cstop%20stop-color%3D%22%23d0c8b7%22%20stop-opacity%3D%22.015%22%2F%3E%3Cstop%20offset%3D%22.65%22%20stop-color%3D%22%23d0c8b7%22%20stop-opacity%3D%22.045%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23d0c8b7%22%20stop-opacity%3D%22.02%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%0A%3Cpath%20d%3D%22M600%20400V1000H422Z%22%20fill%3D%22url%28%23panel%29%22%2F%3E%0A%3Cpath%20d%3D%22M600%20400L422%201000%22%20fill%3D%22none%22%20stroke%3D%22%23c3bdaf%22%20stroke-opacity%3D%22.13%22%20stroke-width%3D%22.8%22%2F%3E%0A%3Cpath%20d%3D%22M600%20454L438%201000%22%20fill%3D%22none%22%20stroke%3D%22%23c3bdaf%22%20stroke-opacity%3D%22.045%22%20stroke-width%3D%22.8%22%2F%3E%0A%3Cg%20fill%3D%22none%22%20stroke%3D%22%23a9a397%22%20stroke-opacity%3D%22.14%22%20stroke-width%3D%22.8%22%3E%3Cpath%20d%3D%22M552%20832v102H450%22%2F%3E%3Cpath%20d%3D%22M552%20858h7m-7%2025h7m-7%2025h7m-45%2026v7m-25-7v7m-25-7v7%22%2F%3E%3C%2Fg%3E%0A%3C%2Fsvg%3E");
+  --main-card-rgb: 190,183,168;
+  --main-card-heading: #e0cfa5;
+  position: relative;
+  isolation: isolate;
+  border-color: rgba(var(--main-card-rgb),.4);
+  background: radial-gradient(ellipse at 100% 0, rgba(127,142,185,0.09), transparent 64%), linear-gradient(125deg,#0b0c10,#151722);
+  box-shadow: inset 0 1px 0 rgba(var(--main-card-rgb),.075),0 20px 48px #00000038;
+}
+html[data-theme] .portfolio-page .index-card::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--main-card-detail) center / 100% 100% no-repeat;
+  pointer-events: none;
+}
+html[data-theme] .portfolio-page .index-card::after {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 1px solid rgba(var(--main-card-rgb),.1);
+  border-radius: calc(var(--radius-lg) - 5px);
+  pointer-events: none;
+}
+html[data-theme] .portfolio-page .index-card:hover {
+  border-color: rgba(var(--main-card-rgb),.65);
+}
+html[data-theme] .portfolio-page .index-card .index-content h3 a {
+  color: var(--main-card-heading);
+}
+html[data-theme] .portfolio-page .index-card .index-content h3 a:is(:hover,:focus-visible) {
+  color: #f2e5c8;
+}
+html[data-theme] .portfolio-page .index-card .index-content > p {
+  color: #b7b7bc;
+}
+html[data-theme] .portfolio-page .index-card :is(.index-number,.index-achievements strong) {
+  color: rgb(var(--main-card-rgb));
+}
+html[data-theme] .portfolio-page .index-card .index-achievements strong::after {
+  color: #807b70;
+}
+html[data-theme] .portfolio-page .index-card .index-meta span {
+  background: rgba(var(--main-card-rgb),.09);
+  color: #bfc0c4;
+}
+html[data-theme] .portfolio-page .index-card .index-visual > span {
+  background: #111214eb;
+  color: #ded1b8;
+}
+html[data-theme] .portfolio-page .index-card .button-primary {
+  border-color: #777061;
+  background: #34332f;
+  color: #e7d8b7;
+}
+html[data-theme] .portfolio-page .index-card .button-primary:hover {
+  border-color: #b9aa8a;
+  background: #454139;
+}
+html[data-theme] .portfolio-page .index-card .button-secondary {
+  border-color: #535357;
+  background: #242528;
+  color: #c3c3c8;
+}
+html[data-theme] .portfolio-page .index-card .button-secondary:hover {
+  border-color: #89847a;
+  background: #303133;
+}
+
+/* Stretch the existing title link; other native links stay above its surface. */
+html[data-theme] .portfolio-page .index-card .index-content h3 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  cursor: pointer;
+}
+html[data-theme] .portfolio-page .index-card .index-visual,
+html[data-theme] .portfolio-page .index-card .index-actions > a {
+  position: relative;
+  z-index: 2;
+}
+html[data-theme] .portfolio-page .index-card .index-content h3 a:focus-visible {
+  outline: none;
+}
+html[data-theme] .portfolio-page .index-card .index-content h3 a:focus-visible::after {
+  outline: 2px solid #d8c7a2;
+  outline-offset: -5px;
+  border-radius: var(--radius-lg);
+}
+
+@media (max-width: 620px) {
+  html[data-theme] .portfolio-page .portfolio-section-heading {
+    gap: 12px;
+    margin-bottom: 26px;
+  }
+  html[data-theme] .portfolio-page .index-heading.portfolio-section-heading h2 {
+    min-height: 44px;
+    padding: 11px 14px;
+    font-size: .9375rem;
+    letter-spacing: .1em;
+  }
+  html[data-theme] .portfolio-page .index-card::after {
+    border-radius: 15px;
+  }
+  html[data-theme] .portfolio-page .index-card .index-content h3 a:focus-visible::after {
+    border-radius: 20px;
+  }
+}
+@media (forced-colors: active), print {
+  html[data-theme] .portfolio-page .portfolio-section-heading h2,
+  html[data-theme] .portfolio-page .index-heading > span {
+    color: CanvasText;
+  }
+  html[data-theme] .portfolio-page .index-heading.portfolio-section-heading h2 {
+    background: Canvas;
+    border-color: CanvasText;
+    box-shadow: none;
+    color: CanvasText;
+  }
+  html[data-theme] .portfolio-page .portfolio-section-heading::after {
+    background: CanvasText;
+  }
+  html[data-theme] .portfolio-page .index-card {
+    background: Canvas;
+    border-color: CanvasText;
+    box-shadow: none;
+  }
+  html[data-theme] .portfolio-page .index-card::before,
+  html[data-theme] .portfolio-page .index-card::after {
+    display: none;
+  }
+  html[data-theme] .portfolio-page .index-card :is(.index-content h3 a,.index-content > p,.index-number,.index-achievements strong,.index-meta span) {
+    color: CanvasText;
+  }
+  html[data-theme] .portfolio-page .index-card .index-content h3 a:focus-visible::after {
+    outline-color: Highlight;
+  }
+}
+  </style>
 </head>
 <body id="top" class="portfolio-page">
   <header class="site-header site-header-with-nav">
@@ -102,9 +326,9 @@
     </section>
 
     <section class="project-index shell" id="work" aria-labelledby="project-index-title">
-      <div class="index-heading">
+      <div class="index-heading portfolio-section-heading">
         <h2 id="project-index-title">Project Index</h2>
-        <span>02 projects</span>
+        <span aria-label="2 projects">02</span>
       </div>
 
       <div class="index-grid">
@@ -163,8 +387,8 @@
 
     <section class="portfolio-highlights shell" aria-labelledby="portfolio-gallery-title">
       <div class="dsc-calculus-series achievement-carousel portfolio-gallery" data-initial-index="1" role="region" aria-labelledby="portfolio-gallery-title" aria-roledescription="carousel">
-        <header class="dsc-series-heading">
-          <div><p class="dsc-section-kicker">Embry-Riddle Aeronautical University</p><h2 id="portfolio-gallery-title">Selected Highlights</h2></div>
+        <header class="dsc-series-heading portfolio-section-heading">
+          <div><h2 id="portfolio-gallery-title">Selected Highlights</h2></div>
           <div class="dsc-sequence-controls" aria-label="Browse selected highlights" hidden>
             <button type="button" data-sequence-step="-1" aria-label="Previous highlight" aria-controls="portfolio-gallery-stage">←</button>
             <button type="button" data-sequence-step="1" aria-label="Next highlight" aria-controls="portfolio-gallery-stage">→</button>
