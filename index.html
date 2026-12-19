@@ -131,7 +131,21 @@ html[data-theme] .portfolio-page .personal-intro-integrated .identity-affiliatio
   line-height: 1.5;
 }
 html[data-theme] .portfolio-page .personal-intro-integrated .identity-citizenship {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 16px;
   color: #aab5bf;
+}
+html[data-theme] .portfolio-page .personal-intro-integrated .identity-graduation {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 6px;
+}
+html[data-theme] .portfolio-page .personal-intro-integrated .identity-graduation > time {
+  color: #c7cdd4;
+  white-space: nowrap;
 }
 html[data-theme] .portfolio-page .personal-intro-integrated .personal-links {
   display: flex;
@@ -237,7 +251,7 @@ html[data-theme] .portfolio-page .personal-intro-integrated + .portfolio-intro {
   html[data-theme] .portfolio-page .personal-intro.personal-intro-integrated {
     border-bottom: 1px solid CanvasText;
   }
-  html[data-theme] .portfolio-page .personal-intro-integrated :is(.portfolio-panel-name,.portfolio-panel-name > span:last-child,.identity-role,.identity-degree,.identity-degree > strong,.identity-status,.identity-details,.identity-details > li) {
+  html[data-theme] .portfolio-page .personal-intro-integrated :is(.portfolio-panel-name,.portfolio-panel-name > span:last-child,.identity-role,.identity-degree,.identity-degree > strong,.identity-status,.identity-details,.identity-details > li,.identity-graduation > time) {
     color: CanvasText;
   }
   html[data-theme] .portfolio-page .personal-intro-integrated :is(.portfolio-panel-name,.portfolio-panel-name > span) {
@@ -416,7 +430,7 @@ html[data-theme] .portfolio-page .index-heading.portfolio-section-heading h2 {
 
 /* Both projects share deep graphite, neutral metal and warm title accents. */
 html[data-theme] .portfolio-page .index-card {
-  --main-card-detail: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20600%201000%22%20preserveAspectRatio%3D%22none%22%3E%0A%3Cdefs%3E%3ClinearGradient%20id%3D%22panel%22%20gradientUnits%3D%22userSpaceOnUse%22%20x1%3D%22420%22%20y1%3D%22450%22%20x2%3D%22600%22%20y2%3D%221000%22%3E%3Cstop%20stop-color%3D%22%23d0c8b7%22%20stop-opacity%3D%22.025%22%2F%3E%3Cstop%20offset%3D%22.65%22%20stop-color%3D%22%23d0c8b7%22%20stop-opacity%3D%22.07%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23d0c8b7%22%20stop-opacity%3D%22.035%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%0A%3Cpath%20d%3D%22M600%20400V1000H422Z%22%20fill%3D%22url%28%23panel%29%22%2F%3E%0A%3Cpath%20d%3D%22M600%20400L422%201000%22%20fill%3D%22none%22%20stroke%3D%22%23c3bdaf%22%20stroke-opacity%3D%22.18%22%20stroke-width%3D%22.8%22%2F%3E%0A%3Cpath%20d%3D%22M600%20454L438%201000%22%20fill%3D%22none%22%20stroke%3D%22%23c3bdaf%22%20stroke-opacity%3D%22.065%22%20stroke-width%3D%22.8%22%2F%3E%0A%3Cg%20fill%3D%22none%22%20stroke%3D%22%23a9a397%22%20stroke-opacity%3D%22.14%22%20stroke-width%3D%22.8%22%3E%3Cpath%20d%3D%22M552%20832v102H450%22%2F%3E%3Cpath%20d%3D%22M552%20858h7m-7%2025h7m-7%2025h7m-45%2026v7m-25-7v7m-25-7v7%22%2F%3E%3C%2Fg%3E%0A%3C%2Fsvg%3E");
+  --main-card-detail: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20600%201000%22%20preserveAspectRatio%3D%22none%22%3E%0A%3Cdefs%3E%3ClinearGradient%20id%3D%22panel%22%20gradientUnits%3D%22userSpaceOnUse%22%20x1%3D%22420%22%20y1%3D%22450%22%20x2%3D%22600%22%20y2%3D%221000%22%3E%3Cstop%20stop-color%3D%22%23d0c8b7%22%20stop-opacity%3D%22.025%22%2F%3E%3Cstop%20offset%3D%22.65%22%20stop-color%3D%22%23d0c8b7%22%20stop-opacity%3D%22.07%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23d0c8b7%22%20stop-opacity%3D%22.035%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%0A%3Cpath%20d%3D%22M600%20400V1000H422Z%22%20fill%3D%22url%28%23panel%29%22%2F%3E%0A%3Cpath%20d%3D%22M600%20400L422%201000%22%20fill%3D%22none%22%20stroke%3D%22%23c3bdaf%22%20stroke-opacity%3D%22.18%22%20stroke-width%3D%22.8%22%2F%3E%0A%3Cpath%20d%3D%22M600%20454L438%201000%22%20fill%3D%22none%22%20stroke%3D%22%23c3bdaf%22%20stroke-opacity%3D%22.065%22%20stroke-width%3D%22.8%22%2F%3E%0A%3C%2Fsvg%3E");
   --main-card-rgb: 190,183,168;
   --main-card-heading: #e0cfa5;
   position: relative;
@@ -488,41 +502,23 @@ html[data-theme] .portfolio-page .index-card .button-secondary:hover {
   background: #303133;
 }
 
-/* Preserve the original text column; a quiet drafting guide fills its number rail. */
+/* A small type increase keeps the existing card hierarchy and color palette. */
+html[data-theme] .portfolio-page .project-index .index-card .index-number { font-size: .825rem; }
+html[data-theme] .portfolio-page .project-index .index-card .index-content h3 { font-size: clamp(1.625rem,2.3vw,2.2rem); }
+html[data-theme] .portfolio-page .project-index .index-card .index-content > p { font-size: 1.0625rem; }
+html[data-theme] .portfolio-page .project-index .index-card .index-meta span { font-size: .72rem; }
+html[data-theme] .portfolio-page .project-index .index-card .index-achievements strong { font-size: .875rem; }
+html[data-theme] .portfolio-page .project-index .index-card .index-actions .button { font-size: .9rem; }
+html[data-theme] .portfolio-page .project-index .index-card .index-visual > span { font-size: .775rem; }
+
+/* Preserve the balanced copy insets; project numbers remain without ruler decoration. */
 @media (min-width: 621px) {
-  html[data-theme] .portfolio-page .project-index .index-card > .index-number {
-    position: relative;
-    align-self: stretch;
-  }
-  html[data-theme] .portfolio-page .project-index .index-card > .index-number::after {
-    content: "";
-    position: absolute;
-    top: 60px;
-    bottom: 12px;
-    left: 8px;
-    width: 14px;
-    background:
-      linear-gradient(180deg,rgba(var(--main-card-rgb),.3),rgba(var(--main-card-rgb),.08)) left top / 1px 100% no-repeat,
-      repeating-linear-gradient(180deg,rgba(var(--main-card-rgb),.22) 0 1px,transparent 1px 24px) left top / 6px 100% no-repeat;
-    pointer-events: none;
-  }
-  html[data-theme] .portfolio-page .project-index .index-card > .index-number::before {
-    content: "";
-    position: absolute;
-    bottom: 3px;
-    left: 4px;
-    width: 9px;
-    height: 9px;
-    border: 1px solid rgba(var(--main-card-rgb),.25);
-    border-radius: 50%;
-    pointer-events: none;
+  html[data-theme] .portfolio-page .project-index .index-card > .index-content {
+    margin-inline: -31px 31px;
   }
 }
-@media (forced-colors: active), print {
-  html[data-theme] .portfolio-page .project-index .index-card > .index-number::before,
-  html[data-theme] .portfolio-page .project-index .index-card > .index-number::after {
-    display: none;
-  }
+@media (max-width: 620px) {
+  html[data-theme] .portfolio-page .project-index .index-card .index-content h3 { font-size: 1.75rem; }
 }
 
 /* Stretch the existing title link; other native links stay above its surface. */
@@ -711,7 +707,7 @@ html[data-theme] .portfolio-page .academic-profile-cta:focus-visible {
       <div class="identity-contact">
         <ul class="identity-details" aria-label="Profile details">
           <li class="identity-affiliation">Embry-Riddle Aeronautical University</li>
-          <li class="identity-citizenship">U.S. Citizen</li>
+          <li class="identity-citizenship"><span>U.S. Citizen</span><span class="identity-graduation">Expected graduation · <time datetime="2029-12">December 2029</time></span></li>
         </ul>
         <nav class="personal-links" aria-label="Résumé and contact">
           <a class="personal-resume" href="Aayin_Choi_Resume.pdf" target="_blank" rel="noopener">View Résumé</a>
