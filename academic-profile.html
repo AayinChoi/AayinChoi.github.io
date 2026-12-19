@@ -71,7 +71,7 @@ html[data-theme] .academic-page #academic-profile .academic-section-heading > .a
   letter-spacing: -.02em;
   text-transform: none;
 }
-/* All three labels inherit the same type, including the legacy Honors span. */
+/* Section labels inherit the same type, including the legacy Honors span. */
 html[data-theme] .academic-page #academic-profile .academic-section-plaque > span {
   display: inline;
   margin: 0;
@@ -82,9 +82,21 @@ html[data-theme] .academic-page #academic-profile .academic-section-plaque > spa
 }
 html[data-theme] .academic-page #academic-profile .academic-section-icon,
 html[data-theme] .academic-page #academic-profile .academic-card-type { display: none; }
+/* Capstone is a full section; retain its native disclosure and shared heading type. */
+html[data-theme] .academic-page #academic-profile #aerospace-highlights .academic-aero-disclosure > .academic-section-heading {
+  margin-bottom: 0;
+}
+html[data-theme] .academic-page #academic-profile #aerospace-highlights .academic-section-heading > .aero-disclosure-indicator {
+  flex: 0 0 auto;
+  order: 2;
+}
+html[data-theme] .academic-page #academic-profile #aerospace-highlights .academic-aero-disclosure > .academic-aero-grid {
+  margin-top: var(--academic-heading-gap);
+}
 /* Broad section breaks, with a smaller interval for supporting material. */
 html[data-theme] .academic-page #academic-profile > .academic-page-masthead { margin-bottom: var(--academic-record-gap); }
 html[data-theme] .academic-page #academic-profile #course-achievements > #course-highlights,
+html[data-theme] .academic-page #academic-profile #course-achievements > #aerospace-highlights,
 html[data-theme] .academic-page #academic-profile > .academic-recognition-records { margin-top: var(--academic-section-gap); }
 html[data-theme] .academic-page #academic-profile #academic-honors > .roadmap-records { margin-top: 0; }
 html[data-theme] .academic-page #academic-profile .academic-pair-grid { row-gap: 28px; }
@@ -92,7 +104,7 @@ html[data-theme] .academic-page #academic-profile #course-achievements > #suppor
   margin-top: var(--academic-record-gap);
 }
 
-/* Keep planned records in their original locations, but remove every visible entry point. */
+/* Upcoming project/course controls stay hidden; the native capstone disclosure remains available. */
 .academic-page #academic-profile :is(.academic-pair-cell,.academic-planned-toggle,#aerospace-highlights)[hidden] { display: none !important; }
 
 /* One compact, explicit link to the separate DSC record. */
@@ -391,10 +403,10 @@ html[data-theme] .academic-page #academic-profile #academic-honors .academic-dsc
             <span>Upcoming courses</span><span class="academic-planned-indicator" aria-hidden="true"></span>
           </button>
         </section>
-        <section class="academic-highlight-group academic-course-pair academic-kind-group academic-senior-group" id="aerospace-highlights" hidden aria-labelledby="aerospace-highlights-title">
+        <section class="academic-highlight-group academic-course-pair academic-kind-group academic-senior-group" id="aerospace-highlights" aria-labelledby="aerospace-highlights-title">
           <details class="academic-aero-disclosure" id="senior-capstone-disclosure">
-            <summary>
-              <h2 class="academic-subject-heading" id="aerospace-highlights-title">Senior Capstone Design</h2>
+            <summary class="academic-section-heading">
+              <h2 class="academic-subject-heading academic-section-plaque" id="aerospace-highlights-title">Senior Capstone Design</h2>
               <span class="aero-disclosure-indicator" aria-hidden="true"></span>
             </summary>
           <div class="academic-pair-grid academic-aero-grid">
