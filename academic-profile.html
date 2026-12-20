@@ -247,7 +247,7 @@ html[data-theme] .academic-page #academic-profile #course-achievements :is(#calc
   }
 }
 
-/* Compact open-cut accents finish the category words without moving their lettering. */
+/* Compact open-cut accents finish the centered category wording. */
 html[data-theme] .academic-page #academic-profile #academic-honors .academic-honors-label {
   --honor-label-accent: #b9c7d8;
   position: relative;
@@ -264,6 +264,7 @@ html[data-theme] .academic-page #academic-profile #academic-honors .academic-hon
   color: #d3dce7;
   font: normal 700 1.375rem/1.15 "Chakra Petch","Arial Narrow",sans-serif;
   letter-spacing: .01em;
+  text-align: center;
 }
 html[data-theme] .academic-page #academic-profile #academic-honors .academic-honors-label > span { position: relative; z-index: 1; display: inline-block; max-width: 100%; text-wrap: balance; }
 html[data-theme] .academic-page #academic-profile #academic-honors .academic-honors-label::before {
@@ -332,7 +333,7 @@ html[data-theme] .academic-page #academic-profile #course-achievements :is(#calc
   -webkit-text-stroke: 0;
   text-shadow: none;
 }
-html[data-theme] .academic-page #academic-profile #course-achievements #catia-record .academic-rank-qualifier { display: block; }
+html[data-theme] .academic-page #academic-profile #course-achievements :is(#catia-record,#calculus-record) .academic-rank-qualifier { display: block; }
 @media (forced-colors: active), print {
   html[data-theme] .academic-page #academic-profile #academic-honors :is(#deans-list-record,#honor-societies-record,#scholarships-record) .academic-honors-label { color: CanvasText; border-color: CanvasText; background: Canvas; box-shadow: none; }
   html[data-theme] .academic-page #academic-profile #academic-honors .academic-honors-label::before { background: CanvasText; }
