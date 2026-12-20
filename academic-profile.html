@@ -165,20 +165,28 @@ html[data-theme] .academic-page #academic-profile #academic-honors .academic-hon
 html[data-theme] .academic-page #academic-profile #academic-honors .academic-honor-memberships { grid-template-columns: repeat(3,minmax(0,1fr)); }
 html[data-theme] .academic-page #academic-profile #academic-honors .academic-honor-term {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 16px;
+  justify-content: center;
+  gap: 6px;
   min-width: 0;
-  min-height: 86px;
-  padding: 12px 14px;
+  min-height: 112px;
+  padding: 10px 12px;
   border: 1px solid #8e7b56;
   border-radius: 7px;
   background: linear-gradient(125deg,transparent 0 70%,#dbbe7d0a 70% 85%,transparent 85%),linear-gradient(135deg,#1c1b1c,#0d0f14);
   box-shadow: inset 0 1px 0 #f8e6bd12;
+  text-align: center;
 }
-html[data-theme] .academic-page #academic-profile #academic-honors .academic-honor-term > svg { flex: 0 0 42px; width: 42px; height: 42px; color: #d8bd82; }
-html[data-theme] .academic-page #academic-profile #academic-honors .academic-honor-term > time { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-html[data-theme] .academic-page #academic-profile #academic-honors .academic-honor-term > time > span { color: #eee6d4; font-size: 1.3125rem; font-weight: 500; line-height: 1.3; }
-html[data-theme] .academic-page #academic-profile #academic-honors .academic-honor-term > time > strong { color: #ebce96; font: italic 500 1.5625rem/1.2 "Newsreader",Georgia,serif; }
+html[data-theme] .academic-page #academic-profile #academic-honors .academic-honor-insignia { display: flex; align-items: center; gap: 12px; width: 100%; }
+html[data-theme] .academic-page #academic-profile #academic-honors .academic-honor-insignia::before,
+html[data-theme] .academic-page #academic-profile #academic-honors .academic-honor-insignia::after { content: ""; flex: 1 1 0; height: 1px; background: linear-gradient(90deg,transparent,#d8bd8263); }
+html[data-theme] .academic-page #academic-profile #academic-honors .academic-honor-insignia::after { transform: scaleX(-1); }
+html[data-theme] .academic-page #academic-profile #academic-honors .academic-honor-insignia > svg { display: block; flex: 0 0 26px; width: 26px; height: 26px; color: #d8bd82; }
+html[data-theme] .academic-page #academic-profile #academic-honors .academic-honor-term > time { display: flex; flex-direction: row; justify-content: center; align-items: baseline; flex-wrap: wrap; gap: 7px; min-width: 0; }
+html[data-theme] .academic-page #academic-profile #academic-honors .academic-honor-term > time > span { color: #eee6d4; font-size: 1.25rem; font-weight: 500; line-height: 1.25; }
+html[data-theme] .academic-page #academic-profile #academic-honors .academic-honor-term > time > strong { color: #ebce96; font: italic 500 1.625rem/1.15 "Newsreader",Georgia,serif; }
+html[data-theme] .academic-page #academic-profile #academic-honors .academic-honor-college { margin: 0; color: #cfc5b0; font-size: .8125rem; font-weight: 500; line-height: 1.35; letter-spacing: 0; }
 html[data-theme] .academic-page #academic-profile #academic-honors .academic-honor-membership {
   display: grid;
   grid-template-columns: 42px minmax(0,1fr);
@@ -231,7 +239,12 @@ html[data-theme] .academic-page #academic-profile #academic-honors .academic-hon
 }
 @media (forced-colors: active), print {
   html[data-theme] .academic-page #academic-profile #academic-honors :is(.academic-honors-tray,.academic-honor-term,.academic-honor-membership,.academic-honor-scholarship,.academic-honor-member-emblem) { color: CanvasText; border-color: CanvasText; background: Canvas; box-shadow: none; }
-  html[data-theme] .academic-page #academic-profile #academic-honors :is(.academic-honors-label,.academic-honor-term > svg,.academic-honor-term > time > span,.academic-honor-term > time > strong,.academic-honor-member-copy > strong,.academic-honor-member-copy > p,.academic-honor-member-since > time,.academic-honor-scholarship > strong,.academic-honor-scholarship > time) { color: CanvasText; }
+  html[data-theme] .academic-page #academic-profile #academic-honors :is(.academic-honors-label,.academic-honor-insignia > svg,.academic-honor-college,.academic-honor-term > time > span,.academic-honor-term > time > strong,.academic-honor-member-copy > strong,.academic-honor-member-copy > p,.academic-honor-member-since > time,.academic-honor-scholarship > strong,.academic-honor-scholarship > time) { color: CanvasText; }
+}
+
+@media (forced-colors: active), print {
+  html[data-theme] .academic-page #academic-profile #academic-honors .academic-honor-insignia::before,
+  html[data-theme] .academic-page #academic-profile #academic-honors .academic-honor-insignia::after { background: CanvasText; }
 }
 
 /* Limit first-place emphasis to the complete section scope, preserving the instructor qualifier. */
@@ -347,7 +360,7 @@ html[data-theme] .academic-page #academic-profile #additional-academic-records >
   --section-accent: #a5bbcd;
 }
 
-/* A plain charcoal route in its own Additional Records section. */
+/* The DSC route borrows the record page's folded metal geometry in a distinct steel-blue surface. */
 html[data-theme] .academic-page #academic-profile #additional-academic-records .academic-dsc-record-link {
   position: relative;
   isolation: isolate;
@@ -356,35 +369,56 @@ html[data-theme] .academic-page #academic-profile #additional-academic-records .
   align-items: center;
   gap: 24px;
   overflow: hidden;
+  min-height: 122px;
   margin-top: 0;
-  padding: 24px 28px;
-  border: 1px solid #565c65;
-  border-radius: 10px;
-  background: linear-gradient(125deg,#111317,#1b1e24);
-  box-shadow: inset 0 1px 0 #ffffff08,0 8px 22px #00000014;
-  color: #c4cad5;
+  padding: 26px 30px;
+  border: 1px solid #637f92;
+  border-radius: 12px;
+  background: radial-gradient(ellipse at 92% 15%,#7facc021,transparent 64%),linear-gradient(118deg,#192e3d,#142432 62%,#223a4b);
+  box-shadow: inset 0 1px 0 #c2deef14,0 10px 28px #0000001f;
+  color: #d4e0e8;
   text-decoration: none;
   transition: border-color .18s,box-shadow .18s;
 }
-html[data-theme] .academic-page #academic-profile #additional-academic-records .academic-dsc-record-link::before,
-html[data-theme] .academic-page #academic-profile #additional-academic-records .academic-dsc-record-link::after {
-  display: none;
+html[data-theme] .academic-page #academic-profile #additional-academic-records .academic-dsc-record-link::before {
+  content: "";
+  display: block;
+  position: absolute;
+  inset: 5px;
+  border: 1px solid #b0ccde1c;
+  border-radius: 7px;
+  pointer-events: none;
 }
+html[data-theme] .academic-page #academic-profile #additional-academic-records .academic-dsc-record-link::after { display: none; }
+html[data-theme] .academic-page #academic-profile #additional-academic-records .dsc-surface-art {
+  position: absolute;
+  inset: 0 0 0 auto;
+  z-index: -1;
+  width: min(66%,620px);
+  overflow: hidden;
+  border-radius: inherit;
+  mask-image: linear-gradient(90deg,transparent 8%,#00000080 30%,#000 58%);
+  pointer-events: none;
+}
+html[data-theme] .academic-page #academic-profile #additional-academic-records .dsc-surface-art > i { position: absolute; display: block; inset: 0; }
+html[data-theme] .academic-page #academic-profile #additional-academic-records .dsc-surface-art > .layer-a { clip-path: polygon(74% -5%,90% -5%,66% 41%,90% 87%,74% 87%,50% 41%); background: linear-gradient(150deg,#cedeeb0a,#cedeeb2b 47%,#04070bcc 52%,#c6d7e71f); }
+html[data-theme] .academic-page #academic-profile #additional-academic-records .dsc-surface-art > .layer-b { clip-path: polygon(98% 13%,114% 13%,90% 59%,114% 105%,98% 105%,74% 59%); background: linear-gradient(150deg,#cedeeb0a,#cedeeb21 47%,#04070bcc 52%,#c6d7e71a); }
+html[data-theme] .academic-page #academic-profile #additional-academic-records .dsc-surface-art > .layer-c { clip-path: polygon(74% -5%,74.25% -5%,50.25% 41%,50% 41%); background: #b0cce147; }
 html[data-theme] .academic-page #academic-profile #additional-academic-records .academic-dsc-record-copy { min-width: 0; }
 html[data-theme] .academic-page #academic-profile #additional-academic-records .academic-dsc-record-copy h4 {
   margin: 0;
-  color: #e1e4e8;
-  font-size: 1.125rem;
+  color: #dfedf5;
+  font-size: clamp(1.25rem,2vw,1.5rem);
   font-weight: 650;
-  line-height: 1.35;
-  letter-spacing: -.02em;
+  line-height: 1.3;
+  letter-spacing: -.025em;
 }
 html[data-theme] .academic-page #academic-profile #additional-academic-records .academic-dsc-record-term {
-  margin: 6px 0 0;
-  color: #adb2bc;
-  font-size: .75rem;
+  margin: 8px 0 0;
+  color: #bacddc;
+  font-size: .875rem;
   font-weight: 400;
-  line-height: 1.4;
+  line-height: 1.45;
   letter-spacing: .015em;
   text-transform: none;
 }
@@ -392,9 +426,9 @@ html[data-theme] .academic-page #academic-profile #additional-academic-records .
 html[data-theme] .academic-page #academic-profile #additional-academic-records .academic-dsc-record-action {
   display: inline-flex;
   align-items: center;
-  gap: 16px;
-  color: #c5cbd3;
-  font-size: .75rem;
+  gap: 14px;
+  color: #d5e4ee;
+  font-size: .8125rem;
   font-weight: 600;
   line-height: 1.4;
   white-space: nowrap;
@@ -403,18 +437,18 @@ html[data-theme] .academic-page #academic-profile #additional-academic-records .
 html[data-theme] .academic-page #academic-profile #additional-academic-records .academic-dsc-record-arrow {
   display: grid;
   place-items: center;
-  flex: 0 0 40px;
-  width: 40px;
-  height: 40px;
-  border: 1px solid #656c76;
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #8caabd;
   border-radius: 8px;
-  background: #ffffff04;
-  color: #d8dde5;
+  background: #aacfe014;
+  color: #e3eff6;
 }
-html[data-theme] .academic-page #academic-profile #additional-academic-records .academic-dsc-record-arrow svg { width: 19px; height: 19px; }
-html[data-theme] .academic-page #academic-profile #additional-academic-records .academic-dsc-record-link:hover { border-color: #969ea9; box-shadow: inset 0 1px 0 #ffffff0d,0 10px 26px #0000001f; }
-html[data-theme] .academic-page #academic-profile #additional-academic-records .academic-dsc-record-link:hover .academic-dsc-record-arrow { border-color: #9ca5b2; background: #ffffff08; }
-html[data-theme] .academic-page #academic-profile #additional-academic-records .academic-dsc-record-link:focus-visible { outline: 2px solid #c5ceda; outline-offset: 4px; }
+html[data-theme] .academic-page #academic-profile #additional-academic-records .academic-dsc-record-arrow svg { width: 20px; height: 20px; }
+html[data-theme] .academic-page #academic-profile #additional-academic-records .academic-dsc-record-link:hover { border-color: #a5c3d7; box-shadow: inset 0 1px 0 #d6e8f51c,0 12px 30px #0000002b; }
+html[data-theme] .academic-page #academic-profile #additional-academic-records .academic-dsc-record-link:hover .academic-dsc-record-arrow { border-color: #c7dfed; background: #b3d7ec21; }
+html[data-theme] .academic-page #academic-profile #additional-academic-records .academic-dsc-record-link:focus-visible { outline: 2px solid #b9d9ed; outline-offset: 4px; }
 @media (max-width: 640px) {
   html[data-theme] .academic-page #academic-profile {
     --academic-section-gap: 56px;
@@ -423,9 +457,9 @@ html[data-theme] .academic-page #academic-profile #additional-academic-records .
   }
   html[data-theme] .academic-page #academic-profile .academic-pair-grid { row-gap: 24px; }
   html[data-theme] .academic-page #academic-profile .academic-section-heading { gap: 12px; }
-  html[data-theme] .academic-page #academic-profile #additional-academic-records .academic-dsc-record-link { margin-top: 0; gap: 14px; padding: 22px 20px; }
+  html[data-theme] .academic-page #academic-profile #additional-academic-records .academic-dsc-record-link { min-height: 116px; margin-top: 0; gap: 16px; padding: 22px; }
   html[data-theme] .academic-page #academic-profile #additional-academic-records .academic-dsc-record-action-label { display: none; }
-  html[data-theme] .academic-page #academic-profile #additional-academic-records .academic-dsc-record-copy h4 { font-size: 1rem; }
+  html[data-theme] .academic-page #academic-profile #additional-academic-records .academic-dsc-record-copy h4 { font-size: 1.25rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   html[data-theme] .academic-page #academic-profile #additional-academic-records .academic-dsc-record-link { transition: none; }
@@ -436,6 +470,7 @@ html[data-theme] .academic-page #academic-profile #additional-academic-records .
   html[data-theme] .academic-page #academic-profile #additional-academic-records .academic-dsc-record-arrow { background: Canvas; border-color: CanvasText; box-shadow: none; color: CanvasText; }
   html[data-theme] .academic-page #academic-profile .academic-section-icon,
   html[data-theme] .academic-page #academic-profile #additional-academic-records :is(.academic-dsc-record-copy h4,.academic-dsc-record-term,.academic-dsc-record-action) { color: CanvasText; }
+  html[data-theme] .academic-page #academic-profile #additional-academic-records .dsc-surface-art { display: none; }
   html[data-theme] .academic-page #academic-profile .academic-section-heading::after { background: CanvasText; }
   html[data-theme] .academic-page #academic-profile #additional-academic-records .academic-dsc-record-link::before,
   html[data-theme] .academic-page #academic-profile #additional-academic-records .academic-dsc-record-link::after { display: none; }
@@ -710,8 +745,8 @@ html[data-theme] .academic-page #academic-profile #additional-academic-records .
                   <h5 class="academic-honors-label"><span>Dean’s List</span></h5>
                   <div class="academic-honors-tray">
                     <ul class="academic-honor-entries academic-honor-terms" aria-label="Dean’s List terms" role="list">
-                      <li class="academic-honor-term" aria-label="Dean’s List, Spring 2026"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="#honors-laurel-mark"></use></svg><time datetime="2026"><span>Spring</span><strong>2026</strong></time></li>
-                      <li class="academic-honor-term" aria-label="Dean’s List, Fall 2026"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="#honors-laurel-mark"></use></svg><time datetime="2026"><span>Fall</span><strong>2026</strong></time></li>
+                      <li class="academic-honor-term" aria-label="Dean’s List, College of Engineering, Spring 2026"><span class="academic-honor-insignia" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false"><use href="#honors-laurel-mark"></use></svg></span><time datetime="2026"><span>Spring</span><strong>2026</strong></time><p class="academic-honor-college">College of Engineering</p></li>
+                      <li class="academic-honor-term" aria-label="Dean’s List, College of Engineering, Fall 2026"><span class="academic-honor-insignia" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false"><use href="#honors-laurel-mark"></use></svg></span><time datetime="2026"><span>Fall</span><strong>2026</strong></time><p class="academic-honor-college">College of Engineering</p></li>
                     </ul>
                   </div>
                 </li>
@@ -744,6 +779,7 @@ html[data-theme] .academic-page #academic-profile #additional-academic-records .
           <h4 class="academic-section-plaque" id="additional-records-title">Additional Records</h4>
         </header>
           <a class="academic-related-record academic-dsc-record-link" href="dsc-academic-record.html" aria-labelledby="academic-dsc-record-title" aria-describedby="academic-dsc-record-term">
+            <span class="dsc-surface-art" aria-hidden="true"><i class="layer-a"></i><i class="layer-b"></i><i class="layer-c"></i></span>
             <div class="academic-dsc-record-copy">
               <h4 id="academic-dsc-record-title">Daytona State College</h4>
               <p class="academic-dsc-record-term" id="academic-dsc-record-term">Summer 2026 · Transient study</p>
