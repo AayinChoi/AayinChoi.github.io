@@ -247,14 +247,16 @@ html[data-theme] .academic-page #academic-profile #course-achievements :is(#calc
   }
 }
 
-/* Unboxed engineering labels stay vertically centered on their expanding record trays. */
+/* Compact open-cut accents finish the category words without moving their lettering. */
 html[data-theme] .academic-page #academic-profile #academic-honors .academic-honors-label {
   --honor-label-accent: #b9c7d8;
+  position: relative;
+  isolation: isolate;
   display: block;
   align-self: center;
   min-height: 0;
   margin: 0;
-  padding: 0;
+  padding: 12px 0;
   border: 0;
   border-radius: 0;
   background: none;
@@ -263,9 +265,30 @@ html[data-theme] .academic-page #academic-profile #academic-honors .academic-hon
   font: normal 700 1.375rem/1.15 "Chakra Petch","Arial Narrow",sans-serif;
   letter-spacing: .01em;
 }
-html[data-theme] .academic-page #academic-profile #academic-honors .academic-honors-label > span { display: inline-block; max-width: 100%; text-wrap: balance; }
-html[data-theme] .academic-page #academic-profile #academic-honors .academic-honors-label::before,
-html[data-theme] .academic-page #academic-profile #academic-honors .academic-honors-label::after { display: none; content: none; }
+html[data-theme] .academic-page #academic-profile #academic-honors .academic-honors-label > span { position: relative; z-index: 1; display: inline-block; max-width: 100%; text-wrap: balance; }
+html[data-theme] .academic-page #academic-profile #academic-honors .academic-honors-label::before {
+  content: "";
+  display: block;
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  background: linear-gradient(110deg,color-mix(in srgb,var(--honor-label-accent) 7%,transparent),transparent 88%);
+  clip-path: polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px));
+  pointer-events: none;
+}
+html[data-theme] .academic-page #academic-profile #academic-honors .academic-honors-label::after {
+  content: "";
+  display: block;
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  background:
+    linear-gradient(90deg,color-mix(in srgb,var(--honor-label-accent) 76%,transparent),color-mix(in srgb,var(--honor-label-accent) 18%,transparent)) left top / calc(100% - 10px) 1px no-repeat,
+    linear-gradient(270deg,color-mix(in srgb,var(--honor-label-accent) 68%,transparent),color-mix(in srgb,var(--honor-label-accent) 12%,transparent)) right bottom / calc(100% - 10px) 1px no-repeat,
+    linear-gradient(45deg,transparent 44%,color-mix(in srgb,var(--honor-label-accent) 64%,transparent) 47% 53%,transparent 56%) right top / 10px 10px no-repeat,
+    linear-gradient(45deg,transparent 44%,color-mix(in srgb,var(--honor-label-accent) 56%,transparent) 47% 53%,transparent 56%) left bottom / 10px 10px no-repeat;
+  pointer-events: none;
+}
 html[data-theme] .academic-page #academic-profile #academic-honors #deans-list-record .academic-honors-label { --honor-label-accent: #d8bd82; color: #e5cfa3; }
 html[data-theme] .academic-page #academic-profile #academic-honors #honor-societies-record .academic-honors-label { --honor-label-accent: #c6aec3; color: #d9c8d8; }
 @media screen and (forced-colors: none) {
@@ -275,6 +298,10 @@ html[data-theme] .academic-page #academic-profile #academic-honors #honor-societ
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
   }
+}
+@media (forced-colors: active), print {
+  html[data-theme] .academic-page #academic-profile #academic-honors .academic-honors-label::before,
+  html[data-theme] .academic-page #academic-profile #academic-honors .academic-honors-label::after { display: none; }
 }
 
 /* Keep the reference's horizontal membership plaque and its complete inscription. */
