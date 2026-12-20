@@ -339,8 +339,16 @@ html[data-theme] .academic-page #academic-profile #course-achievements :is(#cati
   html[data-theme] .academic-page #academic-profile #academic-honors .academic-honors-label::before { background: CanvasText; }
 }
 
-/* A plain charcoal route, spaced below the honors cards. */
-html[data-theme] .academic-page #academic-profile #academic-honors .academic-dsc-record-link {
+/* Give the DSC route the same hierarchy and section spacing as the other record groups. */
+html[data-theme] .academic-page #academic-profile > #additional-academic-records {
+  margin-top: var(--academic-section-gap);
+}
+html[data-theme] .academic-page #academic-profile #additional-academic-records > .academic-section-heading {
+  --section-accent: #a5bbcd;
+}
+
+/* A plain charcoal route in its own Additional Records section. */
+html[data-theme] .academic-page #academic-profile #additional-academic-records .academic-dsc-record-link {
   position: relative;
   isolation: isolate;
   display: grid;
@@ -348,20 +356,22 @@ html[data-theme] .academic-page #academic-profile #academic-honors .academic-dsc
   align-items: center;
   gap: 24px;
   overflow: hidden;
-  margin-top: calc(var(--academic-record-gap) + 16px);
+  margin-top: 0;
   padding: 24px 28px;
   border: 1px solid #565c65;
   border-radius: 10px;
   background: linear-gradient(125deg,#111317,#1b1e24);
   box-shadow: inset 0 1px 0 #ffffff08,0 8px 22px #00000014;
+  color: #c4cad5;
   text-decoration: none;
   transition: border-color .18s,box-shadow .18s;
 }
-html[data-theme] .academic-page #academic-profile #academic-honors .academic-dsc-record-link::before,
-html[data-theme] .academic-page #academic-profile #academic-honors .academic-dsc-record-link::after {
+html[data-theme] .academic-page #academic-profile #additional-academic-records .academic-dsc-record-link::before,
+html[data-theme] .academic-page #academic-profile #additional-academic-records .academic-dsc-record-link::after {
   display: none;
 }
-html[data-theme] .academic-page #academic-profile #academic-honors .academic-dsc-record-copy h4 {
+html[data-theme] .academic-page #academic-profile #additional-academic-records .academic-dsc-record-copy { min-width: 0; }
+html[data-theme] .academic-page #academic-profile #additional-academic-records .academic-dsc-record-copy h4 {
   margin: 0;
   color: #e1e4e8;
   font-size: 1.125rem;
@@ -369,7 +379,7 @@ html[data-theme] .academic-page #academic-profile #academic-honors .academic-dsc
   line-height: 1.35;
   letter-spacing: -.02em;
 }
-html[data-theme] .academic-page #academic-profile #academic-honors .academic-dsc-record-term {
+html[data-theme] .academic-page #academic-profile #additional-academic-records .academic-dsc-record-term {
   margin: 6px 0 0;
   color: #adb2bc;
   font-size: .75rem;
@@ -378,16 +388,19 @@ html[data-theme] .academic-page #academic-profile #academic-honors .academic-dsc
   letter-spacing: .015em;
   text-transform: none;
 }
-html[data-theme] .academic-page #academic-profile #academic-honors .academic-dsc-record-summary[hidden] { display: none !important; }
-html[data-theme] .academic-page #academic-profile #academic-honors .academic-dsc-record-action {
+html[data-theme] .academic-page #academic-profile #additional-academic-records .academic-dsc-record-summary[hidden] { display: none !important; }
+html[data-theme] .academic-page #academic-profile #additional-academic-records .academic-dsc-record-action {
   display: inline-flex;
   align-items: center;
   gap: 16px;
   color: #c5cbd3;
   font-size: .75rem;
   font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
 }
-html[data-theme] .academic-page #academic-profile #academic-honors .academic-dsc-record-arrow {
+html[data-theme] .academic-page #academic-profile #additional-academic-records .academic-dsc-record-action > span:last-child { font-size: 1.125rem; }
+html[data-theme] .academic-page #academic-profile #additional-academic-records .academic-dsc-record-arrow {
   display: grid;
   place-items: center;
   flex: 0 0 40px;
@@ -398,10 +411,10 @@ html[data-theme] .academic-page #academic-profile #academic-honors .academic-dsc
   background: #ffffff04;
   color: #d8dde5;
 }
-html[data-theme] .academic-page #academic-profile #academic-honors .academic-dsc-record-arrow svg { width: 19px; height: 19px; }
-html[data-theme] .academic-page #academic-profile #academic-honors .academic-dsc-record-link:hover { border-color: #969ea9; box-shadow: inset 0 1px 0 #ffffff0d,0 10px 26px #0000001f; }
-html[data-theme] .academic-page #academic-profile #academic-honors .academic-dsc-record-link:hover .academic-dsc-record-arrow { border-color: #9ca5b2; background: #ffffff08; }
-html[data-theme] .academic-page #academic-profile #academic-honors .academic-dsc-record-link:focus-visible { outline: 2px solid #c5ceda; outline-offset: 4px; }
+html[data-theme] .academic-page #academic-profile #additional-academic-records .academic-dsc-record-arrow svg { width: 19px; height: 19px; }
+html[data-theme] .academic-page #academic-profile #additional-academic-records .academic-dsc-record-link:hover { border-color: #969ea9; box-shadow: inset 0 1px 0 #ffffff0d,0 10px 26px #0000001f; }
+html[data-theme] .academic-page #academic-profile #additional-academic-records .academic-dsc-record-link:hover .academic-dsc-record-arrow { border-color: #9ca5b2; background: #ffffff08; }
+html[data-theme] .academic-page #academic-profile #additional-academic-records .academic-dsc-record-link:focus-visible { outline: 2px solid #c5ceda; outline-offset: 4px; }
 @media (max-width: 640px) {
   html[data-theme] .academic-page #academic-profile {
     --academic-section-gap: 56px;
@@ -410,22 +423,22 @@ html[data-theme] .academic-page #academic-profile #academic-honors .academic-dsc
   }
   html[data-theme] .academic-page #academic-profile .academic-pair-grid { row-gap: 24px; }
   html[data-theme] .academic-page #academic-profile .academic-section-heading { gap: 12px; }
-  html[data-theme] .academic-page #academic-profile #academic-honors .academic-dsc-record-link { margin-top: calc(var(--academic-record-gap) + 12px); gap: 14px; padding: 22px 20px; }
-  html[data-theme] .academic-page #academic-profile #academic-honors .academic-dsc-record-action-label { display: none; }
-  html[data-theme] .academic-page #academic-profile #academic-honors .academic-dsc-record-copy h4 { font-size: 1rem; }
+  html[data-theme] .academic-page #academic-profile #additional-academic-records .academic-dsc-record-link { margin-top: 0; gap: 14px; padding: 22px 20px; }
+  html[data-theme] .academic-page #academic-profile #additional-academic-records .academic-dsc-record-action-label { display: none; }
+  html[data-theme] .academic-page #academic-profile #additional-academic-records .academic-dsc-record-copy h4 { font-size: 1rem; }
 }
 @media (prefers-reduced-motion: reduce) {
-  html[data-theme] .academic-page #academic-profile #academic-honors .academic-dsc-record-link { transition: none; }
+  html[data-theme] .academic-page #academic-profile #additional-academic-records .academic-dsc-record-link { transition: none; }
 }
 @media (forced-colors: active), print {
   html[data-theme] .academic-page #academic-profile .academic-section-heading > .academic-section-plaque,
-  html[data-theme] .academic-page #academic-profile #academic-honors .academic-dsc-record-link,
-  html[data-theme] .academic-page #academic-profile #academic-honors .academic-dsc-record-arrow { background: Canvas; border-color: CanvasText; box-shadow: none; color: CanvasText; }
+  html[data-theme] .academic-page #academic-profile #additional-academic-records .academic-dsc-record-link,
+  html[data-theme] .academic-page #academic-profile #additional-academic-records .academic-dsc-record-arrow { background: Canvas; border-color: CanvasText; box-shadow: none; color: CanvasText; }
   html[data-theme] .academic-page #academic-profile .academic-section-icon,
-  html[data-theme] .academic-page #academic-profile #academic-honors :is(.academic-dsc-record-copy h4,.academic-dsc-record-term,.academic-dsc-record-action) { color: CanvasText; }
+  html[data-theme] .academic-page #academic-profile #additional-academic-records :is(.academic-dsc-record-copy h4,.academic-dsc-record-term,.academic-dsc-record-action) { color: CanvasText; }
   html[data-theme] .academic-page #academic-profile .academic-section-heading::after { background: CanvasText; }
-  html[data-theme] .academic-page #academic-profile #academic-honors .academic-dsc-record-link::before,
-  html[data-theme] .academic-page #academic-profile #academic-honors .academic-dsc-record-link::after { display: none; }
+  html[data-theme] .academic-page #academic-profile #additional-academic-records .academic-dsc-record-link::before,
+  html[data-theme] .academic-page #academic-profile #additional-academic-records .academic-dsc-record-link::after { display: none; }
 }
   </style>
 </head>
@@ -724,6 +737,12 @@ html[data-theme] .academic-page #academic-profile #academic-honors .academic-dsc
               </ul>
             </section>
           </div>
+        </li>
+      </ol>
+      <section class="academic-additional-records" id="additional-academic-records" aria-labelledby="additional-records-title">
+        <header class="academic-section-heading">
+          <h4 class="academic-section-plaque" id="additional-records-title">Additional Records</h4>
+        </header>
           <a class="academic-related-record academic-dsc-record-link" href="dsc-academic-record.html" aria-labelledby="academic-dsc-record-title" aria-describedby="academic-dsc-record-term">
             <div class="academic-dsc-record-copy">
               <h4 id="academic-dsc-record-title">Daytona State College</h4>
@@ -732,8 +751,7 @@ html[data-theme] .academic-page #academic-profile #academic-honors .academic-dsc
             </div>
             <span class="academic-dsc-record-action" aria-hidden="true"><span class="academic-dsc-record-action-label">View record</span><span class="academic-dsc-record-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></span>
           </a>
-        </li>
-      </ol>
+      </section>
     </section>
   </main>
 
