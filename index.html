@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&amp;family=Manrope:wght@700;800&amp;family=Newsreader:ital,wght@1,500&amp;display=swap">
   <link rel="stylesheet" href="styles.css?v=a9619f917d">
   <script src="project-smoke.js?v=268f0fe366" defer></script>
-  <script src="achievement-carousel.js?v=1b323cfb86" defer></script>
+  <script src="achievement-carousel.js?v=540e8fc181" defer></script>
   <style id="main-page-refinement-style">
 /* Main page only. Preserve the project cards' original layout and dimensions. */
 html[data-theme] .portfolio-page {
@@ -652,7 +652,7 @@ html[data-theme] .portfolio-page .portfolio-highlights .dsc-sequence-status {
     --dsc-card-height: 264px;
   }
   html[data-theme] .portfolio-page .portfolio-highlights .portfolio-gallery .dsc-sequence-card {
-    grid-template-columns: minmax(0,1fr) minmax(0,1.1fr);
+    grid-template-columns: minmax(220px,1fr) minmax(0,1fr);
     grid-template-areas: "school school" "title title" "result context" "meta meta";
     grid-template-rows: auto auto minmax(0,1fr) auto;
     gap: 10px 20px;
@@ -664,9 +664,8 @@ html[data-theme] .portfolio-page .portfolio-highlights .dsc-sequence-status {
   html[data-theme] .portfolio-page .portfolio-highlights .portfolio-gallery .dsc-card-school-code { color: #c0c9d5; font-size: .75rem; line-height: 1.4; }
   html[data-theme] .portfolio-page .portfolio-highlights .portfolio-gallery .profile-milestone-title h3 { font-size: clamp(1.5rem,2.25vw,1.6875rem); }
   html[data-theme] .portfolio-page .portfolio-highlights .portfolio-gallery .dsc-card-badge { width: 36px; height: 36px; min-width: 36px; min-height: 36px; }
-  html[data-theme] .portfolio-page .portfolio-highlights .portfolio-gallery .gallery-result { gap: 4px; padding-right: 14px; border-right: 1px solid #c3a56c2e; }
-  html[data-theme] .portfolio-page .portfolio-highlights .portfolio-gallery .gallery-result-label { color: #c1c9d5; font-size: .75rem; line-height: 1.4; letter-spacing: .035em; }
-  html[data-theme] .portfolio-page .portfolio-highlights .portfolio-gallery .gallery-result > .profile-milestone-score { font-size: 3rem; }
+  html[data-theme] .portfolio-page .portfolio-highlights .portfolio-gallery .gallery-result { justify-content: center; padding-right: 16px; border-right: 1px solid #c3a56c2e; }
+  html[data-theme] .portfolio-page .portfolio-highlights .portfolio-gallery .gallery-result > .profile-milestone-score { align-self: flex-start; justify-content: flex-start; font-size: 3rem; }
   html[data-theme] .portfolio-page .portfolio-highlights .portfolio-gallery .profile-milestone-context { gap: 6px; font-size: .875rem; font-weight: 400; line-height: 1.45; }
   html[data-theme] .portfolio-page .portfolio-highlights .portfolio-gallery .gallery-standing-title { color: #d5dbe4; font-weight: 400; }
   html[data-theme] .portfolio-page .portfolio-highlights .portfolio-gallery .gallery-standing-scope { color: #bcc6d3; font-size: .84375rem; font-weight: 400; line-height: 1.45; }
@@ -690,14 +689,16 @@ html[data-theme] .portfolio-page .portfolio-highlights .dsc-sequence-status {
     text-shadow: none;
   }
   html[data-theme] .portfolio-page .portfolio-highlights .portfolio-gallery .profile-course-meta { font-size: .8125rem; line-height: 1.4; padding-top: 9px; }
+  html[data-theme] .portfolio-page .portfolio-highlights .portfolio-gallery .profile-course-meta > span:first-child { min-width: 0; overflow-wrap: break-word; }
   html[data-theme] .portfolio-page .portfolio-highlights .portfolio-gallery .dsc-sequence-viewport[data-compact="true"] .dsc-sequence-card {
+    grid-template-columns: minmax(0,1fr) minmax(0,1fr);
     grid-template-areas: "school school" "title title" "result result" "context context" "meta meta";
     grid-template-rows: auto auto minmax(0,1fr) auto auto;
     gap: 9px 14px;
     padding: 18px;
   }
   html[data-theme] .portfolio-page .portfolio-highlights .portfolio-gallery .dsc-sequence-viewport[data-compact="true"] .gallery-result { padding: 0 0 10px; border-right: 0; border-bottom: 1px solid #c3a56c2e; }
-  html[data-theme] .portfolio-page .portfolio-highlights .portfolio-gallery .dsc-sequence-viewport[data-compact="true"] .gallery-result > .profile-milestone-score { font-size: 2.625rem; }
+  html[data-theme] .portfolio-page .portfolio-highlights .portfolio-gallery .dsc-sequence-viewport[data-compact="true"] .gallery-result > .profile-milestone-score { align-self: flex-start; justify-content: flex-start; font-size: 2.625rem; }
 }
 @media (forced-colors: active), print {
   html[data-theme] .portfolio-page .portfolio-highlights .portfolio-gallery .gallery-rank-scope { color: CanvasText; background: none; -webkit-text-fill-color: currentColor; font-weight: 700; }
@@ -884,23 +885,23 @@ html[data-theme] .portfolio-page .academic-profile-cta:focus-visible {
           <a class="dsc-sequence-card profile-milestone-course profile-record-distinction" id="gallery-calculus-i" href="calculus-i.html" draggable="false" aria-label="Calculus I: 108.19 out of 100, highest overall grade across all MA 241 sections taught by Dr. Wells. View record." data-selection-label="Calculus I · MA 241">
             <header class="dsc-card-school"><div><strong>Course</strong></div><span class="dsc-card-school-code">MA 241</span></header>
             <div class="profile-milestone-title"><div><h3>Calculus I</h3></div><span class="dsc-card-badge profile-course-rank-square" aria-label="Rank number one"><span aria-hidden="true">1</span></span></div>
-            <div class="gallery-result"><p class="gallery-result-label">Final course grade</p><p class="profile-milestone-score" data-final-score="108.19"><strong>108.19</strong><span>/ 100</span></p></div>
+            <div class="gallery-result"><p class="profile-milestone-score" data-final-score="108.19"><strong>108.19</strong><span>/ 100</span></p></div>
             <p class="profile-milestone-context"><span class="gallery-standing-title">Highest overall course grade</span><span class="gallery-standing-scope"><strong class="gallery-rank-scope">All MA 241 sections</strong><span class="gallery-rank-qualifier">taught by Dr. Wells</span></span></p>
-            <p class="profile-course-meta"><span>Embry-Riddle</span><span>Spring 2026</span><span class="gallery-open-mark" aria-hidden="true">↗</span></p>
+            <p class="profile-course-meta"><span>Embry-Riddle Aeronautical University</span><span>Spring 2026</span><span class="gallery-open-mark" aria-hidden="true">↗</span></p>
           </a>
           <a class="dsc-sequence-card profile-milestone-course profile-record-distinction is-selected" id="gallery-calculus-iii" href="calculus-iii.html" draggable="false" aria-label="Calculus III: 101.03 out of 100, highest overall grade across all MATH 243 sections taught by Dr. Wells. View record." aria-current="true" data-selection-label="Calculus III · MATH 243">
             <header class="dsc-card-school"><div><strong>Course</strong></div><span class="dsc-card-school-code">MATH 243</span></header>
             <div class="profile-milestone-title"><div><h3>Calculus III</h3></div><span class="dsc-card-badge profile-course-rank-square" aria-label="Rank number one"><span aria-hidden="true">1</span></span></div>
-            <div class="gallery-result"><p class="gallery-result-label">Final course grade</p><p class="profile-milestone-score" data-final-score="101.03"><strong>101.03</strong><span>/ 100</span></p></div>
+            <div class="gallery-result"><p class="profile-milestone-score" data-final-score="101.03"><strong>101.03</strong><span>/ 100</span></p></div>
             <p class="profile-milestone-context"><span class="gallery-standing-title">Highest overall course grade</span><span class="gallery-standing-scope"><strong class="gallery-rank-scope">All MATH 243 sections</strong><span class="gallery-rank-qualifier">taught by Dr. Wells</span></span></p>
-            <p class="profile-course-meta"><span>Embry-Riddle</span><span>Fall 2026</span><span class="gallery-open-mark" aria-hidden="true">↗</span></p>
+            <p class="profile-course-meta"><span>Embry-Riddle Aeronautical University</span><span>Fall 2026</span><span class="gallery-open-mark" aria-hidden="true">↗</span></p>
           </a>
           <a class="dsc-sequence-card profile-milestone-course profile-record-distinction" id="gallery-catia" href="catia-v5.html" draggable="false" aria-label="CATIA V5 EGR 120: 198 out of 200, highest final project score across all EGR 120 sections taught by the instructor. View project." data-selection-label="CATIA V5 · EGR 120">
             <header class="dsc-card-school"><div><strong>Project</strong></div><span class="dsc-card-school-code">EGR 120</span></header>
             <div class="profile-milestone-title"><div><h3>CATIA V5</h3></div><span class="dsc-card-badge profile-project-rank-square" aria-label="Rank number one"><span aria-hidden="true">1</span></span></div>
-            <div class="gallery-result"><p class="gallery-result-label">Final project score</p><p class="profile-milestone-score" data-final-score="198"><strong>198</strong><span>/ 200</span></p></div>
+            <div class="gallery-result"><p class="profile-milestone-score" data-final-score="198"><strong>198</strong><span>/ 200</span></p></div>
             <p class="profile-milestone-context"><span class="gallery-standing-title">Highest final project score</span><span class="gallery-standing-scope"><strong class="gallery-rank-scope">All EGR 120 sections</strong><span class="gallery-rank-qualifier">taught by the instructor</span></span></p>
-            <p class="profile-course-meta"><span>Embry-Riddle</span><span>Individual project</span><span class="gallery-open-mark" aria-hidden="true">↗</span></p>
+            <p class="profile-course-meta"><span>Embry-Riddle Aeronautical University</span><span>Individual project</span><span class="gallery-open-mark" aria-hidden="true">↗</span></p>
           </a>
         </div>
         <div class="dsc-sequence-choices" aria-label="Select a highlight" hidden>

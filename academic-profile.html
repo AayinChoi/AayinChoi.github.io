@@ -7,7 +7,7 @@
   <title>Academic Profile | Aayin Choi</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <script src="theme.js?v=cf769fe38f"></script>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@1,500&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@700&amp;family=Newsreader:ital,wght@1,500&amp;display=swap">
   <link rel="stylesheet" href="styles.css?v=a9619f917d">
   <script src="project-smoke.js?v=268f0fe366" defer></script>
   <script src="project-identity.js?v=2e7c65ca24" defer></script>
@@ -122,7 +122,7 @@ html[data-theme] .academic-page #academic-profile #academic-honors .academic-hon
 html[data-theme] .academic-page #academic-profile #academic-honors .academic-honors-directory > .academic-honors-row {
   display: grid;
   grid-template-columns: 144px minmax(0,1fr);
-  align-items: start;
+  align-items: center;
   gap: 24px;
   min-width: 0;
   min-height: 0;
@@ -247,35 +247,35 @@ html[data-theme] .academic-page #academic-profile #course-achievements :is(#calc
   }
 }
 
-/* Framed category labels give the three recognition collections a clear hierarchy. */
+/* Unboxed engineering labels stay vertically centered on their expanding record trays. */
 html[data-theme] .academic-page #academic-profile #academic-honors .academic-honors-label {
   --honor-label-accent: #b9c7d8;
-  position: relative;
-  display: flex;
-  align-items: center;
-  min-height: 64px;
+  display: block;
+  align-self: center;
+  min-height: 0;
   margin: 0;
-  padding: 12px 14px;
-  border: 1px solid color-mix(in srgb,var(--honor-label-accent) 40%,#333945);
-  border-radius: 5px;
-  background: linear-gradient(135deg,#242630,#151820);
-  box-shadow: inset 0 1px 0 #ffffff09;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
   color: #d3dce7;
-  font: italic 500 1.375rem/1.12 "Newsreader",Georgia,serif;
-  letter-spacing: -.02em;
-  text-wrap: balance;
+  font: normal 700 1.375rem/1.15 "Chakra Petch","Arial Narrow",sans-serif;
+  letter-spacing: .01em;
 }
-html[data-theme] .academic-page #academic-profile #academic-honors .academic-honors-label::before {
-  content: "";
-  position: absolute;
-  top: 12px;
-  bottom: 12px;
-  left: -1px;
-  width: 3px;
-  background: linear-gradient(180deg,color-mix(in srgb,var(--honor-label-accent) 25%,transparent),var(--honor-label-accent),color-mix(in srgb,var(--honor-label-accent) 25%,transparent));
-}
+html[data-theme] .academic-page #academic-profile #academic-honors .academic-honors-label > span { display: inline-block; max-width: 100%; text-wrap: balance; }
+html[data-theme] .academic-page #academic-profile #academic-honors .academic-honors-label::before,
+html[data-theme] .academic-page #academic-profile #academic-honors .academic-honors-label::after { display: none; content: none; }
 html[data-theme] .academic-page #academic-profile #academic-honors #deans-list-record .academic-honors-label { --honor-label-accent: #d8bd82; color: #e5cfa3; }
 html[data-theme] .academic-page #academic-profile #academic-honors #honor-societies-record .academic-honors-label { --honor-label-accent: #c6aec3; color: #d9c8d8; }
+@media screen and (forced-colors: none) {
+  html[data-theme] .academic-page #academic-profile #academic-honors .academic-honors-label > span {
+    background: linear-gradient(125deg,color-mix(in srgb,var(--honor-label-accent) 86%,#f2eee7),#eee9e0 43%,color-mix(in srgb,var(--honor-label-accent) 80%,#bebfc9));
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+}
 
 /* Keep the reference's horizontal membership plaque and its complete inscription. */
 html[data-theme] .academic-page #academic-profile #academic-honors .academic-honor-memberships {
@@ -666,7 +666,7 @@ html[data-theme] .academic-page #academic-profile #academic-honors .academic-dsc
               </defs></svg>
               <ul class="academic-honors-directory" aria-label="Embry-Riddle honors and memberships" role="list">
                 <li id="deans-list-record" class="academic-honors-row">
-                  <h5 class="academic-honors-label">Dean’s List</h5>
+                  <h5 class="academic-honors-label"><span>Dean’s List</span></h5>
                   <div class="academic-honors-tray">
                     <ul class="academic-honor-entries academic-honor-terms" aria-label="Dean’s List terms" role="list">
                       <li class="academic-honor-term" aria-label="Dean’s List, Spring 2026"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="#honors-laurel-mark"></use></svg><time datetime="2026"><span>Spring</span><strong>2026</strong></time></li>
@@ -675,7 +675,7 @@ html[data-theme] .academic-page #academic-profile #academic-honors .academic-dsc
                   </div>
                 </li>
                 <li id="honor-societies-record" class="academic-honors-row">
-                  <h5 class="academic-honors-label">Honor Societies</h5>
+                  <h5 class="academic-honors-label"><span>Honor Societies</span></h5>
                   <div class="academic-honors-tray">
                     <ul class="academic-honor-entries academic-honor-memberships" aria-label="Honor society memberships" role="list">
                       <li class="academic-honor-membership">
@@ -686,7 +686,7 @@ html[data-theme] .academic-page #academic-profile #academic-honors .academic-dsc
                   </div>
                 </li>
                 <li id="scholarships-record" class="academic-honors-row">
-                  <h5 class="academic-honors-label">Scholarships</h5>
+                  <h5 class="academic-honors-label"><span>Scholarships</span></h5>
                   <div class="academic-honors-tray">
                     <ul class="academic-honor-entries academic-honor-scholarships" aria-label="Scholarship records" role="list">
                       <li class="academic-honor-scholarship" aria-label="Donor Scholarship recipient, 2026–2027"><strong>Donor Scholarship</strong><time>2026–2027</time></li>
