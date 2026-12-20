@@ -81,16 +81,22 @@
     if (!bounds.width || !bounds.height) return;
     const masks = [];
     card.querySelectorAll('.profile-milestone-title h3,.profile-milestone-score,.profile-milestone-context,.profile-course-meta').forEach(element => {
-      const range = document.createRange();
-      range.selectNodeContents(element);
-      Array.from(range.getClientRects()).forEach(rect => {
-        if (rect.width > 0 && rect.height > 0) masks.push({
-          left: (rect.left - bounds.left) / bounds.width * courseWidth - 3,
-          right: (rect.right - bounds.left) / bounds.width * courseWidth + 3,
-          top: (rect.top - bounds.top) / bounds.height * courseHeight - 3,
-          bottom: (rect.bottom - bounds.top) / bounds.height * courseHeight + 3
+      // Block-level qualifiers must not clear an entire paragraph-width strip.
+      const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+      let node;
+      while ((node = walker.nextNode())) {
+        if (!node.textContent.trim()) continue;
+        const range = document.createRange();
+        range.selectNodeContents(node);
+        Array.from(range.getClientRects()).forEach(rect => {
+          if (rect.width > 0 && rect.height > 0) masks.push({
+            left: (rect.left - bounds.left) / bounds.width * courseWidth - 3,
+            right: (rect.right - bounds.left) / bounds.width * courseWidth + 3,
+            top: (rect.top - bounds.top) / bounds.height * courseHeight - 3,
+            bottom: (rect.bottom - bounds.top) / bounds.height * courseHeight + 3
+          });
         });
-      });
+      }
     });
     const ranked = card.classList.contains('profile-record-distinction');
     const restrainedRecord = ['dsc-sequence-i', 'dsc-sequence-iii'].includes(card.id);
