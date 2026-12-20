@@ -360,7 +360,7 @@ html[data-theme] .academic-page #academic-profile #additional-academic-records >
   --section-accent: #a5bbcd;
 }
 
-/* The DSC route borrows the record page's folded metal geometry in a distinct steel-blue surface. */
+/* Match the main Academic Profile route: deep graphite with sky-blue accents in place of gold. */
 html[data-theme] .academic-page #academic-profile #additional-academic-records .academic-dsc-record-link {
   position: relative;
   isolation: isolate;
@@ -372,11 +372,11 @@ html[data-theme] .academic-page #academic-profile #additional-academic-records .
   min-height: 122px;
   margin-top: 0;
   padding: 26px 30px;
-  border: 1px solid #637f92;
+  border: 1px solid rgba(153,180,202,.42);
   border-radius: 12px;
-  background: radial-gradient(ellipse at 92% 15%,#7facc021,transparent 64%),linear-gradient(118deg,#192e3d,#142432 62%,#223a4b);
-  box-shadow: inset 0 1px 0 #c2deef14,0 10px 28px #0000001f;
-  color: #d4e0e8;
+  background: radial-gradient(ellipse at 100% 0, rgba(127,142,185,0.09), transparent 64%), linear-gradient(125deg,#0b0c10,#151722);
+  box-shadow: 0 16px 44px rgba(0,0,0,0.12);
+  color: #eeede7;
   text-decoration: none;
   transition: border-color .18s,box-shadow .18s;
 }
@@ -384,9 +384,10 @@ html[data-theme] .academic-page #academic-profile #additional-academic-records .
   content: "";
   display: block;
   position: absolute;
-  inset: 5px;
-  border: 1px solid #b0ccde1c;
-  border-radius: 7px;
+  z-index: 1;
+  inset: 0 auto 0 0;
+  width: 3px;
+  background: linear-gradient(180deg,rgba(184,217,238,.16),#b8d9ee 50%,rgba(184,217,238,.16));
   pointer-events: none;
 }
 html[data-theme] .academic-page #academic-profile #additional-academic-records .academic-dsc-record-link::after { display: none; }
@@ -407,15 +408,16 @@ html[data-theme] .academic-page #academic-profile #additional-academic-records .
 html[data-theme] .academic-page #academic-profile #additional-academic-records .academic-dsc-record-copy { min-width: 0; }
 html[data-theme] .academic-page #academic-profile #additional-academic-records .academic-dsc-record-copy h4 {
   margin: 0;
-  color: #dfedf5;
+  color: #eeede7;
   font-size: clamp(1.25rem,2vw,1.5rem);
   font-weight: 650;
   line-height: 1.3;
   letter-spacing: -.025em;
 }
+html[data-theme] .academic-page #academic-profile #additional-academic-records .academic-dsc-record-title-accent { color: #b8d9ee; }
 html[data-theme] .academic-page #academic-profile #additional-academic-records .academic-dsc-record-term {
   margin: 8px 0 0;
-  color: #bacddc;
+  color: #bdc3d0;
   font-size: .875rem;
   font-weight: 400;
   line-height: 1.45;
@@ -427,7 +429,7 @@ html[data-theme] .academic-page #academic-profile #additional-academic-records .
   display: inline-flex;
   align-items: center;
   gap: 14px;
-  color: #d5e4ee;
+  color: #b8d9ee;
   font-size: .8125rem;
   font-weight: 600;
   line-height: 1.4;
@@ -440,15 +442,15 @@ html[data-theme] .academic-page #academic-profile #additional-academic-records .
   flex: 0 0 44px;
   width: 44px;
   height: 44px;
-  border: 1px solid #8caabd;
+  border: 1px solid rgba(184,217,238,.5);
   border-radius: 8px;
-  background: #aacfe014;
-  color: #e3eff6;
+  background: linear-gradient(140deg,rgba(184,217,238,.14),rgba(184,217,238,.035));
+  color: #b8d9ee;
 }
 html[data-theme] .academic-page #academic-profile #additional-academic-records .academic-dsc-record-arrow svg { width: 20px; height: 20px; }
-html[data-theme] .academic-page #academic-profile #additional-academic-records .academic-dsc-record-link:hover { border-color: #a5c3d7; box-shadow: inset 0 1px 0 #d6e8f51c,0 12px 30px #0000002b; }
-html[data-theme] .academic-page #academic-profile #additional-academic-records .academic-dsc-record-link:hover .academic-dsc-record-arrow { border-color: #c7dfed; background: #b3d7ec21; }
-html[data-theme] .academic-page #academic-profile #additional-academic-records .academic-dsc-record-link:focus-visible { outline: 2px solid #b9d9ed; outline-offset: 4px; }
+html[data-theme] .academic-page #academic-profile #additional-academic-records .academic-dsc-record-link:hover { border-color: rgba(184,217,238,.8); box-shadow: 0 20px 52px rgba(0,0,0,0.2); }
+html[data-theme] .academic-page #academic-profile #additional-academic-records .academic-dsc-record-link:hover .academic-dsc-record-arrow { border-color: rgba(184,217,238,.8); background: rgba(184,217,238,.16); }
+html[data-theme] .academic-page #academic-profile #additional-academic-records .academic-dsc-record-link:focus-visible { outline: 2px solid #b8d9ee; outline-offset: 4px; }
 @media (max-width: 640px) {
   html[data-theme] .academic-page #academic-profile {
     --academic-section-gap: 56px;
@@ -469,7 +471,7 @@ html[data-theme] .academic-page #academic-profile #additional-academic-records .
   html[data-theme] .academic-page #academic-profile #additional-academic-records .academic-dsc-record-link,
   html[data-theme] .academic-page #academic-profile #additional-academic-records .academic-dsc-record-arrow { background: Canvas; border-color: CanvasText; box-shadow: none; color: CanvasText; }
   html[data-theme] .academic-page #academic-profile .academic-section-icon,
-  html[data-theme] .academic-page #academic-profile #additional-academic-records :is(.academic-dsc-record-copy h4,.academic-dsc-record-term,.academic-dsc-record-action) { color: CanvasText; }
+  html[data-theme] .academic-page #academic-profile #additional-academic-records :is(.academic-dsc-record-copy h4,.academic-dsc-record-title-accent,.academic-dsc-record-term,.academic-dsc-record-action) { color: CanvasText; }
   html[data-theme] .academic-page #academic-profile #additional-academic-records .dsc-surface-art { display: none; }
   html[data-theme] .academic-page #academic-profile .academic-section-heading::after { background: CanvasText; }
   html[data-theme] .academic-page #academic-profile #additional-academic-records .academic-dsc-record-link::before,
@@ -781,7 +783,7 @@ html[data-theme] .academic-page #academic-profile #additional-academic-records .
           <a class="academic-related-record academic-dsc-record-link" href="dsc-academic-record.html" aria-labelledby="academic-dsc-record-title" aria-describedby="academic-dsc-record-term">
             <span class="dsc-surface-art" aria-hidden="true"><i class="layer-a"></i><i class="layer-b"></i><i class="layer-c"></i></span>
             <div class="academic-dsc-record-copy">
-              <h4 id="academic-dsc-record-title">Daytona State College</h4>
+              <h4 id="academic-dsc-record-title">Daytona State <span class="academic-dsc-record-title-accent">College</span></h4>
               <p class="academic-dsc-record-term" id="academic-dsc-record-term">Summer 2026 · Transient study</p>
               <p class="academic-dsc-record-summary" id="academic-dsc-record-context" hidden>Transient summer coursework supporting my studies at Embry-Riddle.</p>
             </div>
