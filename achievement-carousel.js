@@ -146,9 +146,10 @@
       const width = viewport.clientWidth;
       if (!width) return;
       const galleryCards = section.classList.contains('portfolio-gallery') || section.dataset.cardSize === 'gallery';
-      const cardWidth = width >= 1000 ? Math.min(560, Math.max(480, width * 0.43)) : Math.min(560, width * 0.88);
-      const compactLayout = cardWidth < 440;
-      const cardHeight = compactLayout ? '350px' : galleryCards ? '280px' : '316px';
+      const portfolioGallery = section.classList.contains('portfolio-gallery');
+      const cardWidth = portfolioGallery ? Math.min(460, width * 0.88) : width >= 1000 ? Math.min(560, Math.max(480, width * 0.43)) : Math.min(560, width * 0.88);
+      const compactLayout = cardWidth < (portfolioGallery ? 400 : 440);
+      const cardHeight = portfolioGallery ? (compactLayout ? '320px' : '248px') : compactLayout ? '350px' : galleryCards ? '280px' : '316px';
       viewport.style.setProperty('--dsc-card-width', cardWidth + 'px');
       viewport.style.setProperty('--dsc-card-gutter', (width - cardWidth) / 2 + 'px');
       viewport.style.setProperty('--dsc-card-height', cardHeight);

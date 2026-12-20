@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&amp;family=Manrope:wght@700;800&amp;family=Newsreader:ital,wght@1,500&amp;display=swap">
   <link rel="stylesheet" href="styles.css?v=a9619f917d">
   <script src="project-smoke.js?v=268f0fe366" defer></script>
-  <script src="achievement-carousel.js?v=e257e6888e" defer></script>
+  <script src="achievement-carousel.js?v=6c1052f406" defer></script>
   <style id="main-page-refinement-style">
 /* Main page only. Preserve the project cards' original layout and dimensions. */
 html[data-theme] .portfolio-page {
@@ -643,6 +643,41 @@ html[data-theme] .portfolio-page .portfolio-highlights .dsc-sequence-status {
   clip-path: inset(50%);
   white-space: nowrap;
   border: 0;
+}
+
+/* Keep the existing exhibit face and controls; use the empty side of the result row. */
+@media screen and (forced-colors: none) {
+  html[data-theme] .portfolio-page .portfolio-highlights .dsc-sequence-viewport {
+    --dsc-card-width: min(460px,88vw);
+    --dsc-card-height: 248px;
+  }
+  html[data-theme] .portfolio-page .portfolio-highlights .portfolio-gallery .dsc-sequence-card {
+    grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+    grid-template-areas: "school school" "title title" "result context" "meta meta";
+    grid-template-rows: auto auto minmax(0,1fr) auto;
+    gap: 9px 20px;
+    height: var(--dsc-card-height);
+    padding: 16px 20px;
+  }
+  html[data-theme] .portfolio-page .portfolio-highlights .portfolio-gallery .dsc-card-school { padding-bottom: 6px; }
+  html[data-theme] .portfolio-page .portfolio-highlights .portfolio-gallery .dsc-card-school strong,
+  html[data-theme] .portfolio-page .portfolio-highlights .portfolio-gallery .dsc-card-school-code { color: #c0c9d5; font-size: .75rem; line-height: 1.4; }
+  html[data-theme] .portfolio-page .portfolio-highlights .portfolio-gallery .profile-milestone-title h3 { font-size: clamp(1.5rem,2.2vw,1.625rem); }
+  html[data-theme] .portfolio-page .portfolio-highlights .portfolio-gallery .dsc-card-badge { width: 34px; height: 34px; min-width: 34px; min-height: 34px; }
+  html[data-theme] .portfolio-page .portfolio-highlights .portfolio-gallery .gallery-result { gap: 3px; }
+  html[data-theme] .portfolio-page .portfolio-highlights .portfolio-gallery .gallery-result-label { color: #c1c9d5; font-size: .75rem; line-height: 1.4; letter-spacing: .035em; }
+  html[data-theme] .portfolio-page .portfolio-highlights .portfolio-gallery .gallery-result > .profile-milestone-score { font-size: 2.75rem; }
+  html[data-theme] .portfolio-page .portfolio-highlights .portfolio-gallery .profile-milestone-context { gap: 4px; font-size: .875rem; line-height: 1.45; }
+  html[data-theme] .portfolio-page .portfolio-highlights .portfolio-gallery .gallery-standing-title { color: #d5dbe4; font-weight: 550; }
+  html[data-theme] .portfolio-page .portfolio-highlights .portfolio-gallery .gallery-standing-scope { color: #bcc6d3; font-size: .8125rem; line-height: 1.45; }
+  html[data-theme] .portfolio-page .portfolio-highlights .portfolio-gallery .profile-course-meta { font-size: .8125rem; line-height: 1.4; padding-top: 8px; }
+  html[data-theme] .portfolio-page .portfolio-highlights .portfolio-gallery .dsc-sequence-viewport[data-compact="true"] .dsc-sequence-card {
+    grid-template-areas: "school school" "title title" "result result" "context context" "meta meta";
+    grid-template-rows: auto auto minmax(0,1fr) auto auto;
+    gap: 9px 14px;
+    padding: 16px 18px;
+  }
+  html[data-theme] .portfolio-page .portfolio-highlights .portfolio-gallery .dsc-sequence-viewport[data-compact="true"] .gallery-result > .profile-milestone-score { font-size: 2.5rem; }
 }
 
 /* Restore the historical gold accents on the existing Academic Profile link. */

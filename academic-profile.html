@@ -110,9 +110,141 @@ html[data-theme] .academic-page #academic-profile #course-achievements > #suppor
 /* Keep the contact strip available for restoration; the main page carries contact details. */
 html[data-theme] .academic-page .academic-contact-strip[hidden] { display: none !important; }
 
-/* Give all three honors covers the same modest extra lower inset. */
-html[data-theme] .academic-page #academic-profile #academic-honors :is(#deans-list-record,#scholarships-record,#honor-societies-record) {
-  padding-bottom: 22px;
+/* Compact, expandable recognition directory: four terms, three societies, four awards. */
+html[data-theme] .academic-page #academic-profile #academic-honors .academic-honors-symbols { position: absolute; overflow: hidden; pointer-events: none; }
+html[data-theme] .academic-page #academic-profile #academic-honors .academic-honors-directory {
+  display: grid;
+  gap: 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+html[data-theme] .academic-page #academic-profile #academic-honors .academic-honors-directory > .academic-honors-row {
+  display: grid;
+  grid-template-columns: 144px minmax(0,1fr);
+  align-items: start;
+  gap: 24px;
+  min-width: 0;
+  min-height: 0;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+html[data-theme] .academic-page #academic-profile #academic-honors .academic-honors-row::before,
+html[data-theme] .academic-page #academic-profile #academic-honors .academic-honors-row::after { display: none; }
+html[data-theme] .academic-page #academic-profile #academic-honors .academic-honors-label {
+  margin: 17px 0 0;
+  color: #c4ccd8;
+  font-size: 1.125rem;
+  font-weight: 650;
+  line-height: 1.3;
+  letter-spacing: -.015em;
+}
+html[data-theme] .academic-page #academic-profile #academic-honors #deans-list-record .academic-honors-label { color: #dfc48c; }
+html[data-theme] .academic-page #academic-profile #academic-honors #honor-societies-record .academic-honors-label { color: #d2c5d3; }
+html[data-theme] .academic-page #academic-profile #academic-honors .academic-honors-tray {
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid #454b56;
+  border-radius: 8px;
+  background: linear-gradient(135deg,#1b1d25,#13161c);
+}
+html[data-theme] .academic-page #academic-profile #academic-honors .academic-honor-entries {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  align-items: stretch;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+html[data-theme] .academic-page #academic-profile #academic-honors .academic-honor-memberships { grid-template-columns: repeat(3,minmax(0,1fr)); }
+html[data-theme] .academic-page #academic-profile #academic-honors .academic-honor-term {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+  min-height: 86px;
+  padding: 12px 14px;
+  border: 1px solid #8e7b56;
+  border-radius: 7px;
+  background: linear-gradient(125deg,transparent 0 70%,#dbbe7d0a 70% 85%,transparent 85%),linear-gradient(135deg,#1c1b1c,#0d0f14);
+  box-shadow: inset 0 1px 0 #f8e6bd12;
+}
+html[data-theme] .academic-page #academic-profile #academic-honors .academic-honor-term > svg { flex: 0 0 42px; width: 42px; height: 42px; color: #d8bd82; }
+html[data-theme] .academic-page #academic-profile #academic-honors .academic-honor-term > time { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+html[data-theme] .academic-page #academic-profile #academic-honors .academic-honor-term > time > span { color: #eee6d4; font-size: 1.3125rem; font-weight: 500; line-height: 1.3; }
+html[data-theme] .academic-page #academic-profile #academic-honors .academic-honor-term > time > strong { color: #ebce96; font: italic 500 1.5625rem/1.2 "Newsreader",Georgia,serif; }
+html[data-theme] .academic-page #academic-profile #academic-honors .academic-honor-membership {
+  display: grid;
+  grid-template-columns: 42px minmax(0,1fr);
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  min-height: 110px;
+  padding: 12px 14px;
+  border: 1px solid #7d727f;
+  border-radius: 7px;
+  background: linear-gradient(120deg,#ccb9c508,transparent 68%),linear-gradient(135deg,#1c1b23,#101218);
+  box-shadow: inset 0 1px 0 #e1cddd0d;
+}
+html[data-theme] .academic-page #academic-profile #academic-honors .academic-honor-member-emblem { display: grid; place-items: center; width: 42px; height: 48px; border: 1px solid #938496; border-radius: 3px 3px 13px 13px; color: #d8c6d7; background: linear-gradient(135deg,#403542,#23202c); box-shadow: inset 0 0 0 3px #24222c; }
+html[data-theme] .academic-page #academic-profile #academic-honors .academic-honor-member-emblem svg { width: 32px; height: 32px; }
+html[data-theme] .academic-page #academic-profile #academic-honors .academic-honor-member-copy { min-width: 0; }
+html[data-theme] .academic-page #academic-profile #academic-honors .academic-honor-member-copy > strong { display: block; color: #ccb9c5; font-size: 1.375rem; font-weight: 700; line-height: 1.2; letter-spacing: -.02em; }
+html[data-theme] .academic-page #academic-profile #academic-honors .academic-honor-member-copy > p { margin: 5px 0 0; color: #d0d5df; font-size: .875rem; line-height: 1.4; overflow-wrap: break-word; }
+html[data-theme] .academic-page #academic-profile #academic-honors .academic-honor-member-copy > .academic-honor-member-since { display: flex; align-items: baseline; flex-wrap: wrap; gap: 5px; margin-top: 8px; color: #bcc5d1; font-size: .8125rem; }
+html[data-theme] .academic-page #academic-profile #academic-honors .academic-honor-member-since > time { color: #d6c7d4; font: italic 500 1.3125rem/1.2 "Newsreader",Georgia,serif; }
+html[data-theme] .academic-page #academic-profile #academic-honors .academic-honor-scholarship {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  min-width: 0;
+  min-height: 78px;
+  padding: 12px;
+  border: 1px solid #526172;
+  border-radius: 5px;
+  background: linear-gradient(135deg,#1a1e26,#11151c);
+  box-shadow: inset 0 1px 0 #b8c8dd0a;
+}
+html[data-theme] .academic-page #academic-profile #academic-honors .academic-honor-scholarship > strong { color: #d7dfe9; font-size: 1.0625rem; font-weight: 550; line-height: 1.3; letter-spacing: -.01em; overflow-wrap: break-word; }
+html[data-theme] .academic-page #academic-profile #academic-honors .academic-honor-scholarship > time { color: #b8c9dc; font: italic 500 1.25rem/1.25 "Newsreader",Georgia,serif; }
+@media (max-width: 1000px) {
+  html[data-theme] .academic-page #academic-profile #academic-honors .academic-honor-entries { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  html[data-theme] .academic-page #academic-profile #academic-honors .academic-honor-memberships { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 760px) {
+  html[data-theme] .academic-page #academic-profile #academic-honors .academic-honors-directory > .academic-honors-row { grid-template-columns: minmax(0,1fr); gap: 14px; }
+  html[data-theme] .academic-page #academic-profile #academic-honors .academic-honors-label { margin-top: 0; }
+  html[data-theme] .academic-page #academic-profile #academic-honors .academic-honor-entries { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 600px) {
+  html[data-theme] .academic-page #academic-profile #academic-honors .academic-honor-memberships { grid-template-columns: minmax(0,1fr); }
+}
+@media (max-width: 420px) {
+  html[data-theme] .academic-page #academic-profile #academic-honors .academic-honor-entries { grid-template-columns: minmax(0,1fr); }
+}
+@media (forced-colors: active), print {
+  html[data-theme] .academic-page #academic-profile #academic-honors :is(.academic-honors-tray,.academic-honor-term,.academic-honor-membership,.academic-honor-scholarship,.academic-honor-member-emblem) { color: CanvasText; border-color: CanvasText; background: Canvas; box-shadow: none; }
+  html[data-theme] .academic-page #academic-profile #academic-honors :is(.academic-honors-label,.academic-honor-term > svg,.academic-honor-term > time > span,.academic-honor-term > time > strong,.academic-honor-member-copy > strong,.academic-honor-member-copy > p,.academic-honor-member-since > time,.academic-honor-scholarship > strong,.academic-honor-scholarship > time) { color: CanvasText; }
+}
+
+/* Limit first-place emphasis to the complete section scope, preserving the instructor qualifier. */
+html[data-theme] .academic-page #academic-profile #course-achievements :is(#calculus-record,#calculus-iii-record,#catia-record) .profile-milestone-context { font-weight: 400; }
+html[data-theme] .academic-page #academic-profile #course-achievements :is(#calculus-record,#calculus-iii-record,#catia-record) .profile-milestone-context > .academic-rank-scope { font-weight: 700; }
+@media screen and (forced-colors: none) {
+  html[data-theme] .academic-page #academic-profile #course-achievements :is(#calculus-record,#calculus-iii-record,#catia-record) .profile-milestone-context > .academic-rank-scope {
+    color: #efd5a0;
+    background: linear-gradient(172deg,#cdb178,#efd5a0 35%,#f7e4bc 50%,#d0b47c 82%,#ead09d);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
 }
 
 /* A plain charcoal route, spaced below the honors cards. */
@@ -287,7 +419,7 @@ html[data-theme] .academic-page #academic-profile #academic-honors .academic-dsc
             </div>
             <div class="profile-milestone-main">
               <p class="profile-milestone-score">198 <span>/ 200</span></p>
-              <p class="profile-milestone-context">Highest final project score across <strong>all EGR 120 sections taught by the instructor.</strong></p>
+              <p class="profile-milestone-context">Highest final project score across <strong class="academic-rank-scope">all EGR 120 sections</strong> taught by the instructor.</p>
             </div>
             <p class="profile-project-output profile-course-meta" style="padding-top: 8px;">
               <span>EGR 120</span>
@@ -345,7 +477,7 @@ html[data-theme] .academic-page #academic-profile #academic-honors .academic-dsc
             </div>
             <div class="profile-milestone-main">
               <p class="profile-milestone-score">108.19 <span>/ 100</span></p>
-              <p class="profile-milestone-context">Highest overall course grade across <strong>all MA 241 sections taught by the instructor.</strong></p>
+              <p class="profile-milestone-context">Highest overall course grade across <strong class="academic-rank-scope">all MA 241 sections</strong> taught by the instructor.</p>
             </div>
             <p class="profile-course-meta"><span>MA 241</span><span>4 credits</span></p>
           </a>
@@ -364,7 +496,7 @@ html[data-theme] .academic-page #academic-profile #academic-honors .academic-dsc
             </div>
             <div class="profile-milestone-main">
               <p class="profile-milestone-score">101.03 <span>/ 100</span></p>
-              <p class="profile-milestone-context">Highest overall course grade across <strong>all MATH 243 sections taught by the instructor.</strong></p>
+              <p class="profile-milestone-context">Highest overall course grade across <strong class="academic-rank-scope">all MATH 243 sections</strong> taught by the instructor.</p>
             </div>
             <p class="profile-course-meta"><span>MATH 243</span><span>4 credits</span></p>
           </a>
@@ -464,60 +596,37 @@ html[data-theme] .academic-page #academic-profile #academic-honors .academic-dsc
               <header class="recognition-institution-heading recognition-overview-heading academic-section-heading">
                 <h4 class="academic-section-plaque" id="recognition-erau-title"><svg class="academic-section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9L12 3Z"/></svg><span>Honors &amp; Recognition</span></h4>
               </header>
-              <ul class="profile-roadmap-list profile-record-library" aria-label="Embry-Riddle honors and memberships" role="list">
-                <li id="deans-list-record" class="profile-record profile-record-honor">
-                  <span class="profile-record-emblem" aria-hidden="true"><svg viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><path d="M23 41C11 37 7 23 15 9M25 41C37 37 41 23 33 9"/></g><g fill="currentColor"><g><path d="M14.4 13.5C10.2 11.6 10.7 6.7 16.1 4.5c2.2 4.3 1 7.9-1.7 9ZM11.6 19C6.1 18.6 4.1 14.7 4.7 11.5c5.6.1 7.6 3.5 6.9 7.5ZM11.5 21.5c-.4-4.8 3.3-8 8-8.4-.4 5.5-3.5 8.2-8 8.4ZM12 28c-5.2.5-8.4-2.6-9-6.3 5.2-1.3 8.9 1.8 9 6.3ZM15.2 31c-2-4.7.1-8.5 4.5-10.3 1.5 5.2-.7 8.9-4.5 10.3ZM19 37.5c-5.4 1.7-9.3-.4-10.9-4 5.3-2.1 9 0 10.9 4ZM21 39c-3.9-3.2-3.5-7.9-.2-11 3.3 4.2 3.7 7.9.2 11Z"/></g><g transform="translate(48 0) scale(-1 1)"><path d="M14.4 13.5C10.2 11.6 10.7 6.7 16.1 4.5c2.2 4.3 1 7.9-1.7 9ZM11.6 19C6.1 18.6 4.1 14.7 4.7 11.5c5.6.1 7.6 3.5 6.9 7.5ZM11.5 21.5c-.4-4.8 3.3-8 8-8.4-.4 5.5-3.5 8.2-8 8.4ZM12 28c-5.2.5-8.4-2.6-9-6.3 5.2-1.3 8.9 1.8 9 6.3ZM15.2 31c-2-4.7.1-8.5 4.5-10.3 1.5 5.2-.7 8.9-4.5 10.3ZM19 37.5c-5.4 1.7-9.3-.4-10.9-4 5.3-2.1 9 0 10.9 4ZM21 39c-3.9-3.2-3.5-7.9-.2-11 3.3 4.2 3.7 7.9.2 11Z"/></g></g></svg></span>
-                  <div class="profile-record-heading">
-                    <h5>ERAU</h5>
-                    <span class="profile-record-kind">College of Engineering</span>
-                  </div>
-                  <div class="profile-record-register">
-                    <ul class="profile-record-items profile-record-terms" aria-label="Dean’s List terms" role="list">
-                        <li class="profile-record-unit profile-record-term">
-                          <strong class="profile-record-entry-name">Dean’s List</strong>
-                          <p class="profile-record-term-date"><span class="profile-record-term-season">Spring</span><span class="profile-record-term-year">2026</span></p>
-                          <svg class="profile-record-award-laurel" focusable="false" viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><path d="M23 41C11 37 7 23 15 9M25 41C37 37 41 23 33 9"/></g><g fill="currentColor"><g><path d="M14.4 13.5C10.2 11.6 10.7 6.7 16.1 4.5c2.2 4.3 1 7.9-1.7 9ZM11.6 19C6.1 18.6 4.1 14.7 4.7 11.5c5.6.1 7.6 3.5 6.9 7.5ZM11.5 21.5c-.4-4.8 3.3-8 8-8.4-.4 5.5-3.5 8.2-8 8.4ZM12 28c-5.2.5-8.4-2.6-9-6.3 5.2-1.3 8.9 1.8 9 6.3ZM15.2 31c-2-4.7.1-8.5 4.5-10.3 1.5 5.2-.7 8.9-4.5 10.3ZM19 37.5c-5.4 1.7-9.3-.4-10.9-4 5.3-2.1 9 0 10.9 4ZM21 39c-3.9-3.2-3.5-7.9-.2-11 3.3 4.2 3.7 7.9.2 11Z"/></g><g transform="translate(48 0) scale(-1 1)"><path d="M14.4 13.5C10.2 11.6 10.7 6.7 16.1 4.5c2.2 4.3 1 7.9-1.7 9ZM11.6 19C6.1 18.6 4.1 14.7 4.7 11.5c5.6.1 7.6 3.5 6.9 7.5ZM11.5 21.5c-.4-4.8 3.3-8 8-8.4-.4 5.5-3.5 8.2-8 8.4ZM12 28c-5.2.5-8.4-2.6-9-6.3 5.2-1.3 8.9 1.8 9 6.3ZM15.2 31c-2-4.7.1-8.5 4.5-10.3 1.5 5.2-.7 8.9-4.5 10.3ZM19 37.5c-5.4 1.7-9.3-.4-10.9-4 5.3-2.1 9 0 10.9 4ZM21 39c-3.9-3.2-3.5-7.9-.2-11 3.3 4.2 3.7 7.9.2 11Z"/></g></g></svg>
-                        </li>
-                        <li class="profile-record-unit profile-record-term">
-                          <strong class="profile-record-entry-name">Dean’s List</strong>
-                          <p class="profile-record-term-date"><span class="profile-record-term-season">Fall</span><span class="profile-record-term-year">2026</span></p>
-                          <svg class="profile-record-award-laurel" focusable="false" viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><path d="M23 41C11 37 7 23 15 9M25 41C37 37 41 23 33 9"/></g><g fill="currentColor"><g><path d="M14.4 13.5C10.2 11.6 10.7 6.7 16.1 4.5c2.2 4.3 1 7.9-1.7 9ZM11.6 19C6.1 18.6 4.1 14.7 4.7 11.5c5.6.1 7.6 3.5 6.9 7.5ZM11.5 21.5c-.4-4.8 3.3-8 8-8.4-.4 5.5-3.5 8.2-8 8.4ZM12 28c-5.2.5-8.4-2.6-9-6.3 5.2-1.3 8.9 1.8 9 6.3ZM15.2 31c-2-4.7.1-8.5 4.5-10.3 1.5 5.2-.7 8.9-4.5 10.3ZM19 37.5c-5.4 1.7-9.3-.4-10.9-4 5.3-2.1 9 0 10.9 4ZM21 39c-3.9-3.2-3.5-7.9-.2-11 3.3 4.2 3.7 7.9.2 11Z"/></g><g transform="translate(48 0) scale(-1 1)"><path d="M14.4 13.5C10.2 11.6 10.7 6.7 16.1 4.5c2.2 4.3 1 7.9-1.7 9ZM11.6 19C6.1 18.6 4.1 14.7 4.7 11.5c5.6.1 7.6 3.5 6.9 7.5ZM11.5 21.5c-.4-4.8 3.3-8 8-8.4-.4 5.5-3.5 8.2-8 8.4ZM12 28c-5.2.5-8.4-2.6-9-6.3 5.2-1.3 8.9 1.8 9 6.3ZM15.2 31c-2-4.7.1-8.5 4.5-10.3 1.5 5.2-.7 8.9-4.5 10.3ZM19 37.5c-5.4 1.7-9.3-.4-10.9-4 5.3-2.1 9 0 10.9 4ZM21 39c-3.9-3.2-3.5-7.9-.2-11 3.3 4.2 3.7 7.9.2 11Z"/></g></g></svg>
-                        </li>
-                      </ul>
+              <svg class="academic-honors-symbols" width="0" height="0" aria-hidden="true" focusable="false"><defs>
+                <symbol id="honors-laurel-mark" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><path d="M23 41C11 37 7 23 15 9M25 41C37 37 41 23 33 9"/></g><g fill="currentColor"><path id="honors-laurel-half" d="M14.4 13.5C10.2 11.6 10.7 6.7 16.1 4.5c2.2 4.3 1 7.9-1.7 9ZM11.6 19C6.1 18.6 4.1 14.7 4.7 11.5c5.6.1 7.6 3.5 6.9 7.5ZM11.5 21.5c-.4-4.8 3.3-8 8-8.4-.4 5.5-3.5 8.2-8 8.4ZM12 28c-5.2.5-8.4-2.6-9-6.3 5.2-1.3 8.9 1.8 9 6.3ZM15.2 31c-2-4.7.1-8.5 4.5-10.3 1.5 5.2-.7 8.9-4.5 10.3ZM19 37.5c-5.4 1.7-9.3-.4-10.9-4 5.3-2.1 9 0 10.9 4ZM21 39c-3.9-3.2-3.5-7.9-.2-11 3.3 4.2 3.7 7.9.2 11Z"/><use href="#honors-laurel-half" transform="translate(48 0) scale(-1 1)"></use></g></symbol>
+                <symbol id="honors-book-torch-mark" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M24 29c-5-4-10-5-16-4v14c6-1 11 0 16 4 5-4 10-5 16-4V25c-6-1-11 0-16 4ZM24 29v14M13 30l6 2M29 32l6-2M21 20h6l-1 9h-4l-1-9ZM19 17h10M24 4c-1 5-6 6-4 10 1 2 6 3 8 0 2-4-3-5-4-10Z"/></g></symbol>
+              </defs></svg>
+              <ul class="academic-honors-directory" aria-label="Embry-Riddle honors and memberships" role="list">
+                <li id="deans-list-record" class="academic-honors-row">
+                  <h5 class="academic-honors-label">Dean’s List</h5>
+                  <div class="academic-honors-tray">
+                    <ul class="academic-honor-entries academic-honor-terms" aria-label="Dean’s List terms" role="list">
+                      <li class="academic-honor-term" aria-label="Dean’s List, Spring 2026"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="#honors-laurel-mark"></use></svg><time datetime="2026"><span>Spring</span><strong>2026</strong></time></li>
+                      <li class="academic-honor-term" aria-label="Dean’s List, Fall 2026"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="#honors-laurel-mark"></use></svg><time datetime="2026"><span>Fall</span><strong>2026</strong></time></li>
+                    </ul>
                   </div>
                 </li>
-                <li id="scholarships-record" class="profile-record profile-record-scholarship">
-                  <span class="profile-record-emblem" aria-hidden="true"><svg viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M24 17c-5-4-11-5-17-4v22c6-1 12 0 17 4 5-4 11-5 17-4V13c-6-1-12 0-17 4ZM24 17v22M12 21l7 2M12 27l7 2M29 23l7-2M29 29l7-2"/></g></svg></span>
-                  <div class="profile-record-heading">
-                    <h5>Scholarships</h5>
-                    <span class="profile-record-kind">Financial award</span>
-                  </div>
-                  <div class="profile-record-register">
-                    <ul class="profile-record-items profile-record-entries" aria-label="Scholarship records" role="list">
-                        <li class="profile-record-unit profile-record-entry">
-                          <strong class="profile-record-entry-name">Donor Scholarship</strong>
-                          <p class="profile-record-entry-description">Recipient</p>
-                          <p class="profile-record-entry-meta"><span class="profile-record-year">2026–2027</span></p>
-                          <svg class="profile-record-watermark" focusable="false" viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M24 17c-5-4-11-5-17-4v22c6-1 12 0 17 4 5-4 11-5 17-4V13c-6-1-12 0-17 4ZM24 17v22M12 21l7 2M12 27l7 2M29 23l7-2M29 29l7-2"/></g></svg>
-                        </li>
-                      </ul>
+                <li id="honor-societies-record" class="academic-honors-row">
+                  <h5 class="academic-honors-label">Honor Societies</h5>
+                  <div class="academic-honors-tray">
+                    <ul class="academic-honor-entries academic-honor-memberships" aria-label="Honor society memberships" role="list">
+                      <li class="academic-honor-membership">
+                        <span class="academic-honor-member-emblem" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false"><use href="#honors-book-torch-mark"></use></svg></span>
+                        <div class="academic-honor-member-copy"><strong>NSCS</strong><p>National Society of Collegiate Scholars</p><p class="academic-honor-member-since">Member since <time datetime="2026">2026</time></p></div>
+                      </li>
+                    </ul>
                   </div>
                 </li>
-                <li id="honor-societies-record" class="profile-record profile-record-membership">
-                  <span class="profile-record-emblem" aria-hidden="true"><svg viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="18" r="5"/><path d="M14 35v-3a10 10 0 0 1 20 0v3H14Z"/><path d="M12 13a4 4 0 1 0 0 8M36 13a4 4 0 1 1 0 8M10 25a8 8 0 0 0-4 7v1h4M38 25a8 8 0 0 1 4 7v1h-4"/></g></svg></span>
-                  <div class="profile-record-heading">
-                    <h5>Honor Societies</h5>
-                    <span class="profile-record-kind">Membership</span>
-                  </div>
-                  <div class="profile-record-register">
-                    <ul class="profile-record-items profile-record-entries" aria-label="Honor society memberships" role="list">
-                        <li class="profile-record-unit profile-record-entry">
-                          <strong class="profile-record-entry-name">NSCS</strong>
-                          <p class="profile-record-entry-description">National Society of Collegiate Scholars</p>
-                          <p class="profile-record-entry-meta"><span>Member since</span><span class="profile-record-year">2026</span></p>
-                          <svg class="profile-record-watermark" focusable="false" viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="18" r="5"/><path d="M14 35v-3a10 10 0 0 1 20 0v3H14Z"/><path d="M12 13a4 4 0 1 0 0 8M36 13a4 4 0 1 1 0 8M10 25a8 8 0 0 0-4 7v1h4M38 25a8 8 0 0 1 4 7v1h-4"/></g></svg>
-                        </li>
-                      </ul>
+                <li id="scholarships-record" class="academic-honors-row">
+                  <h5 class="academic-honors-label">Scholarships</h5>
+                  <div class="academic-honors-tray">
+                    <ul class="academic-honor-entries academic-honor-scholarships" aria-label="Scholarship records" role="list">
+                      <li class="academic-honor-scholarship" aria-label="Donor Scholarship recipient, 2026–2027"><strong>Donor Scholarship</strong><time>2026–2027</time></li>
+                    </ul>
                   </div>
                 </li>
               </ul>
