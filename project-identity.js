@@ -58,7 +58,7 @@
     const iw = 350*s, ih = iw*assets.stapler.height/assets.stapler.width, cx = w*.66;
     const art = `<g mask="url(#project-fade)"><g transform="translate(${2*cx} 0) scale(-1 1)">${image(cx-iw/2,h*.52-ih/2,iw,ih,'stapler-tone')}</g></g>`;
     // One shared SVG lets the curved gallery copies inherit the same project art.
-    if (gallery) return {full: svg(`<g mask="url(#text-clear)"><g opacity=".36">${art}</g>${chrome}</g>`)};
+    if (gallery) return {full: svg(`<g mask="url(#text-clear)">${chrome}</g>`)};
     return {
       photo: svg(`<g opacity=".36">${art}</g>`),
       chrome: svg(`<g mask="url(#text-clear)">${chrome}</g>`),
