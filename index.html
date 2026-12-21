@@ -9,8 +9,9 @@
   <script src="theme.js?v=cf769fe38f"></script>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&amp;family=Manrope:wght@700;800&amp;family=Newsreader:ital,wght@1,500&amp;display=swap">
   <link rel="stylesheet" href="styles.css?v=a9619f917d">
-  <script src="project-smoke.js?v=0b0b9e8b2e" defer></script>
-  <script src="achievement-carousel.js?v=540e8fc181" defer></script>
+  <script src="project-smoke.js?v=5e7f8b69ad" defer></script>
+  <script src="project-identity.js?v=d650b3301c" defer></script>
+  <script src="achievement-carousel.js?v=e9d10fe393" defer></script>
   <style id="main-page-refinement-style">
 /* Main page only. Preserve the project cards' original layout and dimensions. */
 html[data-theme] .portfolio-page {
@@ -706,6 +707,13 @@ html[data-theme] .portfolio-page .portfolio-highlights .dsc-sequence-status {
   html[data-theme] .portfolio-page .portfolio-highlights .portfolio-gallery .gallery-rank-qualifier { display: block; font-weight: 400; }
 }
 
+/* EGR 120 keeps its project-specific stapler and chrome surface, including curved copies. */
+@media screen and (forced-colors: none) {
+  html[data-theme="dark"] .portfolio-page .portfolio-highlights .portfolio-gallery .gallery-project-surface {
+    background: var(--gallery-project-art,linear-gradient(transparent,transparent)),var(--calc-crystal-base);
+  }
+}
+
 /* Restore the historical gold accents on the existing Academic Profile link. */
 html[data-theme] .portfolio-page .academic-profile-cta {
   --academic-cta-ink: #eeede7;
@@ -897,7 +905,7 @@ html[data-theme] .portfolio-page .academic-profile-cta:focus-visible {
             <p class="profile-milestone-context"><span class="gallery-standing-title">Highest overall course grade</span><span class="gallery-standing-scope"><strong class="gallery-rank-scope">All MATH 243 sections</strong><span class="gallery-rank-qualifier">taught by the instructor</span></span></p>
             <p class="profile-course-meta"><span>Embry-Riddle Aeronautical University</span><span>Fall 2026</span><span class="gallery-open-mark" aria-hidden="true">↗</span></p>
           </a>
-          <a class="dsc-sequence-card profile-milestone-course profile-record-distinction" id="gallery-catia" href="catia-v5.html" draggable="false" aria-label="CATIA V5 EGR 120: 198 out of 200, highest final project score across all EGR 120 sections taught by the instructor. View project." data-selection-label="CATIA V5 · EGR 120">
+          <a class="dsc-sequence-card profile-milestone-course profile-record-distinction gallery-project-surface" id="gallery-catia" href="catia-v5.html" draggable="false" aria-label="CATIA V5 EGR 120: 198 out of 200, highest final project score across all EGR 120 sections taught by the instructor. View project." data-selection-label="CATIA V5 · EGR 120">
             <header class="dsc-card-school"><div><strong>Project</strong></div><span class="dsc-card-school-code">EGR 120</span></header>
             <div class="profile-milestone-title"><div><h3>CATIA V5</h3></div><span class="dsc-card-badge profile-project-rank-square" aria-label="Rank number one"><span aria-hidden="true">1</span></span></div>
             <div class="gallery-result"><p class="profile-milestone-score" data-final-score="198"><strong>198</strong><span>/ 200</span></p></div>

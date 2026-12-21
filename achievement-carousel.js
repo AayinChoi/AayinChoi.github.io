@@ -96,6 +96,9 @@
         if (flat) return;
         const artwork = card.style.getPropertyValue('--course-crystal-art');
         if (artwork) surface.picture.style.setProperty('--course-crystal-art', artwork);
+        const projectArtwork = card.style.getPropertyValue('--gallery-project-art');
+        if (projectArtwork) surface.picture.style.setProperty('--gallery-project-art', projectArtwork);
+        else surface.picture.style.removeProperty('--gallery-project-art');
         const geometry = curveGeometry(center, cardWidth, width, height);
         surface.hit.style.clipPath = geometry.outline.length ? 'polygon(' + geometry.outline.map(([x, y]) => x + 'px ' + y + 'px').join(',') + ')' : 'inset(100%)';
         geometry.slices.forEach((slice, i) => {
