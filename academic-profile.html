@@ -7,7 +7,7 @@
   <title>Academic Profile | Aayin Choi</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <script src="theme.js?v=cf769fe38f"></script>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;700&amp;family=Newsreader:ital,wght@1,500&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&amp;family=DM+Sans:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500&amp;family=Newsreader:ital,wght@1,500&amp;display=swap">
   <link rel="stylesheet" href="styles.css?v=a9619f917d">
   <script src="project-smoke.js?v=5e7f8b69ad" defer></script>
   <script src="project-identity.js?v=9cf93dca78" defer></script>
@@ -481,9 +481,9 @@ html[data-theme] .academic-page #academic-profile #additional-academic-records .
   <style id="academic-masthead-palette">
 /* Charcoal and restrained gold, drawn from the portfolio's Academic Profile link. */
 html[data-theme] .academic-page #academic-profile > .academic-page-masthead {
-  --masthead-name: #a5a8b2;
-  --masthead-sheen: linear-gradient(112deg,#626b7e 0%,#b3b5bb 52%,#c5b38c 100%);
-  --masthead-secondary: #b5ad9c;
+  --masthead-name: #c5cad5;
+  --masthead-sheen: linear-gradient(112deg,#8b98af 0%,#e1e3e8 52%,#d6bf8f 100%);
+  --masthead-secondary: #c9c1b0;
   --masthead-academic: #b9bdc5;
   --masthead-outline: #b8a17c2b;
   --masthead-grid: #7f8eb91a;
@@ -492,7 +492,7 @@ html[data-theme] .academic-page #academic-profile > .academic-page-masthead {
   --masthead-gold-glow: #efd5a010;
 }
 html[data-theme] .academic-page #academic-profile > .academic-page-masthead .academic-institution-name {
-  -webkit-text-stroke: .45px #cfb58166;
+  -webkit-text-stroke: .45px #e1cda080;
   filter: drop-shadow(0 1px 2px #05060940);
 }
 @media (forced-colors: active), print {
@@ -508,13 +508,42 @@ html[data-theme] .academic-page #academic-profile > .academic-page-masthead .aca
   }
 }
   </style>
+  <style id="academic-masthead-alignment-style">
+/* All visible letter edges follow the actual project-card boundary. */
+html[data-theme] .academic-page #academic-profile > .academic-page-masthead .academic-institution-title {
+  margin-inline: 0;
+}
+html[data-theme] .academic-page #academic-profile > .academic-page-masthead .academic-school-lockup {
+  margin-inline-start: 0;
+}
+html[data-theme] .academic-page #academic-profile > .academic-page-masthead .academic-institution-name {
+  position: relative;
+  left: var(--masthead-name-optical,0px);
+  padding-inline: 0 .14em;
+  overflow: visible;
+}
+html[data-theme] .academic-page #academic-profile > .academic-page-masthead .academic-institution-type {
+  left: var(--masthead-type-optical,0px);
+  right: 0;
+}
+html[data-theme] .academic-page #academic-profile > .academic-page-masthead .academic-profile-lettering {
+  width: auto;
+  margin-left: var(--masthead-profile-left-optical,0px);
+  margin-right: var(--masthead-profile-right-optical,0px);
+}
+html[data-theme] .academic-page #academic-profile > .academic-page-masthead .academic-university-ghost {
+  right: var(--masthead-ghost-right-optical,0px);
+  padding-right: 0;
+}
+  </style>
   <style id="capstone-finale-style">
-/* Senior capstone: a single image-led project link, without score panels. */
+/* Typography Grid: one shared surface, silver scores, restrained metal edging. */
 .academic-page #academic-profile #aerospace-highlights .capstone-finale-record {
   min-width: 0;
-  margin-top: var(--academic-heading-gap, 32px);
+  margin-top: var(--academic-heading-gap,32px);
 }
 .academic-page #academic-profile #aerospace-highlights .capstone-finale {
+  --capstone-score-ink: #e0e3e9;
   display: block;
   position: relative;
   isolation: isolate;
@@ -522,262 +551,297 @@ html[data-theme] .academic-page #academic-profile > .academic-page-masthead .aca
   min-width: 0;
   overflow: hidden;
   border: 1px solid transparent;
-  border-radius: 22px;
+  border-radius: 18px;
+  color: #d6dae3;
   background:
-    linear-gradient(#0b0c16,#0b0c16) padding-box,
-    linear-gradient(145deg,#8f819e66,#494966 27%,#2e3a5e 53%,#716078 76%,#a18d7066) border-box;
-  color: #c6ccd4;
+    linear-gradient(135deg,#08080a 0%,#08080a 76%,#111114 100%) padding-box,
+    linear-gradient(132deg,#c1aa787d,#69717e 24%,#3b3f4b 52%,#87754b80 78%,#c4cbd399) border-box;
+  box-shadow: inset 0 1px 0 #dfe4ed0a,0 12px 28px #00000026;
   text-decoration: none;
-  box-shadow: inset 0 1px 0 #dac79d0a;
   transition: box-shadow 180ms ease;
+}
+.academic-page #academic-profile #aerospace-highlights .capstone-finale::before {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  border-radius: inherit;
+  background:
+    linear-gradient(90deg,transparent,#c7ccd94d 34%,transparent) 0 0 / 66% 1px no-repeat,
+    linear-gradient(90deg,transparent,#c7ccd93d 62%,transparent) 100% 100% / 66% 1px no-repeat;
+  pointer-events: none;
 }
 .academic-page #academic-profile #aerospace-highlights .capstone-finale::after {
   content: "";
   position: absolute;
-  z-index: 5;
-  inset: 7px;
-  border: 1px solid #baa8891f;
-  border-radius: 15px;
+  z-index: 3;
+  inset: 6px;
+  border: 1px solid #c4c9d026;
+  border-radius: 12px;
   pointer-events: none;
 }
 .academic-page #academic-profile #aerospace-highlights .capstone-finale:focus-visible {
-  outline: 2px solid #dbc494;
+  outline: 2px solid #d3c39d;
   outline-offset: 5px;
 }
 @media (hover: hover) {
   .academic-page #academic-profile #aerospace-highlights .capstone-finale:hover {
-    box-shadow: inset 0 1px 0 #dac79d1a, 0 0 24px #b5965809;
+    box-shadow: inset 0 1px 0 #dfe4ed1a,0 12px 28px #00000033;
   }
 }
 .academic-page #academic-profile #aerospace-highlights .capstone-finale-hero {
+  --capstone-course-inset: 44px;
   position: relative;
   isolation: isolate;
-  height: 300px;
-  overflow: hidden;
-  background:
-    linear-gradient(135deg,#08080a66 0%,#08080a66 76%,#11111466 100%),
-    radial-gradient(ellipse at 50% 9%,#171126,#0c0c17 47%,#090b14 86%);
+  min-height: 270px;
+  padding: 24px var(--capstone-course-inset);
 }
 .academic-page #academic-profile #aerospace-highlights .capstone-finale-light {
   position: absolute;
+  z-index: -1;
   inset: 0;
-  opacity: .25;
+  background: radial-gradient(ellipse at 90% 0,#b29a6310,transparent 62%);
   pointer-events: none;
-  background:
-    radial-gradient(ellipse at 24% 42%,#56359445,#5635940b 31%,transparent 56%),
-    radial-gradient(ellipse at 86% 44%,#344a9c49,#344a9c0b 32%,transparent 62%),
-    radial-gradient(ellipse at 49% 95%,#7837592e,transparent 49%);
-}
-.academic-page #academic-profile #aerospace-highlights .capstone-finale-orbit {
-  position: absolute;
-  border: 1px solid transparent;
-  border-radius: 50%;
-  transform: rotate(-24deg);
-  opacity: .4;
-  pointer-events: none;
-}
-.academic-page #academic-profile #aerospace-highlights .capstone-finale-orbit-outer {
-  left: -8%;
-  right: -11%;
-  top: -206px;
-  height: 598px;
-  border-color: #c3b8e4a1 #5a7ed394 #5e467c20 #8d64cead;
-  box-shadow: none;
-}
-.academic-page #academic-profile #aerospace-highlights .capstone-finale-orbit-inner {
-  left: -5%;
-  right: -8%;
-  top: -193px;
-  height: 567px;
-  border-color: #7163a32f #7b9ae86b #5a46750c #ab8cda4a;
 }
 .academic-page #academic-profile #aerospace-highlights .capstone-finale-facet {
   position: absolute;
+  z-index: -1;
   inset: 0;
-  opacity: .35;
+  opacity: .44;
+  background: linear-gradient(140deg,#c8cfdd22,#929baa4d 54%,#020204b3 55%,#8c929e16);
+  clip-path: polygon(62% 0,100% 0,100% 100%,41% 100%);
   pointer-events: none;
 }
-.academic-page #academic-profile #aerospace-highlights .capstone-finale-facet-left {
-  background: linear-gradient(122deg,#8061c020,#5a3ba20a 37%,transparent 65%);
-  clip-path: polygon(0 0,8% 0,26% 88%,19% 91%);
-}
-.academic-page #academic-profile #aerospace-highlights .capstone-finale-facet-right {
-  background: linear-gradient(248deg,#5d77bd24,#5458a511 34%,transparent 70%);
-  clip-path: polygon(87% 0,91% 0,100% 75%,100% 96%);
-}
-.academic-page #academic-profile #aerospace-highlights .capstone-finale-edge {
+.academic-page #academic-profile #aerospace-highlights .capstone-finale-facet::after {
+  content: "";
   position: absolute;
+  inset: 0;
+  background: linear-gradient(160deg,#d9dfea2a,#a8966a1c 40%,#00000080 65%);
+  clip-path: polygon(62% 0,67% 0,46% 100%,41% 100%);
+}
+.academic-page #academic-profile #aerospace-highlights .capstone-finale-orbit {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background:
+    linear-gradient(57deg,transparent 69.8%,#c7b38326 70%,transparent 70.15%),
+    linear-gradient(125deg,transparent 66%,#b2bbc71a 66.2%,#00000033 83%,transparent 83.2%);
+  pointer-events: none;
+}
+.academic-page #academic-profile #aerospace-highlights .capstone-finale-rim-art {
+  position: absolute;
+  z-index: 3;
+  inset: 13px;
+  pointer-events: none;
+}
+.academic-page #academic-profile #aerospace-highlights .capstone-finale-rim-art::before,
+.academic-page #academic-profile #aerospace-highlights .capstone-finale-rim-art::after {
+  content: "";
+  position: absolute;
+  width: 72px;
+  height: 18px;
+  border-color: #ccb78099;
+  border-style: solid;
+  filter: drop-shadow(0 1px 0 #000000a6);
+}
+.academic-page #academic-profile #aerospace-highlights .capstone-finale-rim-art::before {
+  top: 0;
+  left: 0;
+  border-width: 1px 0 0 1px;
+}
+.academic-page #academic-profile #aerospace-highlights .capstone-finale-rim-art::after {
+  right: 0;
   bottom: 0;
-  left: 8%;
-  right: 8%;
-  height: 1px;
-  background: linear-gradient(90deg,transparent,#82748e3d 18%,#b9a37c66 48%,#7486ac40 80%,transparent);
-  box-shadow: none;
-  pointer-events: none;
-}
-.academic-page #academic-profile #aerospace-highlights .capstone-finale-image {
-  position: absolute;
-  inset: 26px 10% 180px;
+  border-width: 0 1px 1px 0;
 }
 .academic-page #academic-profile #aerospace-highlights .capstone-finale-title {
-  --capstone-title-inset: clamp(28px,4vw,48px);
-  position: absolute;
-  z-index: 2;
-  left: var(--capstone-title-inset);
-  right: auto;
-  bottom: 42px;
-  width: max-content;
-  max-width: calc(100% - var(--capstone-title-inset) - var(--capstone-title-inset));
-  margin: 0;
+  display: block;
+  position: relative;
+  max-width: 100%;
+  margin: 0 0 40px;
+  color: #dedfe4;
+  font: 600 22px/1.5 "Chakra Petch","Arial Narrow",Arial,sans-serif;
+  letter-spacing: 0;
   text-align: left;
   text-transform: uppercase;
 }
-.academic-page #academic-profile #aerospace-highlights .capstone-finale-senior {
-  display: block;
-  margin: 0 0 12px;
-  padding: 0 0 0 .25em;
-  color: #ccbfa0;
-  font: 400 24px/1.3 "Chakra Petch",Arial,sans-serif;
-  letter-spacing: .25em;
-  text-align: center;
+.academic-page #academic-profile #aerospace-highlights .capstone-finale-lettering {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: nowrap;
+  width: 100%;
+  min-width: 0;
 }
-.academic-page #academic-profile #aerospace-highlights .capstone-finale-senior::before,
-.academic-page #academic-profile #aerospace-highlights .capstone-finale-senior::after {
-  content: none;
+.academic-page #academic-profile #aerospace-highlights .capstone-finale-lettering > span {
+  flex: 0 0 auto;
 }
-.academic-page #academic-profile #aerospace-highlights .capstone-finale-name {
-  display: inline-grid;
-  isolation: isolate;
-  padding-left: 0;
-  color: #cdd2da;
-  font-family: "Chakra Petch",ui-sans-serif,Arial,sans-serif;
-  font-size: clamp(34px,5.8vw,64px);
-  font-style: normal;
-  font-weight: 400;
-  line-height: 1.06;
-  letter-spacing: .1em;
-  filter: none;
+.academic-page #academic-profile #aerospace-highlights .capstone-finale-word-gap {
+  width: .65em;
 }
-.academic-page #academic-profile #aerospace-highlights .capstone-finale-name > span {
-  grid-area: 1 / 1;
-  padding: .04em .08em .12em 0;
+.academic-page #academic-profile #aerospace-highlights .capstone-finale-title-kicker {
+  font: inherit;
+  letter-spacing: inherit;
+  white-space: nowrap;
 }
-.academic-page #academic-profile #aerospace-highlights .capstone-finale-rim {
-  z-index: 0;
-  color: #80735c;
-  -webkit-text-stroke: .4px #ac946c66;
-  transform: none;
+.academic-page #academic-profile #aerospace-highlights .capstone-finale-title-word {
+  display: inline-block;
+  padding: .02em .07em .08em 0;
+}
+.academic-page #academic-profile #aerospace-highlights .capstone-finale-title-kicker,
+.academic-page #academic-profile #aerospace-highlights .capstone-finale-title-word {
+  color: #cbb78d;
+  background: linear-gradient(165deg,#b7a079 0%,#ded0af 46%,#b6a076 57%,#cfbb92);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: 0;
   text-shadow: none;
 }
-.academic-page #academic-profile #aerospace-highlights .capstone-finale-face {
-  position: relative;
-  z-index: 1;
-  color: #cdd2da;
-  background: none;
-  -webkit-text-fill-color: currentColor;
-  -webkit-text-stroke: 0;
+.academic-page #academic-profile #aerospace-highlights .capstone-finale-title-silver {
+  color: #c6cbd4;
+  background-image: linear-gradient(165deg,#b1b7c3 0%,#e0e3e9 46%,#bec2cb 57%,#d6dae3);
 }
 .academic-page #academic-profile #aerospace-highlights .capstone-finale-courses {
   display: grid;
+  position: absolute;
+  inset-inline: var(--capstone-course-inset);
+  /* Center the score line: its 50.4px line box follows an 18px label + 7px gap. */
+  top: calc(50% - 25px - 25.2px);
   grid-template-columns: repeat(2,minmax(0,1fr));
-  background: #10111a;
+  /* Match the Mathematics grid's 18px gutter and each card's 44px text inset.
+     The shared frame replaces two individual 1px borders. */
+  column-gap: calc(18px + 2px + var(--capstone-course-inset) + var(--capstone-course-inset));
+  row-gap: 30px;
+  width: auto;
 }
-.academic-page #academic-profile #aerospace-highlights .capstone-finale-courses p {
-  display: flex;
-  justify-content: center;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 3px 7px;
+.academic-page #academic-profile #aerospace-highlights .capstone-finale-course {
   min-width: 0;
-  min-height: 74px;
   margin: 0;
-  padding: 23px 18px;
-  border-top: 1px solid #786c5561;
-  color: #d4d7df;
-  background:
-    linear-gradient(135deg,#08080a66 0%,#08080a66 76%,#1111144d 100%),
-    linear-gradient(135deg,#211a2b,#14141f 57%,#0f1320);
-  font-size: 16px;
-  font-weight: 500;
-  line-height: 1.5;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
 }
-.academic-page #academic-profile #aerospace-highlights .capstone-finale-courses p + p {
-  border-left: 1px solid #7b6d9354;
-  background:
-    linear-gradient(135deg,#08080a66 0%,#08080a66 76%,#1111144d 100%),
-    linear-gradient(135deg,#1d192a,#131521 57%,#111622);
+.academic-page #academic-profile #aerospace-highlights .capstone-finale-courses::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  background: linear-gradient(180deg,transparent,#c4c9d040 20%,#c4c9d040 80%,transparent);
+  transform: translateX(-50%);
+  pointer-events: none;
 }
-.academic-page #academic-profile #aerospace-highlights .capstone-finale-courses p > span { white-space: nowrap; }
-.academic-page #academic-profile #aerospace-highlights .capstone-finale-code {
-  color: #d1c4a9;
-  font: 700 15px/1.5 "Chakra Petch",Arial,sans-serif;
-  letter-spacing: .045em;
+.academic-page #academic-profile #aerospace-highlights .capstone-finale-score-label {
+  margin: 0 0 7px;
+  color: #acb1bd;
+  font: 500 12px/1.5 "Chakra Petch",Arial,sans-serif;
+  letter-spacing: .07em;
+  text-transform: uppercase;
 }
-.academic-page #academic-profile #aerospace-highlights .capstone-finale-dot { color: #8f859f; }
-@media (max-width: 860px) {
-  .academic-page #academic-profile #aerospace-highlights .capstone-finale-courses { grid-template-columns: minmax(0,1fr); }
-  .academic-page #academic-profile #aerospace-highlights .capstone-finale-courses p {
-    min-height: 62px;
-    padding: 18px 16px;
-    font-size: 15px;
+.academic-page #academic-profile #aerospace-highlights .capstone-finale-score {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: nowrap;
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+  color: var(--capstone-score-ink);
+  background: none;
+  -webkit-text-fill-color: currentColor;
+  -webkit-text-stroke: 0;
+  text-shadow: none;
+  filter: none;
+}
+.academic-page #academic-profile #aerospace-highlights .capstone-finale-value {
+  font: 700 48px/1.05 "Chakra Petch","Arial Narrow",Arial,sans-serif;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.045em;
+  white-space: nowrap;
+}
+.academic-page #academic-profile #aerospace-highlights .capstone-finale-denom {
+  color: #b1b7c3;
+  font: 400 1.125rem/1.4 "Chakra Petch","Arial Narrow",Arial,sans-serif;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+.academic-page #academic-profile #aerospace-highlights .capstone-finale-denom small {
+  font-size: 1em;
+  font-weight: 400;
+}
+@media screen and (forced-colors: none) {
+  @supports ((background-clip: text) or (-webkit-background-clip: text)) {
+    .academic-page #academic-profile #aerospace-highlights .capstone-finale-value {
+      color: var(--capstone-score-ink);
+      background: linear-gradient(180deg,#c6cbd4 0%,#b1b7c3 24%,#69717e 48%,#3b3f4b 54%,#b1b7c3 100%);
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      -webkit-text-stroke: .45px #b1b7c3;
+      filter: drop-shadow(0 1px 0 #08080a);
+    }
   }
-  .academic-page #academic-profile #aerospace-highlights .capstone-finale-courses p + p { border-left: 0; }
+}
+.academic-page #academic-profile #aerospace-highlights .capstone-finale-code {
+  margin: 22px 0 5px;
+  color: #c6cbd4;
+  font: 700 15px/1.5 "Chakra Petch",Arial,sans-serif;
+  letter-spacing: .065em;
+}
+.academic-page #academic-profile #aerospace-highlights .capstone-finale-course-name {
+  margin: 0;
+  color: #d2d5dd;
+  font: 500 16px/1.5 "DM Sans",Arial,sans-serif;
+}
+/* Keep room for wrapped course names when the two columns become narrow. */
+@media (min-width: 701px) and (max-width: 900px) {
+  .academic-page #academic-profile #aerospace-highlights .capstone-finale-hero { min-height: 300px; }
+}
+@media (max-width: 700px) {
+  .academic-page #academic-profile #aerospace-highlights .capstone-finale-courses {
+    position: static;
+    inset-inline: auto;
+    top: auto;
+    grid-template-columns: minmax(0,1fr);
+    width: 100%;
+  }
+  .academic-page #academic-profile #aerospace-highlights .capstone-finale-courses::before { display: none; }
+}
+@media (max-width: 640px) {
+  .academic-page #academic-profile #aerospace-highlights .capstone-finale { border-radius: 16px; }
+  .academic-page #academic-profile #aerospace-highlights .capstone-finale::after { border-radius: 10px; }
+  .academic-page #academic-profile #aerospace-highlights .capstone-finale-hero { min-height: 0; padding: 28px var(--capstone-course-inset); }
+  .academic-page #academic-profile #aerospace-highlights .capstone-finale-title { font-size: 16px; }
+  .academic-page #academic-profile #aerospace-highlights .capstone-finale-value { font-size: 44px; }
 }
 @media (max-width: 620px) {
-  .academic-page #academic-profile #aerospace-highlights .capstone-finale { border-radius: 17px; }
-  .academic-page #academic-profile #aerospace-highlights .capstone-finale::after { inset: 5px; border-radius: 11px; }
-  .academic-page #academic-profile #aerospace-highlights .capstone-finale-hero { height: 240px; }
-  .academic-page #academic-profile #aerospace-highlights .capstone-finale-image { inset: 20px 10% 150px; }
-  .academic-page #academic-profile #aerospace-highlights .capstone-finale-title { --capstone-title-inset: 24px; bottom: 34px; }
-  .academic-page #academic-profile #aerospace-highlights .capstone-finale-senior {
-    margin-bottom: 10px;
-    font-size: 18px;
-    letter-spacing: .22em;
-  }
-  .academic-page #academic-profile #aerospace-highlights .capstone-finale-name {
-    font-size: clamp(28px,7.4vw,42px);
-    letter-spacing: .07em;
-  }
-  .academic-page #academic-profile #aerospace-highlights .capstone-finale-rim {
-    -webkit-text-stroke-width: .3px;
-  }
-  .academic-page #academic-profile #aerospace-highlights .capstone-finale-orbit-outer {
-    left: -50%; right: -50%; top: -176px; height: 445px; transform: rotate(-28deg);
-  }
-  .academic-page #academic-profile #aerospace-highlights .capstone-finale-orbit-inner {
-    left: -44%; right: -44%; top: -166px; height: 427px; transform: rotate(-28deg);
-  }
-  .academic-page #academic-profile #aerospace-highlights .capstone-finale-courses p {
-    gap: 3px 7px;
-  }
-  .academic-page #academic-profile #aerospace-highlights .capstone-finale-code { font-size: 14px; }
+  .academic-page #academic-profile #aerospace-highlights .capstone-finale-hero { --capstone-course-inset: 24px; }
 }
-@media (max-width: 420px) {
-  .academic-page #academic-profile #aerospace-highlights .capstone-finale-courses p {
-    display: grid;
-    grid-template-columns: minmax(0,1fr);
-    justify-items: center;
-    align-content: center;
-    gap: 4px;
-    min-height: 84px;
-    padding: 15px 12px;
-    text-align: center;
-  }
-  .academic-page #academic-profile #aerospace-highlights .capstone-finale-courses p > span { white-space: normal; }
-  .academic-page #academic-profile #aerospace-highlights .capstone-finale-dot { display: none; }
+@media (max-width: 380px) {
+  .academic-page #academic-profile #aerospace-highlights .capstone-finale-hero { padding: 24px var(--capstone-course-inset); }
+  .academic-page #academic-profile #aerospace-highlights .capstone-finale-title { font-size: 14px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .academic-page #academic-profile #aerospace-highlights .capstone-finale { transition: none; }
 }
 @media (forced-colors: active) {
+  .academic-page #academic-profile #aerospace-highlights .capstone-finale::before { display: none; }
   .academic-page #academic-profile #aerospace-highlights .capstone-finale {
-    border: 1px solid CanvasText; background: Canvas; color: CanvasText; box-shadow: none;
+    --capstone-score-ink: CanvasText;
+    border: 1px solid CanvasText;
+    color: CanvasText;
+    background: Canvas;
+    box-shadow: none;
   }
-  .academic-page #academic-profile #aerospace-highlights :is(.capstone-finale-light,.capstone-finale-orbit,.capstone-finale-facet,.capstone-finale-edge) { display: none; }
-  .academic-page #academic-profile #aerospace-highlights :is(.capstone-finale-hero,.capstone-finale-courses,.capstone-finale-courses p) { background: Canvas; color: CanvasText; }
-  .academic-page #academic-profile #aerospace-highlights .capstone-finale-rim { display: none; }
-  .academic-page #academic-profile #aerospace-highlights :is(.capstone-finale-senior,.capstone-finale-code,.capstone-finale-name,.capstone-finale-face) {
-    color: CanvasText; background: none; -webkit-text-fill-color: CanvasText; -webkit-text-stroke: 0; filter: none;
+  .academic-page #academic-profile #aerospace-highlights :is(.capstone-finale-light,.capstone-finale-facet,.capstone-finale-orbit,.capstone-finale-rim-art) { display: none; }
+  .academic-page #academic-profile #aerospace-highlights :is(.capstone-finale-title,.capstone-finale-code,.capstone-finale-course-name,.capstone-finale-score-label,.capstone-finale-denom) { color: CanvasText; }
+  .academic-page #academic-profile #aerospace-highlights :is(.capstone-finale-title-kicker,.capstone-finale-title-word) {
+    color: CanvasText;
+    background: none;
+    -webkit-text-fill-color: CanvasText;
   }
 }
   </style>
@@ -992,20 +1056,24 @@ html[data-theme] .academic-page #academic-profile > .academic-page-masthead .aca
             <a class="capstone-finale" id="aero420-421-project-frame" href="senior-capstone.html" aria-labelledby="capstone-finale-title" data-record-status="planned">
               <div class="capstone-finale-hero">
                 <div class="capstone-finale-light" aria-hidden="true"></div>
-                <div class="capstone-finale-orbit capstone-finale-orbit-outer" aria-hidden="true"></div>
-                <div class="capstone-finale-orbit capstone-finale-orbit-inner" aria-hidden="true"></div>
-                <div class="capstone-finale-facet capstone-finale-facet-left" aria-hidden="true"></div>
-                <div class="capstone-finale-facet capstone-finale-facet-right" aria-hidden="true"></div>
-                <div class="capstone-finale-edge" aria-hidden="true"></div>
-                <div class="capstone-finale-image" aria-hidden="true"></div>
-                <h3 class="capstone-finale-title" id="capstone-finale-title">
-                  <span class="capstone-finale-senior">Senior</span>
-                  <span class="capstone-finale-name"><span class="capstone-finale-rim" aria-hidden="true">Capstone</span><span class="capstone-finale-face">Capstone</span></span>
-                </h3>
-              </div>
-              <div class="capstone-finale-courses">
-                <p><span class="capstone-finale-code">AERO 420</span><span class="capstone-finale-dot" aria-hidden="true">·</span><span>Aircraft Preliminary Design</span></p>
-                <p><span class="capstone-finale-code">AERO 421</span><span class="capstone-finale-dot" aria-hidden="true">·</span><span>Aircraft Detail Design</span></p>
+                <div class="capstone-finale-orbit" aria-hidden="true"></div>
+                <div class="capstone-finale-facet" aria-hidden="true"></div>
+                <span class="capstone-finale-rim-art" aria-hidden="true"></span>
+                <h3 class="capstone-finale-title" id="capstone-finale-title" aria-label="Senior Capstone Design"><span class="capstone-finale-lettering" aria-hidden="true"><span class="capstone-finale-title-kicker capstone-finale-title-silver">S</span><span class="capstone-finale-title-kicker capstone-finale-title-silver">E</span><span class="capstone-finale-title-kicker capstone-finale-title-silver">N</span><span class="capstone-finale-title-kicker capstone-finale-title-silver">I</span><span class="capstone-finale-title-kicker capstone-finale-title-silver">O</span><span class="capstone-finale-title-kicker capstone-finale-title-silver">R</span><span class="capstone-finale-word-gap"> </span><span class="capstone-finale-title-word">C</span><span class="capstone-finale-title-word">A</span><span class="capstone-finale-title-word">P</span><span class="capstone-finale-title-word">S</span><span class="capstone-finale-title-word">T</span><span class="capstone-finale-title-word">O</span><span class="capstone-finale-title-word">N</span><span class="capstone-finale-title-word">E</span><span class="capstone-finale-word-gap"> </span><span class="capstone-finale-title-word capstone-finale-title-silver">D</span><span class="capstone-finale-title-word capstone-finale-title-silver">E</span><span class="capstone-finale-title-word capstone-finale-title-silver">S</span><span class="capstone-finale-title-word capstone-finale-title-silver">I</span><span class="capstone-finale-title-word capstone-finale-title-silver">G</span><span class="capstone-finale-title-word capstone-finale-title-silver">N</span></span></h3>
+                <div class="capstone-finale-courses">
+                  <section class="capstone-finale-course" aria-labelledby="capstone-aero420-title">
+                    <p class="capstone-finale-score-label">Project score</p>
+                    <p class="capstone-finale-score" aria-label="Project score placeholder: 000.00 out of 100"><span class="capstone-finale-value">000.00</span><span class="capstone-finale-denom">/ <small>100</small></span></p>
+                    <p class="capstone-finale-code">AERO 420</p>
+                    <h4 class="capstone-finale-course-name" id="capstone-aero420-title">Aircraft Preliminary Design</h4>
+                  </section>
+                  <section class="capstone-finale-course" aria-labelledby="capstone-aero421-title">
+                    <p class="capstone-finale-score-label">Project score</p>
+                    <p class="capstone-finale-score" aria-label="Project score placeholder: 000.00 out of 100"><span class="capstone-finale-value">000.00</span><span class="capstone-finale-denom">/ <small>100</small></span></p>
+                    <p class="capstone-finale-code">AERO 421</p>
+                    <h4 class="capstone-finale-course-name" id="capstone-aero421-title">Aircraft Detail Design</h4>
+                  </section>
+                </div>
               </div>
             </a>
           </div>
@@ -1123,6 +1191,95 @@ html[data-theme] .academic-page #academic-profile > .academic-page-masthead .aca
         });
       });
     })();
+  </script>
+  <script id="academic-masthead-alignment-script">
+/* Account for the loaded font's glyph bearings, including after a resize. */
+(() => {
+  const profile = document.getElementById('academic-profile');
+  const masthead = profile?.querySelector('.academic-page-masthead');
+  const projects = document.getElementById('project-highlights');
+  const grid = projects?.querySelector('.academic-pair-grid');
+  const context = document.createElement('canvas').getContext('2d');
+  if (!masthead || !projects || !grid || !context) return;
+
+  const name = masthead.querySelector('.academic-institution-name');
+  const typeStart = masthead.querySelector('.academic-letterline > span:first-child');
+  const profileStart = masthead.querySelector('.academic-profile-lettering > span:first-child');
+  const profileEnd = masthead.querySelector('.academic-profile-lettering > span:last-child');
+  const ghost = masthead.querySelector('.academic-university-ghost');
+  if (![name,typeStart,profileStart,profileEnd,ghost].every(Boolean)) return;
+
+  const properties = [
+    '--masthead-name-optical',
+    '--masthead-type-optical',
+    '--masthead-profile-left-optical',
+    '--masthead-profile-right-optical',
+    '--masthead-ghost-right-optical'
+  ];
+  let frame = 0;
+
+  function glyphEdge(element, end) {
+    const walker = document.createTreeWalker(element,NodeFilter.SHOW_TEXT);
+    const nodes = [];
+    let node;
+    while ((node = walker.nextNode())) {
+      if (node.textContent.trim()) nodes.push(node);
+    }
+    const text = end ? nodes[nodes.length-1] : nodes[0];
+    if (!text) return null;
+    const offset = end ? text.textContent.search(/\S\s*$/) : text.textContent.search(/\S/);
+    if (offset < 0) return null;
+    const range = document.createRange();
+    range.setStart(text,offset);
+    range.setEnd(text,offset+1);
+    const rect = range.getBoundingClientRect();
+    const style = getComputedStyle(element);
+    let letter = text.textContent[offset];
+    if (style.textTransform === 'uppercase') letter = letter.toUpperCase();
+    if (style.textTransform === 'lowercase') letter = letter.toLowerCase();
+    context.font = [style.fontStyle,style.fontWeight,style.fontSize,style.fontFamily].join(' ');
+    const metrics = context.measureText(letter);
+    const stroke = (parseFloat(style.webkitTextStrokeWidth) || 0)/2;
+    const bearing = end ? metrics.actualBoundingBoxRight : metrics.actualBoundingBoxLeft;
+    if (!Number.isFinite(bearing)) return null;
+    return end ? rect.left+bearing+stroke : rect.left-bearing-stroke;
+  }
+
+  function align() {
+    frame = 0;
+    const bounds = [...projects.querySelectorAll('.profile-smoke-card')]
+      .map(card => card.getBoundingClientRect()).filter(rect => rect.width && rect.height);
+    if (!bounds.length) return;
+    const left = Math.min(...bounds.map(rect => rect.left));
+    const right = Math.max(...bounds.map(rect => rect.right));
+    properties.forEach(property => masthead.style.setProperty(property,'0px'));
+    const values = [
+      [properties[0],glyphEdge(name,false),false],
+      [properties[1],glyphEdge(typeStart,false),false],
+      [properties[2],glyphEdge(profileStart,false),false],
+      [properties[3],glyphEdge(profileEnd,true),true],
+      [properties[4],glyphEdge(ghost,true),true]
+    ];
+    values.forEach(([property,edge,end]) => {
+      if (edge === null) return;
+      const correction = end ? edge-right : left-edge;
+      if (Number.isFinite(correction)) {
+        masthead.style.setProperty(property,correction.toFixed(3)+'px');
+      }
+    });
+  }
+
+  function schedule() {
+    if (!frame) frame = requestAnimationFrame(align);
+  }
+  schedule();
+  window.addEventListener('resize',schedule,{passive:true});
+  if ('ResizeObserver' in window) new ResizeObserver(schedule).observe(grid);
+  if (document.fonts) {
+    document.fonts.ready.then(schedule);
+    document.fonts.addEventListener?.('loadingdone',schedule);
+  }
+})();
   </script>
 </body>
 </html>
