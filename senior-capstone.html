@@ -1,15 +1,56 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="dark" data-theme-lock="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
+  <meta name="description" content="Aayin Choi's senior capstone project showcase. Expected release in 2029.">
   <title>Senior Capstone | Aayin Choi</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <style>
-    html { min-height: 100%; background: #14161f; }
-    body { margin: 0; }
+    * { box-sizing: border-box; }
+    html { color-scheme: dark; background: #14161f; }
+    body {
+      display: grid;
+      place-items: center;
+      min-height: 100svh;
+      margin: 0;
+      padding: 40px 24px;
+      color: #f1f1f1;
+      background: #14161f;
+      font-family: Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    main { width: min(480px,100%); }
+    h1 {
+      margin: 0 0 14px;
+      font-size: clamp(28px,4vw,34px);
+      font-weight: 500;
+      line-height: 1.25;
+      letter-spacing: -.025em;
+    }
+    p { margin: 0; font-size: 16px; line-height: 1.6; }
+    a {
+      display: inline-block;
+      margin-top: 26px;
+      padding-block: 12px;
+      color: inherit;
+      font-size: 14px;
+      line-height: 1.5;
+      text-underline-offset: 4px;
+    }
+    a:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
+    @media (forced-colors: active) {
+      html,body { color: CanvasText; background: Canvas; }
+      a { color: LinkText; }
+    }
   </style>
 </head>
-<body></body>
+<body>
+  <main aria-labelledby="release-title">
+    <h1 id="release-title">Senior Capstone</h1>
+    <p>Expected release in 2029.</p>
+    <a href="academic-profile.html#aerospace-highlights">Back to Academic Profile</a>
+  </main>
+</body>
 </html>
