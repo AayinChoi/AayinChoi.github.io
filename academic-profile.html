@@ -593,8 +593,9 @@ html[data-theme] .academic-page #academic-profile > .academic-page-masthead .aca
   --capstone-course-inset: 44px;
   position: relative;
   isolation: isolate;
-  min-height: 244px;
-  padding: 18px var(--capstone-course-inset);
+  height: calc(var(--capstone-reference-height,210px) - 2px);
+  min-height: 0;
+  padding: 14px var(--capstone-course-inset);
 }
 .academic-page #academic-profile #aerospace-highlights .capstone-finale-light {
   position: absolute;
@@ -628,40 +629,14 @@ html[data-theme] .academic-page #academic-profile > .academic-page-masthead .aca
     linear-gradient(125deg,transparent 66%,#b2bbc71a 66.2%,#00000033 83%,transparent 83.2%);
   pointer-events: none;
 }
-.academic-page #academic-profile #aerospace-highlights .capstone-finale-rim-art {
-  position: absolute;
-  z-index: 3;
-  inset: 13px;
-  pointer-events: none;
-}
-.academic-page #academic-profile #aerospace-highlights .capstone-finale-rim-art::before,
-.academic-page #academic-profile #aerospace-highlights .capstone-finale-rim-art::after {
-  content: "";
-  position: absolute;
-  width: 72px;
-  height: 18px;
-  border-color: #ccb78099;
-  border-style: solid;
-  filter: drop-shadow(0 1px 0 #000000a6);
-}
-.academic-page #academic-profile #aerospace-highlights .capstone-finale-rim-art::before {
-  top: 0;
-  left: 0;
-  border-width: 1px 0 0 1px;
-}
-.academic-page #academic-profile #aerospace-highlights .capstone-finale-rim-art::after {
-  right: 0;
-  bottom: 0;
-  border-width: 0 1px 1px 0;
-}
 .academic-page #academic-profile #aerospace-highlights .capstone-finale-title {
   display: block;
   position: relative;
   max-width: 100%;
   margin: 0 0 40px;
   color: #dedfe4;
-  font: 600 22px/1.5 "Chakra Petch","Arial Narrow",Arial,sans-serif;
-  letter-spacing: 0;
+  font: 600 18px/1.3 "Chakra Petch","Arial Narrow",Arial,sans-serif;
+  letter-spacing: .06em;
   text-align: left;
   text-transform: uppercase;
 }
@@ -706,7 +681,7 @@ html[data-theme] .academic-page #academic-profile > .academic-page-masthead .aca
   inset-inline: var(--capstone-course-inset);
   /* Center the score line: its 50.4px line box follows an 18px label + 7px gap. */
   top: calc(50% - 25px - 25.2px);
-  bottom: 31px;
+  bottom: 14px;
   grid-template-columns: repeat(2,minmax(0,1fr));
   /* Match the Mathematics grid's 18px gutter and each card's 44px text inset.
      The shared frame replaces two individual 1px borders. */
@@ -801,8 +776,10 @@ html[data-theme] .academic-page #academic-profile > .academic-page-masthead .aca
 }
 .academic-page #academic-profile #aerospace-highlights .capstone-finale-course-meta {
   display: block;
+  position: relative;
+  top: -8px;
   margin: auto 0 0;
-  padding-top: 16px;
+  padding-top: 12px;
   font: 400 14px/1.4 "DM Sans",Arial,sans-serif;
 }
 .academic-page #academic-profile #aerospace-highlights .capstone-finale-course-name::before {
@@ -817,6 +794,7 @@ html[data-theme] .academic-page #academic-profile > .academic-page-masthead .aca
   font: inherit;
 }
 @media (max-width: 700px) {
+  .academic-page #academic-profile #aerospace-highlights .capstone-finale-hero { height: auto; }
   .academic-page #academic-profile #aerospace-highlights .capstone-finale-courses {
     position: static;
     inset-inline: auto;
@@ -853,7 +831,7 @@ html[data-theme] .academic-page #academic-profile > .academic-page-masthead .aca
     background: Canvas;
     box-shadow: none;
   }
-  .academic-page #academic-profile #aerospace-highlights :is(.capstone-finale-light,.capstone-finale-facet,.capstone-finale-orbit,.capstone-finale-rim-art) { display: none; }
+  .academic-page #academic-profile #aerospace-highlights :is(.capstone-finale-light,.capstone-finale-facet,.capstone-finale-orbit) { display: none; }
   .academic-page #academic-profile #aerospace-highlights :is(.capstone-finale-title,.capstone-finale-code,.capstone-finale-course-name,.capstone-finale-score-label,.capstone-finale-denom) { color: CanvasText; }
   .academic-page #academic-profile #aerospace-highlights :is(.capstone-finale-title-kicker,.capstone-finale-title-word) {
     color: CanvasText;
@@ -1122,7 +1100,6 @@ html[data-theme] .academic-page #academic-profile > .academic-page-masthead .aca
                 <div class="capstone-finale-light" aria-hidden="true"></div>
                 <div class="capstone-finale-orbit" aria-hidden="true"></div>
                 <div class="capstone-finale-facet" aria-hidden="true"></div>
-                <span class="capstone-finale-rim-art" aria-hidden="true"></span>
                 <h3 class="capstone-finale-title" id="capstone-finale-title" aria-label="Senior Capstone Design"><span class="capstone-finale-lettering" aria-hidden="true"><span class="capstone-finale-title-kicker capstone-finale-title-silver">SENIOR</span> <span class="capstone-finale-title-word">CAPSTONE</span> <span class="capstone-finale-title-word capstone-finale-title-silver">DESIGN</span></span></h3>
                 <div class="capstone-finale-courses">
                   <section class="capstone-finale-course" aria-labelledby="capstone-aero420-title">
@@ -1337,6 +1314,42 @@ html[data-theme] .academic-page #academic-profile > .academic-page-masthead .aca
   schedule();
   window.addEventListener('resize',schedule,{passive:true});
   if ('ResizeObserver' in window) new ResizeObserver(schedule).observe(grid);
+  if (document.fonts) {
+    document.fonts.ready.then(schedule);
+    document.fonts.addEventListener?.('loadingdone',schedule);
+  }
+})();
+  </script>
+  <script id="capstone-reference-height-script">
+/* Follow the rendered completed-card height; artwork never sets the card size. */
+(() => {
+  const capstone = document.getElementById('aero420-421-project-frame');
+  const references = ['egr101-record','catia-record','calculus-record','calculus-iii-record']
+    .map(id => document.getElementById(id)).filter(Boolean);
+  if (!capstone || !references.length) return;
+  let frame = 0;
+  let previous = '';
+
+  function sync() {
+    frame = 0;
+    const heights = references.map(card => card.getBoundingClientRect().height)
+      .filter(height => Number.isFinite(height) && height > 0);
+    if (!heights.length) return;
+    const value = Math.max(...heights).toFixed(3) + 'px';
+    if (value !== previous) {
+      capstone.style.setProperty('--capstone-reference-height',value);
+      previous = value;
+    }
+  }
+  function schedule() {
+    if (!frame) frame = requestAnimationFrame(sync);
+  }
+  schedule();
+  window.addEventListener('resize',schedule,{passive:true});
+  if (typeof ResizeObserver === 'function') {
+    const observer = new ResizeObserver(schedule);
+    references.forEach(card => observer.observe(card));
+  }
   if (document.fonts) {
     document.fonts.ready.then(schedule);
     document.fonts.addEventListener?.('loadingdone',schedule);
