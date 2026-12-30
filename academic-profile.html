@@ -593,7 +593,7 @@ html[data-theme] .academic-page #academic-profile > .academic-page-masthead .aca
   --capstone-course-inset: 44px;
   position: relative;
   isolation: isolate;
-  min-height: 270px;
+  min-height: 290px;
   padding: 24px var(--capstone-course-inset);
 }
 .academic-page #academic-profile #aerospace-highlights .capstone-finale-light {
@@ -708,6 +708,7 @@ html[data-theme] .academic-page #academic-profile > .academic-page-masthead .aca
   inset-inline: var(--capstone-course-inset);
   /* Center the score line: its 50.4px line box follows an 18px label + 7px gap. */
   top: calc(50% - 25px - 25.2px);
+  bottom: 24px;
   grid-template-columns: repeat(2,minmax(0,1fr));
   /* Match the Mathematics grid's 18px gutter and each card's 44px text inset.
      The shared frame replaces two individual 1px borders. */
@@ -716,6 +717,8 @@ html[data-theme] .academic-page #academic-profile > .academic-page-masthead .aca
   width: auto;
 }
 .academic-page #academic-profile #aerospace-highlights .capstone-finale-course {
+  display: flex;
+  flex-direction: column;
   min-width: 0;
   margin: 0;
   padding: 0;
@@ -723,6 +726,9 @@ html[data-theme] .academic-page #academic-profile > .academic-page-masthead .aca
   border-radius: 0;
   background: none;
   box-shadow: none;
+}
+.academic-page #academic-profile #aerospace-highlights .capstone-finale-course > :is(.capstone-finale-score-label,.capstone-finale-score,.capstone-finale-course-description) {
+  flex-shrink: 0;
 }
 .academic-page #academic-profile #aerospace-highlights .capstone-finale-courses::before {
   content: "";
@@ -777,6 +783,7 @@ html[data-theme] .academic-page #academic-profile > .academic-page-masthead .aca
     .academic-page #academic-profile #aerospace-highlights .capstone-finale-value {
       color: var(--capstone-score-ink);
       background: linear-gradient(180deg,#c6cbd4 0%,#b1b7c3 24%,#69717e 48%,#3b3f4b 54%,#b1b7c3 100%);
+      background-image: linear-gradient(180deg,#c6cbd4 0%,#b1b7c3 24%,color-mix(in srgb,#69717e 72%,#b1b7c3) 48%,color-mix(in srgb,#3b3f4b 78%,#b1b7c3) 54%,#b1b7c3 100%);
       background-clip: text;
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
@@ -786,25 +793,47 @@ html[data-theme] .academic-page #academic-profile > .academic-page-masthead .aca
   }
 }
 .academic-page #academic-profile #aerospace-highlights .capstone-finale-code {
-  margin: 22px 0 5px;
-  color: #c6cbd4;
-  font: 700 15px/1.5 "Chakra Petch",Arial,sans-serif;
+  margin: 0;
+  color: #cbb78d;
+  font: 700 14px/1.4 "Chakra Petch",Arial,sans-serif;
   letter-spacing: .065em;
+  white-space: nowrap;
+}
+.academic-page #academic-profile #aerospace-highlights .capstone-finale-course-meta {
+  display: block;
+  margin: auto 0 0;
+  padding-top: 16px;
+  font: 400 14px/1.4 "DM Sans",Arial,sans-serif;
+}
+.academic-page #academic-profile #aerospace-highlights .capstone-finale-course-name::before {
+  content: "·";
+  margin-inline: 8px;
+  color: #b1b7c3;
+  font-weight: 400;
 }
 .academic-page #academic-profile #aerospace-highlights .capstone-finale-course-name {
   margin: 0;
   color: #d2d5dd;
-  font: 500 16px/1.5 "DM Sans",Arial,sans-serif;
+  font: inherit;
+}
+.academic-page #academic-profile #aerospace-highlights .capstone-finale-course-description {
+  margin: 8px 0 0;
+  color: #c6cbd4;
+  font: 400 14px/1.45 "DM Sans",Arial,sans-serif;
 }
 /* Keep room for wrapped course names when the two columns become narrow. */
+@media (min-width: 901px) and (max-width: 1100px) {
+  .academic-page #academic-profile #aerospace-highlights .capstone-finale-hero { min-height: 320px; }
+}
 @media (min-width: 701px) and (max-width: 900px) {
-  .academic-page #academic-profile #aerospace-highlights .capstone-finale-hero { min-height: 300px; }
+  .academic-page #academic-profile #aerospace-highlights .capstone-finale-hero { min-height: 400px; }
 }
 @media (max-width: 700px) {
   .academic-page #academic-profile #aerospace-highlights .capstone-finale-courses {
     position: static;
     inset-inline: auto;
     top: auto;
+    bottom: auto;
     grid-template-columns: minmax(0,1fr);
     width: 100%;
   }
@@ -837,7 +866,7 @@ html[data-theme] .academic-page #academic-profile > .academic-page-masthead .aca
     box-shadow: none;
   }
   .academic-page #academic-profile #aerospace-highlights :is(.capstone-finale-light,.capstone-finale-facet,.capstone-finale-orbit,.capstone-finale-rim-art) { display: none; }
-  .academic-page #academic-profile #aerospace-highlights :is(.capstone-finale-title,.capstone-finale-code,.capstone-finale-course-name,.capstone-finale-score-label,.capstone-finale-denom) { color: CanvasText; }
+  .academic-page #academic-profile #aerospace-highlights :is(.capstone-finale-title,.capstone-finale-code,.capstone-finale-course-name,.capstone-finale-course-description,.capstone-finale-score-label,.capstone-finale-denom) { color: CanvasText; }
   .academic-page #academic-profile #aerospace-highlights :is(.capstone-finale-title-kicker,.capstone-finale-title-word) {
     color: CanvasText;
     background: none;
@@ -1064,14 +1093,14 @@ html[data-theme] .academic-page #academic-profile > .academic-page-masthead .aca
                   <section class="capstone-finale-course" aria-labelledby="capstone-aero420-title">
                     <p class="capstone-finale-score-label">Project score</p>
                     <p class="capstone-finale-score" aria-label="Project score placeholder: 000.00 out of 100"><span class="capstone-finale-value">000.00</span><span class="capstone-finale-denom">/ <small>100</small></span></p>
-                    <p class="capstone-finale-code">AERO 420</p>
-                    <h4 class="capstone-finale-course-name" id="capstone-aero420-title">Aircraft Preliminary Design</h4>
+                    <p class="capstone-finale-course-description">Conceptual sizing and configuration studies integrating aerodynamics, performance, stability, and structural layout.</p>
+                    <h4 class="capstone-finale-course-meta" id="capstone-aero420-title" aria-label="AERO 420, Aircraft Preliminary Design"><span class="capstone-finale-code">AERO 420</span><span class="capstone-finale-course-name">Aircraft Preliminary Design</span></h4>
                   </section>
                   <section class="capstone-finale-course" aria-labelledby="capstone-aero421-title">
                     <p class="capstone-finale-score-label">Project score</p>
                     <p class="capstone-finale-score" aria-label="Project score placeholder: 000.00 out of 100"><span class="capstone-finale-value">000.00</span><span class="capstone-finale-denom">/ <small>100</small></span></p>
-                    <p class="capstone-finale-code">AERO 421</p>
-                    <h4 class="capstone-finale-course-name" id="capstone-aero421-title">Aircraft Detail Design</h4>
+                    <p class="capstone-finale-course-description">Detailed component or test article design, translating the aircraft layout into parts and necessary tooling.</p>
+                    <h4 class="capstone-finale-course-meta" id="capstone-aero421-title" aria-label="AERO 421, Aircraft Detail Design"><span class="capstone-finale-code">AERO 421</span><span class="capstone-finale-course-name">Aircraft Detail Design</span></h4>
                   </section>
                 </div>
               </div>
