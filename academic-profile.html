@@ -862,6 +862,11 @@ html[data-theme] .academic-page #academic-profile > .academic-page-masthead .aca
   user-select: none;
   pointer-events: none;
 }
+.academic-page #academic-profile #course-highlights #calculus-record > .academic-math-number-art {
+  /* Use 243's text-box width so the narrower final 1 cannot shift 241 right. */
+  width: var(--academic-math-reference-width, auto);
+  text-align: left;
+}
 @supports ((background-clip: text) or (-webkit-background-clip: text)) {
   .academic-page #academic-profile #course-highlights :is(#calculus-record,#calculus-iii-record) > .academic-math-number-art {
     background: linear-gradient(135deg,#69717e 0%,#111114 42%,#c6cbd4 68%,#3b3f4b 100%);
@@ -1320,6 +1325,36 @@ html[data-theme] .academic-page #academic-profile > .academic-page-masthead .aca
   if (document.fonts) {
     document.fonts.ready.then(schedule);
     document.fonts.addEventListener?.('loadingdone',schedule);
+  }
+})();
+  </script>
+  <script id="academic-math-number-alignment-script">
+/* Preserve 243 as the reference; only the 241 artwork receives a width. */
+(() => {
+  const target = document.querySelector('#calculus-record > .academic-math-number-art');
+  const reference = document.querySelector('#calculus-iii-record > .academic-math-number-art');
+  if (!target || !reference) return;
+  let frame = 0;
+  let previous = '';
+  function sync() {
+    frame = 0;
+    const width = reference.getBoundingClientRect().width;
+    if (!Number.isFinite(width) || width <= 0) return;
+    const value = width.toFixed(3) + 'px';
+    if (value !== previous) {
+      target.style.setProperty('--academic-math-reference-width', value);
+      previous = value;
+    }
+  }
+  function schedule() {
+    if (!frame) frame = requestAnimationFrame(sync);
+  }
+  schedule();
+  window.addEventListener('resize', schedule, {passive:true});
+  if (typeof ResizeObserver === 'function') new ResizeObserver(schedule).observe(reference);
+  if (document.fonts) {
+    document.fonts.ready.then(schedule);
+    document.fonts.addEventListener?.('loadingdone', schedule);
   }
 })();
   </script>
